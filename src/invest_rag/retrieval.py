@@ -8,6 +8,7 @@ from rank_bm25 import BM25Okapi
 
 from .models import Hit
 from .rerank import NullReranker
+from .router import mentioned_companies, mentioned_periods
 
 jieba.setLogLevel(logging.ERROR)
 STOP = {"中", "包含", "介绍", "告诉", "我们"} | set(
@@ -19,6 +20,10 @@ ALIASES = {
     "ROE": "净资产收益率",
     "EPS": "每股收益",
 }
+COMPARE_FILLER = set(
+    "对比 比较 相比 相较 差异 区别 哪个 哪只 哪家 更多 更少 更大 更小 更高 更低 分别 变化 趋势 同比 环比 有多 "
+    "哪 个 更 多 大 小 高 低 有".split()
+)
 
 
 def normalize(text):
@@ -40,7 +45,8 @@ def content_terms(query, companies=()):
     for c in sorted(companies, key=len, reverse=True):
         query = query.replace(c, "")
     query = re.sub(r"20\d{2}", "", query)
-    return set(tokens(query))
+    # 比较句式词不承载指标信息，不计入覆盖率，否则“哪个更多/相比变化”会把门控分拉低。
+    return set(tokens(query)) - COMPARE_FILLER
 
 
 def coverage(query, text, companies=()):
@@ -78,7 +84,7 @@ class Retriever:
         for key in filters:
             if key not in {"company", "period", "doc_type"}:
                 raise ValueError(f"不支持的过滤字段：{key}")
-        mentioned = [c for c in self.companies if c in query or (c == "贵州茅台" and "茅台" in query)]
+        mentioned = mentioned_companies(query, self.companies)
         # 年份前的显式主体也参与约束，避免把“未入库公司的营收”回答成另一家公司。
         # 这是有限规则解析；不能解析的复杂指代仍依赖界面显式公司过滤。
         for prefix in re.findall(r"([A-Za-z\u4e00-\u9fff]{2,30})(?=20\d{2}年)", query):
@@ -86,7 +92,7 @@ class Retriever:
             for name in sorted([*self.companies, "茅台"], key=len, reverse=True):
                 remaining = remaining.replace(name, "")
             remaining = re.sub(
-                r"请告诉我|请问|告诉我|查一下|查询|对比|比较|只看|仅看|根据|关于|年报|报告|以及|和|与|及|的|请",
+                r"请告诉我|请问|告诉我|查一下|查询|对比|比较|只看|仅看|只限|仅限|限定|只考虑|只查|仅查|根据|关于|年报|报告|以及|和|与|及|的|请",
                 "",
                 remaining,
             )
@@ -98,7 +104,7 @@ class Retriever:
                 "财务指标",
             }:
                 mentioned.append(remaining)
-        years = sorted(set(re.findall(r"(?<!\d)(20\d{2}(?:Q[1-4]|H[12])?)(?!\d)", query)))
+        years = mentioned_periods(query)
         for key, inferred in [("company", mentioned), ("period", years)]:
             if not inferred:
                 continue

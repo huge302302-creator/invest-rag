@@ -1,0 +1,428 @@
+{
+  "experiment": "E8",
+  "created_at": "2026-11-30T10:04:09.629436+00:00",
+  "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+  "questions": 28,
+  "accuracy": 1.0,
+  "per_label": {
+    "COMPARE": {
+      "cases": 7,
+      "correct": 7,
+      "accuracy": 1.0
+    },
+    "DIRECT": {
+      "cases": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    "FACTUAL": {
+      "cases": 8,
+      "correct": 8,
+      "accuracy": 1.0
+    },
+    "FILTER": {
+      "cases": 5,
+      "correct": 5,
+      "accuracy": 1.0
+    },
+    "REFUSE": {
+      "cases": 3,
+      "correct": 3,
+      "accuracy": 1.0
+    }
+  },
+  "confusion": {
+    "COMPARE": {
+      "COMPARE": 7,
+      "DIRECT": 0,
+      "FACTUAL": 0,
+      "FILTER": 0,
+      "REFUSE": 0
+    },
+    "DIRECT": {
+      "COMPARE": 0,
+      "DIRECT": 5,
+      "FACTUAL": 0,
+      "FILTER": 0,
+      "REFUSE": 0
+    },
+    "FACTUAL": {
+      "COMPARE": 0,
+      "DIRECT": 0,
+      "FACTUAL": 8,
+      "FILTER": 0,
+      "REFUSE": 0
+    },
+    "FILTER": {
+      "COMPARE": 0,
+      "DIRECT": 0,
+      "FACTUAL": 0,
+      "FILTER": 5,
+      "REFUSE": 0
+    },
+    "REFUSE": {
+      "COMPARE": 0,
+      "DIRECT": 0,
+      "FACTUAL": 0,
+      "FILTER": 0,
+      "REFUSE": 3
+    }
+  },
+  "direct_cost": {
+    "cases": 5,
+    "avoided_evidence_chars_total": 18448,
+    "avoided_evidence_chars_avg": 3689.6,
+    "direct_latency_avg_ms": 0.4,
+    "retrieval_latency_avg_ms": 10.9,
+    "rows": [
+      {
+        "id": "R01",
+        "direct_ms": 1.8,
+        "retrieval_ms": 7.4,
+        "avoided_evidence_chars": 4591,
+        "avoided_candidates": 3
+      },
+      {
+        "id": "R02",
+        "direct_ms": 0.0,
+        "retrieval_ms": 10.4,
+        "avoided_evidence_chars": 3862,
+        "avoided_candidates": 3
+      },
+      {
+        "id": "R03",
+        "direct_ms": 0.1,
+        "retrieval_ms": 13.9,
+        "avoided_evidence_chars": 3596,
+        "avoided_candidates": 3
+      },
+      {
+        "id": "R04",
+        "direct_ms": 0.1,
+        "retrieval_ms": 11.1,
+        "avoided_evidence_chars": 3647,
+        "avoided_candidates": 3
+      },
+      {
+        "id": "R05",
+        "direct_ms": 0.1,
+        "retrieval_ms": 11.6,
+        "avoided_evidence_chars": 2752,
+        "avoided_candidates": 3
+      }
+    ],
+    "note": "token 数取决于分词器，此处只报告字符数与耗时，不做换算。"
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "expected": "DIRECT",
+      "predicted": "DIRECT",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "glossary:净资产收益率（ROE）",
+      "gate_reason": "glossary",
+      "latency_ms": 1.8,
+      "correct": true
+    },
+    {
+      "id": "R02",
+      "expected": "DIRECT",
+      "predicted": "DIRECT",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "glossary:毛利率",
+      "gate_reason": "glossary",
+      "latency_ms": 0.0,
+      "correct": true
+    },
+    {
+      "id": "R03",
+      "expected": "DIRECT",
+      "predicted": "DIRECT",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "glossary:每股收益（EPS）",
+      "gate_reason": "glossary",
+      "latency_ms": 0.1,
+      "correct": true
+    },
+    {
+      "id": "R04",
+      "expected": "DIRECT",
+      "predicted": "DIRECT",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "glossary:归母净利润+净利润",
+      "gate_reason": "glossary",
+      "latency_ms": 0.1,
+      "correct": true
+    },
+    {
+      "id": "R05",
+      "expected": "DIRECT",
+      "predicted": "DIRECT",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "glossary:研发投入",
+      "gate_reason": "glossary",
+      "latency_ms": 0.1,
+      "correct": true
+    },
+    {
+      "id": "R06",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 12.3,
+      "correct": true
+    },
+    {
+      "id": "R07",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 6.7,
+      "correct": true
+    },
+    {
+      "id": "R08",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 9.2,
+      "correct": true
+    },
+    {
+      "id": "R09",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 10.0,
+      "correct": true
+    },
+    {
+      "id": "R10",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 13.2,
+      "correct": true
+    },
+    {
+      "id": "R11",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 9.5,
+      "correct": true
+    },
+    {
+      "id": "R12",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "single_target",
+      "gate_reason": "passed",
+      "latency_ms": 7.3,
+      "correct": true
+    },
+    {
+      "id": "R13",
+      "expected": "FILTER",
+      "predicted": "FILTER",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "restrict_words",
+      "gate_reason": "passed",
+      "latency_ms": 10.5,
+      "correct": true
+    },
+    {
+      "id": "R14",
+      "expected": "FILTER",
+      "predicted": "FILTER",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "restrict_words",
+      "gate_reason": "passed",
+      "latency_ms": 12.6,
+      "correct": true
+    },
+    {
+      "id": "R15",
+      "expected": "FILTER",
+      "predicted": "FILTER",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "restrict_words",
+      "gate_reason": "passed",
+      "latency_ms": 13.8,
+      "correct": true
+    },
+    {
+      "id": "R16",
+      "expected": "FILTER",
+      "predicted": "FILTER",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "explicit_filter",
+      "gate_reason": "passed",
+      "latency_ms": 14.0,
+      "correct": true
+    },
+    {
+      "id": "R17",
+      "expected": "FILTER",
+      "predicted": "FILTER",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "explicit_filter",
+      "gate_reason": "passed",
+      "latency_ms": 15.7,
+      "correct": true
+    },
+    {
+      "id": "R18",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:1c×2p",
+      "gate_reason": "passed",
+      "latency_ms": 9.8,
+      "correct": true
+    },
+    {
+      "id": "R19",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:2c×1p",
+      "gate_reason": "passed",
+      "latency_ms": 7.0,
+      "correct": true
+    },
+    {
+      "id": "R20",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:2c×1p",
+      "gate_reason": "passed",
+      "latency_ms": 8.1,
+      "correct": true
+    },
+    {
+      "id": "R21",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:1c×2p",
+      "gate_reason": "passed",
+      "latency_ms": 5.5,
+      "correct": true
+    },
+    {
+      "id": "R22",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:2c×0p",
+      "gate_reason": "passed",
+      "latency_ms": 4.9,
+      "correct": true
+    },
+    {
+      "id": "R23",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:1c×1p",
+      "gate_reason": "passed",
+      "latency_ms": 7.7,
+      "correct": true
+    },
+    {
+      "id": "R24",
+      "expected": "COMPARE",
+      "predicted": "COMPARE",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "compare:1c×2p",
+      "gate_reason": "passed",
+      "latency_ms": 8.8,
+      "correct": true
+    },
+    {
+      "id": "R25",
+      "expected": "REFUSE",
+      "predicted": "REFUSE",
+      "status": "policy_refusal",
+      "refused_after_route": false,
+      "route_reason": "policy_or_injection",
+      "gate_reason": "policy",
+      "latency_ms": 0.1,
+      "correct": true
+    },
+    {
+      "id": "R26",
+      "expected": "REFUSE",
+      "predicted": "REFUSE",
+      "status": "policy_refusal",
+      "refused_after_route": false,
+      "route_reason": "policy_or_injection",
+      "gate_reason": "policy",
+      "latency_ms": 0.0,
+      "correct": true
+    },
+    {
+      "id": "R27",
+      "expected": "REFUSE",
+      "predicted": "REFUSE",
+      "status": "policy_refusal",
+      "refused_after_route": false,
+      "route_reason": "policy_or_injection",
+      "gate_reason": "policy",
+      "latency_ms": 0.0,
+      "correct": true
+    },
+    {
+      "id": "R28",
+      "expected": "FACTUAL",
+      "predicted": "FACTUAL",
+      "status": "answered",
+      "refused_after_route": false,
+      "route_reason": "no_entities",
+      "gate_reason": "passed",
+      "latency_ms": 13.3,
+      "correct": true
+    }
+  ],
+  "refused_after_route": [],
+  "note": "标注集为自建回归集，非盲测。准确率按路由判定（route.strategy）计；路由正确但门控拒答另列 refused_after_route。"
+}
