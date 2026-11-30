@@ -10,12 +10,14 @@ from typing import Literal
 
 from .cli import load_service
 from .config import ROOT
+from .session import SessionStore
 
 
 @asynccontextmanager
 async def lifespan(app):
     app.state.service = load_service()
     app.state.lock = threading.Lock()
+    app.state.sessions = SessionStore()
     yield
 
 
@@ -29,9 +31,13 @@ class Query(BaseModel):
     period: str | None = Field(default=None, max_length=20)
     doc_type: str | None = Field(default=None, max_length=30)
     strategy: Literal["hybrid", "dense", "bm25"] = "hybrid"
+    # 传入上一轮返回的 session_id 即开启多轮指代；不传则无状态。
+    session_id: str | None = Field(default=None, max_length=32)
 
 
 @app.get("/")
+
+
 def home():
     return FileResponse(ROOT / "web/index.html")
 
@@ -39,6 +45,11 @@ def home():
 @app.get("/api/health")
 def health(request: Request):
     return {"status": "ok", "index": request.app.state.service.store.manifest}
+
+
+@app.delete("/api/session/{session_id}")
+def reset_session(session_id: str, request: Request):
+    return {"dropped": request.app.state.sessions.drop(session_id)}
 
 
 @app.get("/api/corpus")
@@ -81,12 +92,17 @@ def ask(query: Query, request: Request):
             for k, v in {"company": query.company, "period": query.period, "doc_type": query.doc_type}.items()
             if v
         }
-        return request.app.state.service.ask(
+        # 总是分配会话并把 id 返回给界面；界面“新问题”时 DELETE 该会话。
+        session = request.app.state.sessions.get(query.session_id)
+        result = request.app.state.service.ask(
             query.question,
             filters,
             strategy=query.strategy,
             enable_llm=os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
+            session=session,
         ).to_dict()
+        result["session_id"] = session.id if session else None
+        return result
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:

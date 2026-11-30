@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let corpus;
+let corpus, sessionId = null;
 function safeLink(raw, page) {
   try { const url = new URL(raw); if (!['https:', 'http:'].includes(url.protocol)) return '#'; if (page) url.hash = `page=${page}`; return url.href; } catch { return '#'; }
 }
@@ -30,8 +30,9 @@ $('queryForm').addEventListener('submit', async e => {
   e.preventDefault(); const question = $('question').value.trim(); if (!question) return;
   $('submit').disabled = true; $('submit').textContent = '正在核对证据…'; status('正在检索公开文档，并检查证据是否覆盖问题…'); $('library').hidden = true;
   try {
-    const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, company: $('company').value || null, period: $('period').value || null, doc_type: $('docType').value || null, strategy: $('strategy').value})});
+    const r = await fetch('/api/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question, company: $('company').value || null, period: $('period').value || null, doc_type: $('docType').value || null, strategy: $('strategy').value, session_id: sessionId})});
     const data = await r.json(); if (!r.ok) throw Error(typeof data.detail === 'string' ? data.detail : '请求参数无效');
+    if (data.session_id) sessionId = data.session_id;
     $('results').hidden = false; $('principles').hidden = true; $('answer').textContent = data.answer; $('trace').textContent = JSON.stringify(data.trace, null, 2);
     $('answerTag').textContent = data.status === 'answered' ? (data.mode === 'llm_extractive' ? 'LLM 引文已核验' : '原文证据摘录') : '证据不足 / 范围限制';
     $('traceSummary').textContent = `${data.trace.latency_ms} ms · ${data.sources.length} 条来源`; $('sourceCount').textContent = data.sources.length;
@@ -43,6 +44,6 @@ $('queryForm').addEventListener('submit', async e => {
 document.querySelectorAll('[data-question]').forEach(button => button.addEventListener('click', () => { $('question').value = button.dataset.question; $('company').value = ''; $('period').value = ''; $('queryForm').requestSubmit(); }));
 ['company', 'period', 'docType'].forEach(id => $(id).addEventListener('change', () => { const labels = [$('company').value, $('period').value && `${$('period').value} 年`, $('docType').value].filter(Boolean); $('scopeLabel').textContent = labels.join(' · ') || '全库检索 · 可在左侧限定公司和报告期'; }));
 $('showLibrary').addEventListener('click', () => { $('library').hidden = !$('library').hidden; if (!$('library').hidden) $('library').scrollIntoView({behavior: 'smooth'}); });
-$('newQuestion').addEventListener('click', () => { $('question').value = ''; $('results').hidden = true; $('library').hidden = true; $('principles').hidden = false; status(''); $('question').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); });
+$('newQuestion').addEventListener('click', () => { if (sessionId) fetch(`/api/session/${sessionId}`, {method: 'DELETE'}).catch(() => {}); sessionId = null; $('question').value = ''; $('results').hidden = true; $('library').hidden = true; $('principles').hidden = false; status(''); $('question').focus(); window.scrollTo({top: 0, behavior: 'smooth'}); });
 $('question').addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !$('submit').disabled) $('queryForm').requestSubmit(); });
 initialize();

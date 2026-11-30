@@ -7,6 +7,7 @@ from .models import Answer
 from .retrieval import Retriever
 from .router import Router, glossary_answer
 from .scope import policy_reason
+from .session import ANSWER_HEAD_CHARS, Turn
 
 
 class RAGService:
@@ -24,12 +25,51 @@ class RAGService:
         diversify=True,
         use_gate=True,
         enable_llm=False,
+        session=None,
     ):
-        question = question.strip()
-        if not 1 <= len(question) <= 1000:
+        """带会话时先做指代消解，补全后的提问进入路由/检索/生成；会话上下文进入 LLM 输入。"""
+        raw = question.strip()
+        if not 1 <= len(raw) <= 1000:
             raise ValueError("问题长度需在 1 到 1000 字之间")
+        memory, conversation = None, ""
+        if session is not None:
+            question, memory = session.resolve(raw, self.retriever.companies)
+            conversation = session.context_block()
+        result = self._answer(question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory, conversation)
+        result.question = raw
+        if session is not None:
+            route = result.trace["route"]
+            # 记录实际生效的主体（含 infer_filters 识别出的未入库公司），追问时才能继续拒答而不是换成别家。
+            effective = result.trace.get("filters", {})
+            companies = list(effective.get("company") or route["companies"])
+            periods = list(effective.get("period") or route["periods"])
+            inherited = memory["inherited"]
+            if inherited["company"] or inherited["period"]:
+                subject = "·".join(inherited["company"] + inherited["period"])
+                result.reason = f"{result.reason}（已按上文补全主体：{subject}）"
+            session.record(
+                Turn(
+                    index=len(session.turns) + 1,
+                    question=raw,
+                    resolved_question=question,
+                    companies=companies,
+                    periods=periods,
+                    status=result.status,
+                    strategy=route["strategy"],
+                    citations=[f"{s['chunk']['company']}·{s['chunk']['period']}" for s in result.sources],
+                    answer_head=result.answer[:ANSWER_HEAD_CHARS],
+                )
+            )
+            result.trace["memory"]["session"] = session.stats()
+        return result
+
+    def _answer(
+        self, question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory=None, conversation=""
+    ):
         start = perf_counter()
         trace = {"retrieval_strategy": strategy, "fusion": fusion, "diversify": diversify, "gate": use_gate}
+        if memory:
+            trace["memory"] = memory
         route = self.router.route(question, filters)
         trace["route"] = route.to_dict()
         trace["strategy"] = route.strategy
@@ -131,7 +171,9 @@ class RAGService:
                 "证据缺少部分公司与报告期的组合，不能用其他公司的报告代替。请缩小对比范围或补充语料。",
                 "insufficient_evidence",
             )
-        answer, mode, notice, checks = generate(question, supported, self.retriever.companies, enable_llm)
+        answer, mode, notice, checks = generate(
+            question, supported, self.retriever.companies, enable_llm, conversation=conversation
+        )
         trace["sufficiency"] = checks
         sources = []
         for i, hit in enumerate(supported, 1):

@@ -1,0 +1,53 @@
+[
+ {"id": "S01", "turns": [
+  {"question": "贵州茅台2024年的营业收入是多少？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "它的研发投入合计呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "基本每股收益呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "2023年呢？", "company": ["贵州茅台"], "period": ["2023"], "status": "answered"}
+ ]},
+ {"id": "S02", "turns": [
+  {"question": "比亚迪2024年研发投入金额是多少？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"},
+  {"question": "那营业额呢？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"},
+  {"question": "经营活动产生的现金流量净额呢？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"}
+ ]},
+ {"id": "S03", "turns": [
+  {"question": "对比贵州茅台和比亚迪2024年的研发投入", "company": ["贵州茅台", "比亚迪"], "period": ["2024"], "status": "answered"},
+  {"question": "它们的基本每股收益呢？", "company": ["贵州茅台", "比亚迪"], "period": ["2024"], "status": "answered"}
+ ]},
+ {"id": "S04", "turns": [
+  {"question": "华为2024年的营业收入是多少？", "company": [], "period": ["2024"], "status": "insufficient_evidence"},
+  {"question": "那净利润呢？", "company": [], "period": ["2024"], "status": "insufficient_evidence"}
+ ]},
+ {"id": "S05", "turns": [
+  {"question": "贵州茅台2024年营业收入是多少？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "比亚迪2024年营业额是多少？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"},
+  {"question": "它的毛利率呢？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"}
+ ]},
+ {"id": "S06", "turns": [
+  {"question": "贵州茅台2024年营业收入是多少？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "研发投入合计呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "研发人员有多少？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "基本每股收益呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "加权平均净资产收益率呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "经营活动产生的现金流量净额呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "i茅台平台销售收入呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "茅台酒产品毛利率呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "它的基本每股收益呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered", "after_compaction": true}
+ ]},
+ {"id": "S07", "turns": [
+  {"question": "贵州茅台2024年利润分配预案每10股派多少现金红利？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"},
+  {"question": "2023年的呢？", "company": ["贵州茅台"], "period": ["2023"], "status": "answered"}
+ ]},
+ {"id": "S08", "turns": [
+  {"question": "比亚迪2024年研发投入占营业收入比例是多少？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"},
+  {"question": "那研发投入金额呢？", "company": ["比亚迪"], "period": ["2024"], "status": "answered"}
+ ]},
+ {"id": "S09", "turns": [
+  {"question": "贵州茅台2023年i茅台平台销售收入是多少？", "company": ["贵州茅台"], "period": ["2023"], "status": "answered"},
+  {"question": "2024年呢？", "company": ["贵州茅台"], "period": ["2024"], "status": "answered"}
+ ]},
+ {"id": "S10", "turns": [
+  {"question": "什么是ROE？", "company": [], "period": [], "status": "answered", "strategy": "DIRECT"},
+  {"question": "那毛利率呢？", "company": [], "period": [], "inherited": false}
+ ]}
+]

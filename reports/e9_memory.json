@@ -1,0 +1,1298 @@
+{
+  "experiment": "E9",
+  "created_at": "2026-11-30T10:12:31.632808+00:00",
+  "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+  "sequences": 10,
+  "turns": 31,
+  "turn_success_rate": 1.0,
+  "sequence_success_rate": 1.0,
+  "inherited_turns": 19,
+  "compaction": {
+    "triggered_sequences": [
+      "S06"
+    ],
+    "post_compaction_checks": 1,
+    "post_compaction_ok": 1,
+    "note": "压缩触发率以上述序列数计；信息保留检查=压缩后指代是否仍正确。"
+  },
+  "sequences_detail": [
+    {
+      "id": "S01",
+      "turns": 4,
+      "ok": true,
+      "rows": [
+        {
+          "question": "贵州茅台2024年的营业收入是多少？",
+          "resolved_question": "贵州茅台2024年的营业收入是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 162,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "它的研发投入合计呢？",
+          "resolved_question": "贵州茅台2024年研发投入合计呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 316,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "基本每股收益呢？",
+          "resolved_question": "贵州茅台2024年基本每股收益呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 3,
+            "in_window": 3,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 468,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "2023年呢？",
+          "resolved_question": "贵州茅台2023年基本每股收益呢",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": []
+          },
+          "carried_intent": "基本每股收益呢",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2023"
+          ],
+          "session_stats": {
+            "turns": 4,
+            "in_window": 4,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 619,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "turns": 3,
+      "ok": true,
+      "rows": [
+        {
+          "question": "比亚迪2024年研发投入金额是多少？",
+          "resolved_question": "比亚迪2024年研发投入金额是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 162,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "那营业额呢？",
+          "resolved_question": "比亚迪2024年那营业额呢？",
+          "inherited": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 312,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "经营活动产生的现金流量净额呢？",
+          "resolved_question": "比亚迪2024年经营活动产生的现金流量净额呢？",
+          "inherited": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 3,
+            "in_window": 3,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 471,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "对比贵州茅台和比亚迪2024年的研发投入",
+          "resolved_question": "对比贵州茅台和比亚迪2024年的研发投入",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 164,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "它们的基本每股收益呢？",
+          "resolved_question": "贵州茅台比亚迪2024年的基本每股收益呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台",
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 319,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "华为2024年的营业收入是多少？",
+          "resolved_question": "华为2024年的营业收入是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "insufficient_evidence",
+          "gate_reason": "no_supported_evidence",
+          "companies": [],
+          "periods": [],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 117,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "那净利润呢？",
+          "resolved_question": "华为2024年那净利润呢？",
+          "inherited": {
+            "company": [
+              "华为"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "insufficient_evidence",
+          "gate_reason": "no_supported_evidence",
+          "companies": [],
+          "periods": [],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 224,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "turns": 3,
+      "ok": true,
+      "rows": [
+        {
+          "question": "贵州茅台2024年营业收入是多少？",
+          "resolved_question": "贵州茅台2024年营业收入是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 161,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "比亚迪2024年营业额是多少？",
+          "resolved_question": "比亚迪2024年营业额是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 320,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "它的毛利率呢？",
+          "resolved_question": "比亚迪2024年毛利率呢？",
+          "inherited": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 3,
+            "in_window": 3,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 471,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "turns": 9,
+      "ok": true,
+      "rows": [
+        {
+          "question": "贵州茅台2024年营业收入是多少？",
+          "resolved_question": "贵州茅台2024年营业收入是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 161,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "研发投入合计呢？",
+          "resolved_question": "贵州茅台2024年研发投入合计呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 313,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "研发人员有多少？",
+          "resolved_question": "贵州茅台2024年研发人员有多少？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 3,
+            "in_window": 3,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 465,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "基本每股收益呢？",
+          "resolved_question": "贵州茅台2024年基本每股收益呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 4,
+            "in_window": 4,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 617,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "加权平均净资产收益率呢？",
+          "resolved_question": "贵州茅台2024年加权平均净资产收益率呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 5,
+            "in_window": 4,
+            "compactions": 1,
+            "compacted_turns": 1,
+            "compacted_chars": 161,
+            "window_chars": 612,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": true
+        },
+        {
+          "question": "经营活动产生的现金流量净额呢？",
+          "resolved_question": "贵州茅台2024年经营活动产生的现金流量净额呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 6,
+            "in_window": 4,
+            "compactions": 2,
+            "compacted_turns": 2,
+            "compacted_chars": 474,
+            "window_chars": 619,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": true
+        },
+        {
+          "question": "i茅台平台销售收入呢？",
+          "resolved_question": "2024年i茅台平台销售收入呢？",
+          "inherited": {
+            "company": [],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 7,
+            "in_window": 4,
+            "compactions": 3,
+            "compacted_turns": 3,
+            "compacted_chars": 939,
+            "window_chars": 622,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": true
+        },
+        {
+          "question": "茅台酒产品毛利率呢？",
+          "resolved_question": "2024年茅台酒产品毛利率呢？",
+          "inherited": {
+            "company": [],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台",
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 8,
+            "in_window": 4,
+            "compactions": 4,
+            "compacted_turns": 4,
+            "compacted_chars": 1556,
+            "window_chars": 624,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": true
+        },
+        {
+          "question": "它的基本每股收益呢？",
+          "resolved_question": "贵州茅台2024年基本每股收益呢？",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 9,
+            "in_window": 4,
+            "compactions": 5,
+            "compacted_turns": 5,
+            "compacted_chars": 2329,
+            "window_chars": 622,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": true,
+          "compaction_had_fired": true
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "贵州茅台2024年利润分配预案每10股派多少现金红利？",
+          "resolved_question": "贵州茅台2024年利润分配预案每10股派多少现金红利？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 171,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "2023年的呢？",
+          "resolved_question": "贵州茅台2023年利润分配预案每10股派多少现金红利",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": []
+          },
+          "carried_intent": "利润分配预案每10股派多少现金红利",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2023"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 323,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "比亚迪2024年研发投入占营业收入比例是多少？",
+          "resolved_question": "比亚迪2024年研发投入占营业收入比例是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 167,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "那研发投入金额呢？",
+          "resolved_question": "比亚迪2024年那研发投入金额呢？",
+          "inherited": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "比亚迪",
+            "比亚迪"
+          ],
+          "periods": [
+            "2024",
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 320,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "贵州茅台2023年i茅台平台销售收入是多少？",
+          "resolved_question": "贵州茅台2023年i茅台平台销售收入是多少？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2023"
+          ],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 166,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "2024年呢？",
+          "resolved_question": "贵州茅台2024年i茅台平台销售收入是多少",
+          "inherited": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": []
+          },
+          "carried_intent": "i茅台平台销售收入是多少",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 317,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "turns": 2,
+      "ok": true,
+      "rows": [
+        {
+          "question": "什么是ROE？",
+          "resolved_question": "什么是ROE？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "glossary",
+          "companies": [],
+          "periods": [],
+          "session_stats": {
+            "turns": 1,
+            "in_window": 1,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 151,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        },
+        {
+          "question": "那毛利率呢？",
+          "resolved_question": "那毛利率呢？",
+          "inherited": {
+            "company": [],
+            "period": []
+          },
+          "carried_intent": "",
+          "status": "answered",
+          "gate_reason": "passed",
+          "companies": [
+            "贵州茅台"
+          ],
+          "periods": [
+            "2024"
+          ],
+          "session_stats": {
+            "turns": 2,
+            "in_window": 2,
+            "compactions": 0,
+            "compacted_turns": 0,
+            "compacted_chars": 0,
+            "window_chars": 301,
+            "budget_chars": 800
+          },
+          "ok": true,
+          "checks": {
+            "company": true,
+            "period": true,
+            "status": true,
+            "inherit": true,
+            "strategy": true
+          },
+          "after_compaction": false,
+          "compaction_had_fired": false
+        }
+      ]
+    }
+  ],
+  "note": "序列为自建回归集，非盲测。"
+}
