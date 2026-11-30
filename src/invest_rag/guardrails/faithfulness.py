@@ -4,7 +4,7 @@
 只做词面核对，不判断语义正确——这是下界检查，不是充分证明。
 """
 
-from .retrieval import content_terms, normalize
+from invest_rag.retrieval.lexical import content_terms, normalize
 
 METRICS = [
     "经营活动产生的现金流量净额",

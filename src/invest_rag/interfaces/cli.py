@@ -1,12 +1,12 @@
 import argparse
 import json
 
-from .config import Settings
-from .embeddings import BGEEncoder
-from .index import IndexStore
-from .rerank import resolve_reranker
-from .schemas import AnswerResponse
-from .service import RAGService
+from invest_rag.core.config import Settings
+from invest_rag.core.pipeline import RAGService
+from invest_rag.indexing.embeddings import BGEEncoder
+from invest_rag.indexing.store import IndexStore
+from invest_rag.interfaces.schemas import AnswerResponse
+from invest_rag.retrieval.rerank import resolve_reranker
 
 
 def load_service(settings=None):
@@ -43,12 +43,12 @@ def main():
     if args.command == "serve":
         import uvicorn
 
-        uvicorn.run("invest_rag.api:app", host="127.0.0.1", port=args.port)
+        uvicorn.run("invest_rag.interfaces.api:app", host="127.0.0.1", port=args.port)
         return
     settings = Settings()
     if args.command == "import":
         from pathlib import Path
-        from .ingest import ingest_file
+        from invest_rag.data.ingest import ingest_file
 
         target = ingest_file(
             Path(args.file),

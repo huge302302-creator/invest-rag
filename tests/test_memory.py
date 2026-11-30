@@ -7,13 +7,11 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from invest_rag.config import Settings
-from invest_rag.index import IndexStore
-from invest_rag.budget import Budget
-from invest_rag.rerank import NullReranker
-from invest_rag.retrieval import Retriever
-from invest_rag.service import RAGService
-from invest_rag.session import Session, SessionStore, Turn
+from invest_rag.core.config import Settings
+from invest_rag.indexing.store import IndexStore
+from invest_rag.memory.budget import Budget
+from invest_rag.core.pipeline import RAGService
+from invest_rag.memory.session import Session, SessionStore, Turn
 from test_pipeline import LocalEncoder, write_doc
 
 
@@ -130,7 +128,7 @@ def test_session_store_round_trip_limit_and_drop():
 
 
 def test_api_returns_session_id_and_resolves_followup(built, monkeypatch):
-    import invest_rag.api as api
+    import invest_rag.interfaces.api as api
 
     monkeypatch.setattr(api, "load_service", lambda: built)
     with TestClient(api.app) as client:

@@ -7,9 +7,9 @@ if (-not (Test-Path -LiteralPath $taskPython)) {
     if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
 }
 if (-not (Test-Path -LiteralPath 'data\index\CURRENT')) {
-    & $taskPython -m invest_rag.cli build
+    & $taskPython -m invest_rag.interfaces.cli build
     if ($LASTEXITCODE -ne 0) { throw 'Index build failed.' }
 }
 Write-Host 'Open http://127.0.0.1:8765 in your browser. Press Ctrl+C to stop.'
-& $taskPython -m invest_rag.cli serve --port 8765
+& $taskPython -m invest_rag.interfaces.cli serve --port 8765
 exit $LASTEXITCODE

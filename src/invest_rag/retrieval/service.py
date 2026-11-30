@@ -1,75 +1,13 @@
-import logging
+"""检索编排：预过滤 → 稠密+BM25 召回 → 融合 → （可选）精排 → MMR/去重 → top-k。"""
+
 import re
 
-import faiss
-import jieba
-import numpy as np
-from rank_bm25 import BM25Okapi
-
-from .models import Hit
-from .rerank import NullReranker
-from .router import mentioned_companies, mentioned_periods
-
-jieba.setLogLevel(logging.ERROR)
-STOP = {"中", "包含", "介绍", "告诉", "我们"} | set(
-    "的 了 是 在 和 与 及 为 对 请 问 多少 什么 如何 有 哪些 怎么 一下 说明 分别 是否 可以 进行 只 看 根据 报告 年报 年度 公司 股份 有限 有限公司 全文 情况 相关 截至 其中 年 元 亿元 万元 人民币 那 呢 吗 啊 吧 呀".split()
-)
-ALIASES = {
-    "营收": "营业收入",
-    "营业额": "营业收入",
-    "归母净利润": "归属于上市公司股东的净利润",
-    "ROE": "净资产收益率",
-    "EPS": "每股收益",
-}
-COMPARE_FILLER = set(
-    "对比 比较 相比 相较 差异 区别 哪个 哪只 哪家 更多 更少 更大 更小 更高 更低 分别 变化 趋势 同比 环比 有多 "
-    "哪 个 更 多 大 小 高 低 有".split()
-)
-
-
-def normalize(text):
-    for a, b in ALIASES.items():
-        text = text.replace(a, b)
-    return text.lower()
-
-
-def tokens(text):
-    return [
-        t
-        for t in jieba.lcut(normalize(text))
-        if t.strip() and re.search(r"[\w\u4e00-\u9fff]", t) and t not in STOP
-    ]
-
-
-def content_terms(query, companies=()):
-    query = normalize(query)
-    for c in sorted(companies, key=len, reverse=True):
-        query = query.replace(c, "")
-    query = re.sub(r"20\d{2}", "", query)
-    # 比较句式词不承载指标信息，不计入覆盖率，否则“哪个更多/相比变化”会把门控分拉低。
-    return set(tokens(query)) - COMPARE_FILLER
-
-
-def coverage(query, text, companies=()):
-    terms = content_terms(query, companies)
-    target = normalize(text)
-    return sum(term in target for term in terms) / len(terms) if terms else 0.0
-
-
-def passage_text(chunk):
-    """精排输入：命中的子块本身（父文档太长，512 token 截断后反而丢失命中位置）。"""
-    return f"{chunk.company} {chunk.period} {chunk.title} {chunk.section}\n{chunk.text}"
-
-
-def near_duplicate(a, b):
-    if a.id == b.id or a.text.strip() == b.text.strip():
-        return True
-    if a.doc_id == b.doc_id and a.page == b.page:
-        common = max(0, min(a.end, b.end) - max(a.start, b.start))
-        if common / max(1, min(a.end - a.start, b.end - b.start)) >= 0.3:
-            return True
-    at, bt = set(tokens(a.text)), set(tokens(b.text))
-    return len(at & bt) / max(1, len(at | bt)) >= 0.87
+from invest_rag.core.models import Hit
+from invest_rag.retrieval.dense import dense_search, passage_text
+from invest_rag.retrieval.diversity import select_diverse
+from invest_rag.retrieval.fusion import bm25_order, fuse, lexical_scores
+from invest_rag.retrieval.lexical import coverage, mentioned_companies, mentioned_periods, tokens
+from invest_rag.retrieval.rerank import NullReranker
 
 
 class Retriever:
@@ -126,39 +64,19 @@ class Retriever:
                 eligible.append(i)
         if not eligible:
             return [], filters
-        # 先过滤，再在子集中分别做 FAISS 和 BM25，避免 post-filter 丢失候选。
-        matrix = np.ascontiguousarray(self.store.vectors[eligible], dtype="float32")
-        subindex = faiss.IndexFlatIP(matrix.shape[1])
-        subindex.add(matrix)
         scope = [
             value
             for key in ["company", "period"]
             for value in (filters.get(key, []) if isinstance(filters.get(key, []), list) else [filters[key]])
             if value and value not in query
         ]
-        qvector = self.encoder.encode([" ".join(scope + [query])], query=True)
         count = min(len(eligible), self.settings.recall_k)
-        _, dense_order = subindex.search(qvector, count)
-        dense = matrix @ qvector[0]
-        bm25 = BM25Okapi([self.lexical[i] for i in eligible]).get_scores(tokens(query))
-        d_order = list(map(int, dense_order[0]))
-        b_order = [int(i) for i in np.argsort(-bm25, kind="stable")[:count] if bm25[i] > 0]
-        dr = {i: r + 1 for r, i in enumerate(d_order)}
-        br = {i: r + 1 for r, i in enumerate(b_order)}
+        # 先过滤，再在子集中分别做 FAISS 和 BM25，避免 post-filter 丢失候选。
+        matrix, _, dense, d_order = dense_search(self.store, self.encoder, eligible, query, scope, count)
+        bm25 = lexical_scores([self.lexical[i] for i in eligible], tokens(query))
+        b_order = bm25_order(bm25, count)
         candidates = set(d_order) | set(b_order)
-        scores = {}
-        for i in candidates:
-            if strategy == "dense":
-                scores[i] = float(dense[i])
-            elif strategy == "bm25":
-                scores[i] = float(bm25[i])
-            elif fusion == "rrf":
-                scores[i] = sum(1 / (self.settings.rrf_k + rank[i]) for rank in [dr, br] if i in rank)
-            else:
-                # 明确使用候选子集 min-max 归一化，再做 0.7 / 0.3 融合。
-                dn = (dense[i] - dense.min()) / max(float(np.ptp(dense)), 1e-8)
-                bn = (bm25[i] - bm25.min()) / max(float(np.ptp(bm25)), 1e-8)
-                scores[i] = float(0.7 * dn + 0.3 * bn)
+        scores, dr, br = fuse(candidates, dense, bm25, d_order, b_order, strategy, fusion, self.settings.rrf_k)
         ranked = sorted(candidates, key=lambda i: (-scores[i], self.store.chunks[eligible[i]].id))
         limit = top_k or self.settings.top_k
         relevance = dict(scores)
@@ -180,31 +98,9 @@ class Retriever:
             except Exception as exc:
                 # 推理失败不阻塞回答：保留 RRF 顺序，并在 trace 中如实记录。
                 self.last_rerank = {"enabled": False, "reason": f"failed:{type(exc).__name__}"}
-        selected = []
+        chunks = {i: self.store.chunks[eligible[i]] for i in relevance}
         if diversify:
-            normalized = {
-                i: (relevance[i] - min(relevance.values()))
-                / max(max(relevance.values()) - min(relevance.values()), 1e-8)
-                for i in relevance
-            }
-            while ranked and len(selected) < limit:
-                if not selected:
-                    best = ranked[0]
-                else:
-                    best = max(
-                        ranked,
-                        key=lambda i: (
-                            self.settings.mmr_lambda * normalized[i]
-                            - (1 - self.settings.mmr_lambda)
-                            * max(float(matrix[i] @ matrix[j]) for j in selected)
-                        ),
-                    )
-                ranked.remove(best)
-                if not any(
-                    near_duplicate(self.store.chunks[eligible[best]], self.store.chunks[eligible[j]])
-                    for j in selected
-                ):
-                    selected.append(best)
+            selected = select_diverse(ranked, relevance, matrix, chunks, self.settings.mmr_lambda, limit)
         else:
             selected = ranked[:limit]
         return [

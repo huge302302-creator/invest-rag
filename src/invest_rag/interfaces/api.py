@@ -8,10 +8,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from typing import Literal
 
-from .cli import load_service
-from .config import ROOT
-from .schemas import AnswerResponse
-from .session import SessionStore
+from invest_rag.core.config import ROOT
+from invest_rag.interfaces.cli import load_service
+from invest_rag.interfaces.schemas import AnswerResponse
+from invest_rag.memory.session import SessionStore
 
 
 @asynccontextmanager

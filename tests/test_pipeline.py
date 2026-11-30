@@ -5,12 +5,13 @@ import json
 import numpy as np
 import pytest
 
-from invest_rag.config import DISCLAIMER, Settings
-from invest_rag.documents import load_chunks, read_document, split_text
-from invest_rag.generation import policy_reason, validate_selections
-from invest_rag.index import IndexStore
-from invest_rag.models import Chunk, Hit
-from invest_rag.service import RAGService
+from invest_rag.core.config import DISCLAIMER, Settings
+from invest_rag.data.documents import load_chunks, read_document, split_text
+from invest_rag.guardrails.faithfulness import validate_selections
+from invest_rag.guardrails.scope import policy_reason
+from invest_rag.indexing.store import IndexStore
+from invest_rag.core.models import Chunk, Hit
+from invest_rag.core.pipeline import RAGService
 
 
 class LocalEncoder:
@@ -91,7 +92,7 @@ def test_unknown_subject_in_question_never_substitutes_another_company(built):
 
 
 def test_import_tracks_metadata_and_rejects_duplicate(tmp_path):
-    from invest_rag.ingest import ingest_file
+    from invest_rag.data.ingest import ingest_file
 
     source = tmp_path / "financial.txt"
     source.write_text("营业收入为100亿元。", encoding="utf-8")
@@ -215,7 +216,7 @@ def test_factual_share_repurchase_is_allowed():
 
 
 def test_rd_expense_is_not_rewritten_as_total_rd_investment():
-    from invest_rag.retrieval import normalize, content_terms
+    from invest_rag.retrieval.lexical import normalize, content_terms
 
     assert normalize("研发费用") == "研发费用"
     assert "报中" not in content_terms("比亚迪2024年报中仰望品牌包含哪些核心技术？", ["比亚迪"])
@@ -251,7 +252,7 @@ def test_llm_cannot_invent_numbers_or_citations():
 
 
 def test_short_excerpt_keeps_exact_financial_metric():
-    from invest_rag.generation import excerpt
+    from invest_rag.generation.context import excerpt
 
     parent = (
         "营业总收入为1741.44亿元，前三季度营收突破千亿。\n"
@@ -301,7 +302,7 @@ def test_llm_failure_falls_back_without_exposing_key(built, monkeypatch):
 
 def test_scanned_pdf_import_rejected_without_partial_files(tmp_path):
     from pypdf import PdfWriter
-    from invest_rag.ingest import ingest_file
+    from invest_rag.data.ingest import ingest_file
 
     source = tmp_path / "scan.pdf"
     writer = PdfWriter()
@@ -315,7 +316,7 @@ def test_scanned_pdf_import_rejected_without_partial_files(tmp_path):
 
 def test_api_validation_and_cross_origin(built, monkeypatch):
     from fastapi.testclient import TestClient
-    import invest_rag.api as api
+    import invest_rag.interfaces.api as api
 
     settings, encoder, store = built
     monkeypatch.setattr(api, "load_service", lambda: RAGService(store, encoder, settings))

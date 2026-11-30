@@ -7,7 +7,8 @@ import shutil
 
 import yaml
 
-from .documents import digest, read_document
+from .documents import read_document
+from .manifest import digest
 
 
 def ingest_file(

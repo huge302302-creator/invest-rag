@@ -4,11 +4,11 @@ from dataclasses import replace
 
 from fastapi.testclient import TestClient
 
-from invest_rag.config import Settings
-from invest_rag.index import IndexStore
-from invest_rag.schemas import AnswerResponse
-from invest_rag.session import Session
-from invest_rag.service import RAGService
+from invest_rag.core.config import Settings
+from invest_rag.indexing.store import IndexStore
+from invest_rag.interfaces.schemas import AnswerResponse
+from invest_rag.memory.session import Session
+from invest_rag.core.pipeline import RAGService
 from test_pipeline import LocalEncoder, write_doc
 
 CONTRACT = {"answer", "citations", "strategy", "gate_reason", "trace_id"}
@@ -88,7 +88,7 @@ def test_response_contract_has_five_required_fields(tmp_path):
 
 
 def test_api_exposes_health_backend_and_metrics(tmp_path, monkeypatch):
-    import invest_rag.api as api
+    import invest_rag.interfaces.api as api
 
     service = build(tmp_path)
     monkeypatch.setattr(api, "load_service", lambda: service)

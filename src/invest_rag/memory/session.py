@@ -10,8 +10,7 @@ from dataclasses import dataclass, field
 
 from .budget import Budget
 from .compact import compact
-from .retrieval import content_terms
-from .router import mentioned_companies, mentioned_periods
+from invest_rag.retrieval.lexical import content_terms, mentioned_companies, mentioned_periods
 
 PRONOUNS = ("它", "它们", "他们", "她们", "该公司", "这家公司", "这家企业", "该企业", "上述公司")
 ANSWER_HEAD_CHARS = 120

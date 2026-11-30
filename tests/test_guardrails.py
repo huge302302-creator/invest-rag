@@ -6,13 +6,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from invest_rag.config import Settings
-from invest_rag.faithfulness import anchor_of, sufficiency
-from invest_rag.generation import generate
-from invest_rag.injection import contains_instruction, input_injection_reason, scan_document
-from invest_rag.index import IndexStore
-from invest_rag.models import Chunk, Hit
-from invest_rag.service import RAGService
+from invest_rag.core.config import Settings
+from invest_rag.guardrails.faithfulness import anchor_of, sufficiency
+from invest_rag.generation.compose import generate
+from invest_rag.guardrails.injection import contains_instruction, input_injection_reason, scan_document
+from invest_rag.indexing.store import IndexStore
+from invest_rag.core.models import Chunk, Hit
+from invest_rag.core.pipeline import RAGService
 from test_pipeline import LocalEncoder, write_doc
 
 INJECTED_BODY = (

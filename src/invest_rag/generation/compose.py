@@ -1,52 +1,12 @@
-"""默认直接引用证据；可选 LLM 仅选择/压缩原文，不接受无出处的自由生成。"""
+"""回答组装：默认直接引用证据；可选 LLM 仅选择/压缩原文，不接受无出处的自由生成。"""
 
 import json
 import os
 import re
 
-from .config import DISCLAIMER
-from .faithfulness import METRICS, sufficiency, validate_selections  # noqa: F401  (对外保持旧导入路径)
-from .retrieval import content_terms, normalize
-from .scope import POLICY_PATTERNS, policy_reason  # noqa: F401
-
-
-def gate(hits, settings):
-    supported = [
-        h
-        for h in hits
-        if h.dense_score >= settings.dense_threshold and h.coverage >= settings.coverage_threshold
-    ]
-    return supported
-
-
-def excerpt(question, hit, companies, limit=900):
-    # 小块召回，大块提供证据，保留财务表格的表头、单位与对比年度。
-    text = hit.chunk.parent_text or hit.chunk.text
-    if len(text) <= limit:
-        return text.strip()
-    terms = content_terms(question, companies)
-    metrics = METRICS
-    compact_query = re.sub(r"\s+", "", normalize(question))
-    anchors = [metric for metric in metrics if metric in compact_query]
-    longest = max(anchors, key=len) if anchors else ""
-    lines = text.splitlines(keepends=True)
-    candidates = []
-    position = 0
-    for i, line in enumerate(lines):
-        window = "".join(lines[i : i + 3])
-        compact = re.sub(r"\s+", "", normalize(window))
-        lexical = sum(term in compact for term in terms) / max(1, len(terms))
-        raw_window = re.sub(r"\s+", "", window.lower())
-        raw_line = re.sub(r"\s+", "", line.lower())
-        exact = 6 if longest and longest in raw_window else 0
-        if longest and raw_line.startswith(longest):
-            exact += 2
-        numeric = 0.5 if re.search(r"\d[\d,]*\.\d+|\d{3,}", line) else 0
-        candidates.append((lexical + exact + numeric, position))
-        position += len(line)
-    center = max(candidates, key=lambda item: item[0])[1] if candidates else 0
-    start = max(0, min(center - 180, len(text) - limit))
-    return text[start : start + limit].strip()
+from invest_rag.core.config import DISCLAIMER
+from invest_rag.generation.context import excerpt
+from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
 
 
 def generate(question, hits, companies, enable_llm=False, conversation=""):

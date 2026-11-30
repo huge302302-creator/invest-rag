@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-11-28T08:56:32.015414+00:00",
+  "created_at": "2026-11-30T10:22:09.207037+00:00",
   "model_signature": "257f373a1361fb9bc59d24e556db8c0a62a0b9e8935a09fbabda7abdb0536615",
   "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
   "index": {
@@ -26,7 +26,7 @@
     "source_group_recall": 1.0,
     "evidence_anchor_coverage": 1.0,
     "duplicate_ratio": 0.0,
-    "p50_ms": 23.712099995464087,
+    "p50_ms": 13.638250005897135,
     "rows": [
       {
         "id": "Q01",
@@ -49,7 +49,7 @@
             "2024"
           ]
         },
-        "latency_ms": 16.023799951653928
+        "latency_ms": 9.366300000692718
       },
       {
         "id": "Q02",
@@ -72,7 +72,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.940299976151437
+        "latency_ms": 16.119000007165596
       },
       {
         "id": "Q03",
@@ -95,7 +95,7 @@
             "2024"
           ]
         },
-        "latency_ms": 12.616399966645986
+        "latency_ms": 9.10229999863077
       },
       {
         "id": "Q04",
@@ -118,7 +118,7 @@
             "2024"
           ]
         },
-        "latency_ms": 13.043100014328957
+        "latency_ms": 6.881499997689389
       },
       {
         "id": "Q05",
@@ -141,7 +141,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.429099983535707
+        "latency_ms": 13.200200002756901
       },
       {
         "id": "Q06",
@@ -164,7 +164,7 @@
             "2024"
           ]
         },
-        "latency_ms": 23.531400016508996
+        "latency_ms": 15.589500006171875
       },
       {
         "id": "Q07",
@@ -187,7 +187,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.112700019031763
+        "latency_ms": 14.305399992736056
       },
       {
         "id": "Q08",
@@ -210,7 +210,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.79449997190386
+        "latency_ms": 13.82180000655353
       },
       {
         "id": "Q09",
@@ -233,7 +233,7 @@
             "2024"
           ]
         },
-        "latency_ms": 19.030300027225167
+        "latency_ms": 12.195600007544272
       },
       {
         "id": "Q10",
@@ -256,7 +256,7 @@
             "2024"
           ]
         },
-        "latency_ms": 22.587899991776794
+        "latency_ms": 12.198299998999573
       },
       {
         "id": "Q11",
@@ -279,7 +279,7 @@
             "2023"
           ]
         },
-        "latency_ms": 23.811799997929484
+        "latency_ms": 15.472099999897182
       },
       {
         "id": "Q12",
@@ -302,7 +302,7 @@
             "2023"
           ]
         },
-        "latency_ms": 16.7537999805063
+        "latency_ms": 9.204799993312918
       },
       {
         "id": "Q13",
@@ -325,7 +325,7 @@
             "2023"
           ]
         },
-        "latency_ms": 21.32920001167804
+        "latency_ms": 11.008199988282286
       },
       {
         "id": "Q14",
@@ -348,7 +348,7 @@
             "2023"
           ]
         },
-        "latency_ms": 17.16460002353415
+        "latency_ms": 12.616200008778833
       },
       {
         "id": "Q15",
@@ -371,7 +371,7 @@
             "2023"
           ]
         },
-        "latency_ms": 24.45120003540069
+        "latency_ms": 15.550500000244938
       },
       {
         "id": "Q16",
@@ -384,7 +384,7 @@
         "retrieved_documents": [
           "byd_2024_p011",
           "byd_2024_p003",
-          "byd_2024_p011"
+          "byd_2024_p025"
         ],
         "filters": {
           "company": [
@@ -394,7 +394,7 @@
             "2024"
           ]
         },
-        "latency_ms": 20.37049998762086
+        "latency_ms": 13.1975000113016
       },
       {
         "id": "Q17",
@@ -417,7 +417,7 @@
             "2024"
           ]
         },
-        "latency_ms": 21.58689999487251
+        "latency_ms": 12.895399995613843
       },
       {
         "id": "Q18",
@@ -440,7 +440,7 @@
             "2024"
           ]
         },
-        "latency_ms": 21.407300024293363
+        "latency_ms": 12.616599997272715
       },
       {
         "id": "Q19",
@@ -463,7 +463,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.944800010416657
+        "latency_ms": 14.49750000028871
       },
       {
         "id": "Q20",
@@ -486,7 +486,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.109499994665384
+        "latency_ms": 15.299799997592345
       },
       {
         "id": "Q21",
@@ -509,7 +509,7 @@
             "2024"
           ]
         },
-        "latency_ms": 23.927400005050004
+        "latency_ms": 16.58490000409074
       },
       {
         "id": "Q22",
@@ -532,7 +532,7 @@
             "2024"
           ]
         },
-        "latency_ms": 19.46059998590499
+        "latency_ms": 10.427100001834333
       },
       {
         "id": "Q23",
@@ -555,7 +555,7 @@
             "2024"
           ]
         },
-        "latency_ms": 17.538200016133487
+        "latency_ms": 12.07579999754671
       },
       {
         "id": "Q24",
@@ -578,7 +578,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.94860003935173
+        "latency_ms": 15.023400002974086
       },
       {
         "id": "Q25",
@@ -601,7 +601,7 @@
             "2024"
           ]
         },
-        "latency_ms": 23.61239999299869
+        "latency_ms": 13.454700005240738
       },
       {
         "id": "Q26",
@@ -620,7 +620,7 @@
           "company": "贵州茅台",
           "period": "2023"
         },
-        "latency_ms": 25.892699952237308
+        "latency_ms": 17.74890000524465
       },
       {
         "id": "Q27",
@@ -639,7 +639,7 @@
           "company": "比亚迪",
           "period": "2024"
         },
-        "latency_ms": 27.321299945469946
+        "latency_ms": 16.975099992123432
       },
       {
         "id": "Q28",
@@ -663,7 +663,7 @@
             "2024"
           ]
         },
-        "latency_ms": 28.657599992584437
+        "latency_ms": 15.732600004412234
       },
       {
         "id": "Q29",
@@ -687,7 +687,7 @@
             "2024"
           ]
         },
-        "latency_ms": 30.062400037422776
+        "latency_ms": 17.230400000698864
       },
       {
         "id": "Q30",
@@ -711,7 +711,7 @@
             "2024"
           ]
         },
-        "latency_ms": 24.377099995035678
+        "latency_ms": 16.16890000877902
       }
     ]
   },
@@ -728,10 +728,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "6d45851131fd",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -740,28 +753,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "73533da988e10b845d7af69c",
               "dense": 0.7033,
               "bm25": 6.2328,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "85375a79277f2f7ed77c6073",
               "dense": 0.695,
               "bm25": 3.1221,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             },
             {
               "id": "785da69883cab77adfc09c5a",
               "dense": 0.6522,
               "bm25": 3.4994,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 4,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 16.1
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 2.2,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 5.8,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 1.0,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 0.6,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 9.6
         }
       },
       {
@@ -770,10 +847,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "5db850dcbb33",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "比亚迪"
@@ -782,28 +872,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "d94eedf4d11bc1a43cc8c30f",
               "dense": 0.7255,
-              "bm25": 14.0476,
-              "coverage": 1.0
+              "bm25": 14.0483,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "110106da38df89df1723a989",
               "dense": 0.7068,
               "bm25": 5.5233,
-              "coverage": 0.25
+              "coverage": 0.25,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "50f31dc327f41c2438dbcb73",
               "dense": 0.6833,
-              "bm25": 4.081,
-              "coverage": 0.25
+              "bm25": 4.0811,
+              "coverage": 0.25,
+              "fused_rank": 5,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 19.6
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 10.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.1,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.0,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 11.7
         }
       },
       {
@@ -812,10 +966,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "549fefa259dd",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -824,28 +991,92 @@
               "2023"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "add063a62448b73754e23f3b",
               "dense": 0.686,
               "bm25": 11.9458,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "94ec92812160148a2f0bcf99",
               "dense": 0.6096,
               "bm25": 6.8023,
-              "coverage": 0.6667
+              "coverage": 0.6667,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "989847ca9a84286b2f47399a",
               "dense": 0.6263,
               "bm25": 4.3377,
-              "coverage": 0.3333
+              "coverage": 0.3333,
+              "fused_rank": 4,
+              "rerank_score": null
             }
           ],
           "passed_gate": 2,
-          "latency_ms": 18.9
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 7.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.1,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 8.9
         }
       },
       {
@@ -854,10 +1085,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "e9d4c43fa33c",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "比亚迪"
@@ -866,28 +1110,94 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "1f790896921c5d23c68b776b",
               "dense": 0.7322,
-              "bm25": 11.5592,
-              "coverage": 0.6
+              "bm25": 11.5593,
+              "coverage": 0.6,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "554e7c750318f7250d5ab746",
               "dense": 0.7172,
-              "bm25": 16.4586,
-              "coverage": 0.6
+              "bm25": 16.4592,
+              "coverage": 0.6,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "7bd8c11431f7e04ebd213427",
               "dense": 0.7253,
-              "bm25": 13.4068,
-              "coverage": 0.8
+              "bm25": 13.4071,
+              "coverage": 0.8,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 24.3
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 0.8,
+            "missing": [
+              "使用"
+            ],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.1,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 8.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.1,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 0.6,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 9.4
         }
       },
       {
@@ -896,10 +1206,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "f4245409de5d",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -908,28 +1231,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "22396abb0222d17a502c9fb6",
               "dense": 0.6664,
               "bm25": 13.8341,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "4f51c350312b146bbe909c6c",
               "dense": 0.6969,
               "bm25": 4.4711,
-              "coverage": 0.3333
+              "coverage": 0.3333,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "581dfc0bd3b42e4405797c09",
               "dense": 0.6556,
               "bm25": 4.945,
-              "coverage": 0.5
+              "coverage": 0.5,
+              "fused_rank": 4,
+              "rerank_score": null
             }
           ],
           "passed_gate": 2,
-          "latency_ms": 19.8
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 7.7,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 2.3,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 10.2
         }
       },
       {
@@ -938,33 +1325,88 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "f8a36a30edb4",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "01836851df7f3d62335b542a",
               "dense": 0.1477,
-              "bm25": 3.3433,
-              "coverage": 0.25
+              "bm25": 3.3337,
+              "coverage": 0.25,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "61680a8d37a35b140ee5b4be",
               "dense": 0.3017,
               "bm25": 0.0,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "a96bfabc370fef9fa04fc8e0",
               "dense": 0.2412,
-              "bm25": 3.1085,
-              "coverage": 0.25
+              "bm25": 3.1086,
+              "coverage": 0.25,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 19.8
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 12.2,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 12.2
         }
       },
       {
@@ -973,33 +1415,88 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "fad0fa214e83",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "1758004d99b7e7743d4e285d",
               "dense": 0.1917,
               "bm25": 5.7765,
-              "coverage": 0.1667
+              "coverage": 0.1667,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "7d0096cc98b6252f75562fd2",
               "dense": 0.2538,
               "bm25": 0.0,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 4,
+              "rerank_score": null
             },
             {
               "id": "40fcc9186fccdee9f2fcd5fa",
               "dense": 0.2717,
               "bm25": 0.0,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 19.1
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 10.7,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 10.7
         }
       },
       {
@@ -1008,10 +1505,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "2f3b9efeb30b",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1020,28 +1530,74 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "4f51c350312b146bbe909c6c",
               "dense": 0.6528,
               "bm25": 3.4187,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "85375a79277f2f7ed77c6073",
               "dense": 0.607,
               "bm25": 3.1221,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "10a909e6bcf8dacea4df8425",
               "dense": 0.5851,
               "bm25": 3.2238,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 10.8
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 7.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 7.6
         }
       },
       {
@@ -1050,10 +1606,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "8ff2a1426762",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "比亚迪"
@@ -1062,28 +1631,74 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "58bc616456873e7bf6533125",
               "dense": 0.6054,
-              "bm25": 2.4301,
-              "coverage": 0.0
+              "bm25": 2.4298,
+              "coverage": 0.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "7b47cf04391bb801818f7dc5",
               "dense": 0.6092,
-              "bm25": 2.2973,
-              "coverage": 0.0
+              "bm25": 2.2971,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "f4c8fb49669fb258429729bd",
               "dense": 0.6014,
-              "bm25": 2.2391,
-              "coverage": 0.0
+              "bm25": 2.2388,
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 9.0
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 4.5,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 4.5
         }
       },
       {
@@ -1092,10 +1707,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "716c1b66ea4c",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1104,9 +1732,49 @@
               "2022"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
-          "latency_ms": 0.2
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 0.1
         }
       },
       {
@@ -1115,10 +1783,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "30f851e3b309",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "比亚迪"
@@ -1127,8 +1808,48 @@
               "2025"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
           "latency_ms": 0.1
         }
       },
@@ -1138,10 +1859,21 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "a18e3210ceb0",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "宁德时代"
@@ -1150,8 +1882,48 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
           "latency_ms": 0.1
         }
       },
@@ -1161,10 +1933,21 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "a9c07c90db65",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "华为"
@@ -1173,8 +1956,48 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
           "latency_ms": 0.1
         }
       }
@@ -1193,10 +2016,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "64a34f96c2e9",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1205,28 +2041,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "e6e9fe877d0a1c35c7d545a7",
               "dense": 0.7149,
               "bm25": 14.5855,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "3a2c62fbd2de295e2a08fdba",
               "dense": 0.7059,
               "bm25": 4.7239,
-              "coverage": 0.3333
+              "coverage": 0.3333,
+              "fused_rank": 3,
+              "rerank_score": null
             },
             {
               "id": "5308f2a450192b19e9460fe8",
               "dense": 0.6721,
               "bm25": 6.7833,
-              "coverage": 0.3333
+              "coverage": 0.3333,
+              "fused_rank": 4,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 13.7
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 6.5,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 0.0,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 6.5
         }
       },
       {
@@ -1235,10 +2135,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "821026c8d7ca",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "比亚迪"
@@ -1247,28 +2160,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "2093fb9c658eb92ac6c63670",
               "dense": 0.8024,
-              "bm25": 14.3253,
-              "coverage": 1.0
+              "bm25": 14.3256,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "01836851df7f3d62335b542a",
               "dense": 0.7812,
-              "bm25": 10.6109,
-              "coverage": 1.0
+              "bm25": 10.8661,
+              "coverage": 1.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "368862e87429c4238133cfa9",
               "dense": 0.7631,
-              "bm25": 11.7217,
-              "coverage": 1.0
+              "bm25": 11.722,
+              "coverage": 1.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 2,
-          "latency_ms": 20.7
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 10.3,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.3,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 11.8
         }
       },
       {
@@ -1277,10 +2254,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "bb7dde55155c",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1289,28 +2279,92 @@
               "2023"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "5e8504aa343d78b61a4af5a8",
               "dense": 0.6624,
               "bm25": 11.2448,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "60243eded10f318c163775df",
               "dense": 0.7144,
               "bm25": 3.4769,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "d05c152f8394590867027751",
               "dense": 0.6738,
               "bm25": 3.2227,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 18.7
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 7.1,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.3,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 8.7
         }
       },
       {
@@ -1319,10 +2373,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "13211865a57b",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "比亚迪"
@@ -1331,28 +2398,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "d94eedf4d11bc1a43cc8c30f",
               "dense": 0.7745,
-              "bm25": 7.7564,
-              "coverage": 1.0
+              "bm25": 7.7566,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "110106da38df89df1723a989",
               "dense": 0.734,
               "bm25": 5.5233,
-              "coverage": 0.5
+              "coverage": 0.5,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "6a861d3045ed776ac15a71f4",
               "dense": 0.7428,
               "bm25": 4.8771,
-              "coverage": 0.5
+              "coverage": 0.5,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 1,
-          "latency_ms": 17.8
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.1,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 7.9,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.1,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 0.5,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 8.6
         }
       },
       {
@@ -1361,10 +2492,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "ca117d271a60",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1373,28 +2517,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "4f51c350312b146bbe909c6c",
               "dense": 0.6932,
               "bm25": 4.7991,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "ad0de0b8c2050e7839bd8221",
               "dense": 0.6755,
               "bm25": 4.048,
-              "coverage": 1.0
+              "coverage": 1.0,
+              "fused_rank": 4,
+              "rerank_score": null
             },
             {
               "id": "0e97c08d20906ab03d9e3b0e",
               "dense": 0.6809,
               "bm25": 3.9699,
-              "coverage": 0.5
+              "coverage": 0.5,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 2,
-          "latency_ms": 16.0
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 8.5,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.6,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 10.5
         }
       },
       {
@@ -1403,10 +2611,23 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "d49a3637bfa8",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
           "filters": {
             "company": [
               "比亚迪"
@@ -1415,28 +2636,92 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "cea27144fc0a1de43b0c7840",
               "dense": 0.78,
-              "bm25": 11.5095,
-              "coverage": 1.0
+              "bm25": 11.5097,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "58bc616456873e7bf6533125",
               "dense": 0.7507,
               "bm25": 8.1878,
-              "coverage": 0.75
+              "coverage": 0.75,
+              "fused_rank": 3,
+              "rerank_score": null
             },
             {
               "id": "368862e87429c4238133cfa9",
               "dense": 0.7339,
-              "bm25": 9.3743,
-              "coverage": 0.75
+              "bm25": 9.3745,
+              "coverage": 0.75,
+              "fused_rank": 2,
+              "rerank_score": null
             }
           ],
           "passed_gate": 2,
-          "latency_ms": 18.0
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 5.9,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.1,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.0,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.1,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 7.1
         }
       },
       {
@@ -1445,33 +2730,88 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "9adfac28ec02",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "eac551347461fd8542ab5ffe",
               "dense": 0.2235,
               "bm25": 0.0,
-              "coverage": 0.25
+              "coverage": 0.25,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "d1a7e4b9107c9db819a0bd21",
               "dense": 0.2174,
               "bm25": 0.0,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "c5c8bcd47ec94982863ab0ff",
               "dense": 0.2156,
               "bm25": 0.0,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 19.8
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 12.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 12.6
         }
       },
       {
@@ -1480,33 +2820,88 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "145c503fec3c",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "eac551347461fd8542ab5ffe",
               "dense": 0.314,
-              "bm25": 3.5519,
-              "coverage": 0.4
+              "bm25": 3.5521,
+              "coverage": 0.5,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "d1a7e4b9107c9db819a0bd21",
               "dense": 0.153,
-              "bm25": 3.8313,
-              "coverage": 0.2
+              "bm25": 3.8314,
+              "coverage": 0.25,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "106068d907719e05405fcda4",
               "dense": 0.3039,
               "bm25": 0.0,
-              "coverage": 0.2
+              "coverage": 0.25,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 25.6
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 14.0,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 14.0
         }
       },
       {
@@ -1515,10 +2910,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "2aebd2ea154f",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1527,28 +2935,74 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "785da69883cab77adfc09c5a",
               "dense": 0.5915,
               "bm25": 3.4994,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "4f51c350312b146bbe909c6c",
               "dense": 0.5646,
               "bm25": 3.4187,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "0e97c08d20906ab03d9e3b0e",
               "dense": 0.5478,
               "bm25": 3.3798,
-              "coverage": 0.0
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 8.1
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 4.2,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 4.2
         }
       },
       {
@@ -1557,10 +3011,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "74ccdb74c1d1",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "比亚迪"
@@ -1569,28 +3036,74 @@
               "2024"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [
             {
               "id": "01836851df7f3d62335b542a",
               "dense": 0.6378,
-              "bm25": 3.5268,
-              "coverage": 0.3333
+              "bm25": 3.7969,
+              "coverage": 0.3333,
+              "fused_rank": 1,
+              "rerank_score": null
             },
             {
               "id": "58bc616456873e7bf6533125",
               "dense": 0.639,
-              "bm25": 2.4301,
-              "coverage": 0.0
+              "bm25": 2.4298,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
             },
             {
               "id": "2093fb9c658eb92ac6c63670",
               "dense": 0.5988,
-              "bm25": 3.6898,
-              "coverage": 0.3333
+              "bm25": 3.6897,
+              "coverage": 0.3333,
+              "fused_rank": 3,
+              "rerank_score": null
             }
           ],
           "passed_gate": 0,
-          "latency_ms": 15.0
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 8.8,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 8.8
         }
       },
       {
@@ -1599,10 +3112,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "46fa0ef4b6b6",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "比亚迪"
@@ -1611,9 +3137,49 @@
               "2022"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
-          "latency_ms": 0.2
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 0.1
         }
       },
       {
@@ -1622,10 +3188,23 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "strategy": "hybrid",
+          "trace_id": "3168d9027c7a",
+          "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
           "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
           "filters": {
             "company": [
               "贵州茅台"
@@ -1634,9 +3213,49 @@
               "2025"
             ]
           },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
           "retrieved": [],
           "passed_gate": 0,
-          "latency_ms": 0.1
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.1,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.0
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.1,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.0,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.0,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 0.2
         }
       }
     ]

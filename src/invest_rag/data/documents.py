@@ -1,6 +1,5 @@
 """显式元数据、结构分块及可核验的原文字符偏移。PDF 不做 OCR。"""
 
-import hashlib
 import json
 import re
 from pathlib import Path
@@ -8,13 +7,8 @@ from pathlib import Path
 import yaml
 from pypdf import PdfReader
 
-from .models import Chunk
-
-REQUIRED = ("doc_id", "title", "company", "period", "doc_type", "source_url")
-
-
-def digest(value: str) -> str:
-    return hashlib.sha256(value.encode("utf-8")).hexdigest()
+from invest_rag.core.models import Chunk
+from invest_rag.data.manifest import REQUIRED, digest, validate_metadata
 
 
 def read_document(path: Path):
@@ -37,13 +31,7 @@ def read_document(path: Path):
             raise ValueError(f"PDF 无有效文本层，不支持扫描件：{path.name}")
     else:
         raise ValueError(f"不支持的格式：{path.suffix}")
-    if not isinstance(meta, dict) or any(not str(meta.get(k, "")).strip() for k in REQUIRED):
-        raise ValueError(f"元数据字段不完整：{path.name}，必填 {REQUIRED}")
-    for key in REQUIRED:
-        meta[key] = str(meta[key])
-    if not re.match(r"^https?://", meta["source_url"]):
-        raise ValueError("source_url 必须是 HTTP(S) 原始来源")
-    return meta, pages
+    return validate_metadata(meta, path.name), pages
 
 
 def split_text(text: str, size: int, overlap: int):

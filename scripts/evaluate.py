@@ -9,11 +9,12 @@ from time import perf_counter
 
 import numpy as np
 
-from invest_rag.config import ROOT, Settings
-from invest_rag.embeddings import BGEEncoder
-from invest_rag.index import IndexStore
-from invest_rag.retrieval import Retriever, near_duplicate
-from invest_rag.service import RAGService
+from invest_rag.core.config import ROOT, Settings
+from invest_rag.indexing.embeddings import BGEEncoder
+from invest_rag.indexing.store import IndexStore
+from invest_rag.retrieval.diversity import near_duplicate
+from invest_rag.retrieval.service import Retriever
+from invest_rag.core.pipeline import RAGService
 
 
 def read_cases(name):

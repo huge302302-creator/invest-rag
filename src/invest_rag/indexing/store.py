@@ -8,8 +8,9 @@ from pathlib import Path
 import faiss
 import numpy as np
 
-from .documents import digest, load_chunks
-from .models import Chunk
+from invest_rag.core.models import Chunk
+from invest_rag.data.documents import load_chunks
+from invest_rag.data.manifest import digest
 
 
 def embedding_text(chunk: Chunk):

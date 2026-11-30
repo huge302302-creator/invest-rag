@@ -1,13 +1,15 @@
-from .config import DISCLAIMER
-from .generation import excerpt, gate, generate
-from .injection import input_injection_reason, scan_document
-from .metrics import Metrics
-from .models import Answer
-from .retrieval import Retriever
-from .router import DEFINITIONS, Router, glossary_answer
-from .scope import policy_reason
-from .session import ANSWER_HEAD_CHARS, Turn
-from .trace import Trace
+from invest_rag.core.config import DISCLAIMER
+from invest_rag.core.models import Answer
+from invest_rag.generation.compose import generate
+from invest_rag.generation.context import excerpt
+from invest_rag.generation.gate import gate
+from invest_rag.guardrails.injection import input_injection_reason, scan_document
+from invest_rag.memory.session import ANSWER_HEAD_CHARS, Turn
+from invest_rag.observability.metrics import Metrics
+from invest_rag.observability.trace import Trace
+from invest_rag.retrieval.router import DEFINITIONS, Router, glossary_answer
+from invest_rag.retrieval.service import Retriever
+from invest_rag.guardrails.scope import policy_reason
 
 
 class RAGService:

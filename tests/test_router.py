@@ -4,10 +4,11 @@ from dataclasses import replace
 
 import pytest
 
-from invest_rag.config import DISCLAIMER, Settings
-from invest_rag.index import IndexStore
-from invest_rag.router import Router, glossary_terms, mentioned_periods
-from invest_rag.service import RAGService
+from invest_rag.core.config import DISCLAIMER, Settings
+from invest_rag.indexing.store import IndexStore
+from invest_rag.retrieval.lexical import mentioned_periods
+from invest_rag.retrieval.router import Router, glossary_terms
+from invest_rag.core.pipeline import RAGService
 from test_pipeline import LocalEncoder, write_doc
 
 
@@ -103,7 +104,7 @@ def test_refusal_keeps_route_intent_in_trace(built):
 
 
 def test_compare_filler_words_do_not_lower_coverage():
-    from invest_rag.retrieval import content_terms
+    from invest_rag.retrieval.lexical import content_terms
 
     companies = ["贵州茅台", "比亚迪"]
     assert content_terms("比亚迪和贵州茅台的研发投入哪个更多？", companies) == content_terms(

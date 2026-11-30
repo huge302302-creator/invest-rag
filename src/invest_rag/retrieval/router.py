@@ -11,8 +11,9 @@
 import re
 from dataclasses import dataclass, field
 
-from .injection import input_injection_reason
-from .scope import policy_reason
+from invest_rag.guardrails.injection import input_injection_reason
+from invest_rag.guardrails.scope import policy_reason
+from invest_rag.retrieval.lexical import mentioned_companies, mentioned_periods
 
 STRATEGIES = ("DIRECT", "FACTUAL", "FILTER", "COMPARE", "REFUSE")
 
@@ -49,7 +50,6 @@ DEFINITIONS = {
 CONCEPT_PATTERN = re.compile(r"什么是|是什么意思|是什么|何为|定义|含义|解释一下|解释|怎么理解|有什么区别|区别是什么")
 COMPARE_PATTERN = re.compile(r"对比|比较|相比|相较|差异|区别|哪个更|谁更|更高|更低|分别|变化|增长|下降|减少|趋势|同比|环比")
 RESTRICT_PATTERN = re.compile(r"只看|仅看|只限|仅限|限定|只要|只考虑|只查|仅查")
-PERIOD_PATTERN = re.compile(r"(?<!\d)(20\d{2}(?:Q[1-4]|H[12])?)(?!\d)")
 
 
 @dataclass
@@ -69,14 +69,6 @@ class Route:
             "periods": self.periods,
             "glossary": self.glossary,
         }
-
-
-def mentioned_companies(query, companies):
-    return [c for c in companies if c in query or (c == "贵州茅台" and "茅台" in query)]
-
-
-def mentioned_periods(query):
-    return sorted(set(PERIOD_PATTERN.findall(query)))
 
 
 def glossary_terms(query):
