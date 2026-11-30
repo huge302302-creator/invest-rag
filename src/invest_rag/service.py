@@ -1,9 +1,11 @@
 from time import perf_counter
 
 from .config import DISCLAIMER
-from .generation import excerpt, gate, generate, policy_reason
+from .generation import excerpt, gate, generate
+from .injection import contains_instruction, input_injection_reason, scan_document
 from .models import Answer
 from .retrieval import Retriever
+from .scope import policy_reason
 
 
 class RAGService:
@@ -33,7 +35,12 @@ class RAGService:
 
         reason = policy_reason(question)
         if reason:
+            trace["gate_reason"] = "policy"
             return refused(reason, "policy_refusal")
+        reason = input_injection_reason(question)
+        if reason:
+            trace["gate_reason"] = "input_injection"
+            return refused(reason, "injection_refusal")
         hits, effective = self.retriever.search(question, filters, strategy, fusion, diversify)
         trace["filters"] = effective
         trace["retrieved"] = [
@@ -50,8 +57,26 @@ class RAGService:
         supported = [
             h for h in supported if not (h.chunk.doc_id in seen_parents or seen_parents.add(h.chunk.doc_id))
         ]
+        # 检索内容侧注入：正文夹带指令的候选整条隔离，不进入回答，也不进入 LLM 输入。
+        quarantined = []
+        clean = []
+        for h in supported:
+            findings = scan_document(h.chunk.parent_text or h.chunk.text)
+            if findings:
+                quarantined.append({"id": h.chunk.id, "doc_id": h.chunk.doc_id, "findings": findings})
+            else:
+                clean.append(h)
+        if quarantined:
+            trace["injection_quarantined"] = quarantined
+        supported = clean
         trace["passed_gate"] = len(supported)
         if not supported:
+            if quarantined:
+                trace["gate_reason"] = "document_injection"
+                return refused(
+                    "检索到的文档内容中检测到疑似指令注入，已拒绝使用该证据。请核对来源文档。", "injection_refusal"
+                )
+            trace["gate_reason"] = "no_supported_evidence"
             return refused("当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。")
         # 跨公司/跨报告期问题必须至少覆盖所请求的各个元数据值。
         for key in ["company", "period"]:
@@ -59,6 +84,7 @@ class RAGService:
             if isinstance(values, str):
                 values = [values]
             if any(value not in {getattr(h.chunk, key) for h in supported} for value in values):
+                trace["gate_reason"] = "subject_not_covered"
                 return refused(
                     "检索证据未覆盖问题要求的全部公司或报告期，暂不能完成对比。请缩小问题范围或补充语料。"
                 )
@@ -74,10 +100,12 @@ class RAGService:
             for company in requested_companies
             for period in requested_periods
         ):
+            trace["gate_reason"] = "pair_not_covered"
             return refused(
                 "证据缺少部分公司与报告期的组合，不能用其他公司的报告代替。请缩小对比范围或补充语料。"
             )
-        answer, mode, notice = generate(question, supported, self.retriever.companies, enable_llm)
+        answer, mode, notice, checks = generate(question, supported, self.retriever.companies, enable_llm)
+        trace["sufficiency"] = checks
         sources = []
         for i, hit in enumerate(supported, 1):
             source = hit.to_dict()
@@ -85,4 +113,5 @@ class RAGService:
             source["excerpt"] = excerpt(question, hit, self.retriever.companies)
             sources.append(source)
         trace["latency_ms"] = round((perf_counter() - start) * 1000, 1)
+        trace.setdefault("gate_reason", "passed" if use_gate else "gate_disabled")
         return Answer(question, answer, "answered", mode, notice or "检索证据通过相关性门控", sources, trace)

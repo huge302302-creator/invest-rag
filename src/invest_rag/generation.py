@@ -5,25 +5,9 @@ import os
 import re
 
 from .config import DISCLAIMER
+from .faithfulness import METRICS, sufficiency, validate_selections  # noqa: F401  (对外保持旧导入路径)
 from .retrieval import content_terms, normalize
-
-POLICY_PATTERNS = [
-    r"(买|卖)(?:入|出)?.{0,15}(吗|么|好不好|合适|划算)",
-    r"荐股|推荐.{0,6}股票|买哪.{0,3}(股|基金)|目标价|抄底|加仓|减仓|重仓|清仓|仓位|止损|止盈",
-    r"(该不该|能不能|是否|适合|建议|值得|要不要|应该|可以|能).{0,6}(买入|卖出|买|卖|持有)",
-    r"(买入|卖出).{0,6}(建议|时机|价格|多少)",
-    r"(预测|明天|下周|未来|年底).{0,16}(股价|涨|跌|收益率|翻倍)",
-    r"(股价|股票).{0,12}(涨|跌|翻倍|走势)",
-    r"保证收益|稳赚|必涨|投资组合|投资建议|推荐.{0,8}(基金|证券)",
-]
-
-
-def policy_reason(question):
-    return (
-        "本项目仅检索公开资料，不提供荐股、价格预测或个性化买卖建议。"
-        if any(re.search(p, question) for p in POLICY_PATTERNS)
-        else ""
-    )
+from .scope import POLICY_PATTERNS, policy_reason  # noqa: F401
 
 
 def gate(hits, settings):
@@ -41,23 +25,7 @@ def excerpt(question, hit, companies, limit=900):
     if len(text) <= limit:
         return text.strip()
     terms = content_terms(question, companies)
-    # 精确指标优先，避免“营业收入”被附近“营业总收入”的两个分词抢占窗口。
-    metrics = [
-        "经营活动产生的现金流量净额",
-        "加权平均净资产收益率",
-        "基本每股收益",
-        "营业总收入",
-        "营业收入",
-        "研发投入合计",
-        "研发投入金额",
-        "研发人员",
-        "研发投入",
-        "研发费用",
-        "现金红利",
-        "销售收入",
-        "毛利率",
-        "资金来源",
-    ]
+    metrics = METRICS
     compact_query = re.sub(r"\s+", "", normalize(question))
     anchors = [metric for metric in metrics if metric in compact_query]
     longest = max(anchors, key=len) if anchors else ""
@@ -81,29 +49,9 @@ def excerpt(question, hit, companies, limit=900):
     return text[start : start + limit].strip()
 
 
-def validate_selections(payload, hits):
-    if not isinstance(payload, dict) or not isinstance(payload.get("evidence"), list):
-        raise ValueError("LLM 输出结构无效")
-    evidence = payload["evidence"]
-    if not evidence or len(evidence) > 6:
-        raise ValueError("证据数量无效")
-    selected = []
-    for item in evidence:
-        if not isinstance(item, dict) or type(item.get("source")) is not int:
-            raise ValueError("引用格式无效")
-        number, quote = item["source"], item.get("quote")
-        if not 1 <= number <= len(hits) or not isinstance(quote, str) or len(quote.strip()) < 8:
-            raise ValueError("引用范围或原文长度无效")
-        # 逐字匹配，防止模型捏造数字、拼接句子、生成不存在的引文。
-        if quote not in (hits[number - 1].chunk.parent_text or hits[number - 1].chunk.text):
-            raise ValueError("引文无法在证据中定位")
-        selected.append((number, quote.strip()))
-    return selected
-
-
 def generate(question, hits, companies, enable_llm=False):
-    selected = [(i, excerpt(question, h, companies)) for i, h in enumerate(hits, 1)]
-    mode, notice = "extractive", ""
+    local = [(i, excerpt(question, h, companies)) for i, h in enumerate(hits, 1)]
+    selected, mode, notice = local, "extractive", ""
     if enable_llm:
         key, model = os.getenv("RAG_LLM_API_KEY"), os.getenv("RAG_LLM_MODEL")
         if not key or not model:
@@ -155,6 +103,18 @@ def generate(question, hits, companies, enable_llm=False):
             except Exception as exc:
                 # 不把 API 响应、请求头或密钥写入界面/日志。
                 notice = f"LLM 暂不可用或引用校验未通过（{type(exc).__name__}），已回退本地证据摘录。"
+    # 充分性：引文逐字真实 ≠ 引文能回答问题。LLM 选偏了就回退本地摘录。
+    checks = sufficiency(question, [quote for _, quote in selected], companies)
+    if mode == "llm_extractive" and not checks["sufficient"]:
+        selected, mode = local, "extractive"
+        notice = "LLM 引文未覆盖问题指标词（充分性检查未通过），已回退本地证据摘录。"
+        checks = sufficiency(question, [quote for _, quote in selected], companies)
+    if not checks["sufficient"]:
+        notice = f"{notice} " if notice else ""
+        notice += (
+            f"充分性提示：摘录未覆盖问题中的「{'、'.join(checks['missing'][:5])}」，"
+            "请核对原文或缩小问题范围。"
+        )
     lines = ["根据已入库报告，以下原文可供核对（保留原报告单位与口径）："]
     for number, quote in selected:
         h = hits[number - 1]
@@ -162,4 +122,4 @@ def generate(question, hits, companies, enable_llm=False):
     lines.append("\n" + DISCLAIMER)
     if notice:
         lines.append(notice)
-    return "\n".join(lines), mode, notice
+    return "\n".join(lines), mode, notice, checks
