@@ -31,6 +31,8 @@ class Hit:
     coverage: float
     dense_rank: int | None = None
     bm25_rank: int | None = None
+    fused_rank: int | None = None
+    rerank_score: float | None = None
 
     def to_dict(self):
         return asdict(self)

@@ -4,13 +4,14 @@ import json
 from .config import Settings
 from .embeddings import BGEEncoder
 from .index import IndexStore
+from .rerank import resolve_reranker
 from .service import RAGService
 
 
 def load_service(settings=None):
     settings = settings or Settings()
     encoder = BGEEncoder(settings.model, settings.cache_dir)
-    return RAGService(IndexStore.load(settings, encoder), encoder, settings)
+    return RAGService(IndexStore.load(settings, encoder), encoder, settings, resolve_reranker(settings))
 
 
 def main():

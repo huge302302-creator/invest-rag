@@ -7,6 +7,7 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 
 from .models import Hit
+from .rerank import NullReranker
 
 jieba.setLogLevel(logging.ERROR)
 STOP = {"中", "包含", "介绍", "告诉", "我们"} | set(
@@ -48,6 +49,11 @@ def coverage(query, text, companies=()):
     return sum(term in target for term in terms) / len(terms) if terms else 0.0
 
 
+def passage_text(chunk):
+    """精排输入：命中的子块本身（父文档太长，512 token 截断后反而丢失命中位置）。"""
+    return f"{chunk.company} {chunk.period} {chunk.title} {chunk.section}\n{chunk.text}"
+
+
 def near_duplicate(a, b):
     if a.id == b.id or a.text.strip() == b.text.strip():
         return True
@@ -60,8 +66,10 @@ def near_duplicate(a, b):
 
 
 class Retriever:
-    def __init__(self, store, encoder, settings):
+    def __init__(self, store, encoder, settings, reranker=None):
         self.store, self.encoder, self.settings = store, encoder, settings
+        self.reranker = reranker if reranker is not None else NullReranker()
+        self.last_rerank = {"enabled": False, "reason": "not_called"}
         self.companies = sorted({c.company for c in store.chunks})
         self.lexical = [tokens(f"{c.company} {c.period} {c.title} {c.text}") for c in store.chunks]
 
@@ -146,11 +154,31 @@ class Retriever:
                 scores[i] = float(0.7 * dn + 0.3 * bn)
         ranked = sorted(candidates, key=lambda i: (-scores[i], self.store.chunks[eligible[i]].id))
         limit = top_k or self.settings.top_k
+        relevance = dict(scores)
+        fused_rank = {i: r + 1 for r, i in enumerate(ranked)}
+        rerank_score = {}
+        self.last_rerank = {
+            "enabled": False,
+            "reason": "too_few_candidates" if self.reranker.enabled else getattr(self.reranker, "reason", "off"),
+        }
+        # 精排插在融合之后、门控之前：只重排融合 top-N，MMR/去重继续在重排后的顺序上进行。
+        if self.reranker.enabled and len(ranked) > limit:
+            pool = ranked[: self.settings.rerank_candidates]
+            passages = [passage_text(self.store.chunks[eligible[i]]) for i in pool]
+            try:
+                order, rerank_scores, self.last_rerank = self.reranker.rerank(query, passages, len(passages))
+                ranked = [pool[i] for i in order]
+                relevance = {pool[i]: float(s) for i, s in enumerate(rerank_scores)}
+                rerank_score = dict(relevance)
+            except Exception as exc:
+                # 推理失败不阻塞回答：保留 RRF 顺序，并在 trace 中如实记录。
+                self.last_rerank = {"enabled": False, "reason": f"failed:{type(exc).__name__}"}
         selected = []
         if diversify:
             normalized = {
-                i: (scores[i] - min(scores.values())) / max(max(scores.values()) - min(scores.values()), 1e-8)
-                for i in ranked
+                i: (relevance[i] - min(relevance.values()))
+                / max(max(relevance.values()) - min(relevance.values()), 1e-8)
+                for i in relevance
             }
             while ranked and len(selected) < limit:
                 if not selected:
@@ -181,6 +209,8 @@ class Retriever:
                 coverage=coverage(query, self.store.chunks[eligible[i]].text, self.companies),
                 dense_rank=dr.get(i),
                 bm25_rank=br.get(i),
+                fused_rank=fused_rank.get(i),
+                rerank_score=rerank_score.get(i),
             )
             for i in selected
         ], filters

@@ -1,0 +1,101 @@
+"""E7 精排增益：Hit@3 / MRR@20 / 全部来源覆盖@3，RRF-only 对照 RRF+Cross-Encoder。无外部 API。
+
+模型未就绪时如实写入 status=not_run，不伪造数字。
+"""
+
+import json
+import sys
+from datetime import datetime, timezone
+from time import perf_counter
+
+import numpy as np
+
+from invest_rag.config import ROOT, Settings
+from invest_rag.embeddings import BGEEncoder
+from invest_rag.index import IndexStore
+from invest_rag.rerank import resolve_reranker
+from invest_rag.retrieval import Retriever
+
+
+def read_cases(name):
+    return [
+        json.loads(line)
+        for line in (ROOT / "data/eval" / name).read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+
+
+def evaluate_rerank(retriever, cases):
+    rows = []
+    for case in cases:
+        start = perf_counter()
+        hits, _ = retriever.search(case["question"], case["filters"], top_k=3)
+        wide, _ = retriever.search(case["question"], case["filters"], top_k=20)
+        docs3 = {h.chunk.doc_id for h in hits}
+        group_hits = [bool(set(g) & docs3) for g in case["expected_groups"]]
+        docs_wide = [h.chunk.doc_id for h in wide]
+        first = next(
+            (r for r, doc in enumerate(docs_wide, 1) if any(doc in g for g in case["expected_groups"])),
+            None,
+        )
+        rows.append(
+            dict(
+                id=case["id"],
+                hit_at_3=any(group_hits),
+                all_sources_at_3=all(group_hits),
+                reciprocal_rank=1 / first if first else 0.0,
+                latency_ms=(perf_counter() - start) * 1000,
+                rerank_latency_ms=retriever.last_rerank.get("latency_ms"),
+                rerank_changed=retriever.last_rerank.get("changed"),
+            )
+        )
+    return dict(
+        questions=len(rows),
+        hit_at_3=round(float(np.mean([r["hit_at_3"] for r in rows])), 4),
+        all_sources_at_3=round(float(np.mean([r["all_sources_at_3"] for r in rows])), 4),
+        mrr_at_20=round(float(np.mean([r["reciprocal_rank"] for r in rows])), 4),
+        p50_latency_ms=round(float(np.median([r["latency_ms"] for r in rows])), 1),
+        rerank_changed=sum(bool(r["rerank_changed"]) for r in rows),
+        rows=rows,
+    )
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    settings = Settings()
+    encoder = BGEEncoder(settings.model, settings.cache_dir)
+    store = IndexStore.load(settings, encoder)
+    reranker = resolve_reranker(settings)
+    cases = read_cases("retrieval.jsonl")
+    report = dict(
+        experiment="E7",
+        created_at=datetime.now(timezone.utc).isoformat(),
+        corpus_fingerprint=store.manifest["corpus_fingerprint"],
+        reranker=reranker.name,
+    )
+    if not reranker.enabled:
+        report.update(
+            status="not_run",
+            reason=reranker.reason,
+            hint="设置 RAG_RERANKER_MODEL 为本地 bge-reranker-base 目录（约 1.1GB，需先确认流量预算）后重跑。",
+        )
+    else:
+        report["status"] = "completed"
+        baseline = evaluate_rerank(Retriever(store, encoder, settings), cases)
+        treatment = evaluate_rerank(Retriever(store, encoder, settings, reranker), cases)
+        report["comparison"] = {"rrf_only": baseline, "rrf_plus_cross_encoder": treatment}
+        report["delta"] = {
+            key: round(treatment[key] - baseline[key], 4)
+            for key in ["hit_at_3", "all_sources_at_3", "mrr_at_20", "p50_latency_ms"]
+        }
+        report["rerank_latency_p50_ms"] = sorted(
+            r["rerank_latency_ms"] for r in treatment["rows"] if r["rerank_latency_ms"] is not None
+        )[len(treatment["rows"]) // 2]
+        report["note"] = "若增益为零，如实保留零；负结果同样是结论。"
+    out = ROOT / "reports/e7_rerank.json"
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in report.items() if k != "comparison"}, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

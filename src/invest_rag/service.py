@@ -9,9 +9,9 @@ from .scope import policy_reason
 
 
 class RAGService:
-    def __init__(self, store, encoder, settings):
+    def __init__(self, store, encoder, settings, reranker=None):
         self.store, self.settings = store, settings
-        self.retriever = Retriever(store, encoder, settings)
+        self.retriever = Retriever(store, encoder, settings, reranker)
 
     def ask(
         self,
@@ -43,12 +43,15 @@ class RAGService:
             return refused(reason, "injection_refusal")
         hits, effective = self.retriever.search(question, filters, strategy, fusion, diversify)
         trace["filters"] = effective
+        trace["rerank"] = self.retriever.last_rerank
         trace["retrieved"] = [
             {
                 "id": h.chunk.id,
                 "dense": round(h.dense_score, 4),
                 "bm25": round(h.bm25_score, 4),
                 "coverage": round(h.coverage, 4),
+                "fused_rank": h.fused_rank,
+                "rerank_score": None if h.rerank_score is None else round(h.rerank_score, 4),
             }
             for h in hits
         ]

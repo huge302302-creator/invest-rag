@@ -21,6 +21,7 @@ class Settings:
     dense_threshold: float = 0.48
     coverage_threshold: float = 0.45
     mmr_lambda: float = 0.8
+    rerank_candidates: int = 20
 
     @property
     def model(self) -> str:
@@ -29,6 +30,11 @@ class Settings:
             return configured
         local = Path("C:/research/Git-Hub/all-in-rag/models/bge-small-zh-v1.5")
         return str(local) if (local / "model.safetensors").exists() else "BAAI/bge-small-zh-v1.5"
+
+    @property
+    def rerank_model(self) -> str:
+        """精排模型：本地目录或 HF 标识符；留空表示不启用精排。"""
+        return os.getenv("RAG_RERANKER_MODEL", "").strip()
 
 
 DISCLAIMER = "本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。"
