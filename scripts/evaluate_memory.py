@@ -5,9 +5,9 @@ import sys
 from datetime import datetime, timezone
 
 from invest_rag.core.config import ROOT, Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.embeddings import BGEEncoder
 from invest_rag.indexing.store import IndexStore
-from invest_rag.core.pipeline import RAGService
 from invest_rag.memory.session import Session
 
 

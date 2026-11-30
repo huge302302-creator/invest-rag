@@ -57,7 +57,7 @@ def generate(question, hits, companies, enable_llm=False, conversation=""):
                         },
                     ],
                 )
-                raw = response.choices[0].message.content.strip()
+                raw = (response.choices[0].message.content or "").strip()
                 if raw.startswith("```"):
                     raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
                 selected = validate_selections(json.loads(raw), hits)

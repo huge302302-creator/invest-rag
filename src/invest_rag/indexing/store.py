@@ -22,7 +22,7 @@ class IndexStore:
         self.chunks = chunks
         self.vectors = np.ascontiguousarray(vectors, dtype="float32")
         self.manifest = manifest
-        self.faiss = faiss.IndexFlatIP(self.vectors.shape[1])
+        self.faiss: faiss.Index = faiss.IndexFlatIP(self.vectors.shape[1])
         self.faiss.add(self.vectors)
 
     @classmethod

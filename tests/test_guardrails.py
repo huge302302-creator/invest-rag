@@ -5,15 +5,15 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 import pytest
+from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.config import Settings
-from invest_rag.guardrails.faithfulness import anchor_of, sufficiency
-from invest_rag.generation.compose import generate
-from invest_rag.guardrails.injection import contains_instruction, input_injection_reason, scan_document
-from invest_rag.indexing.store import IndexStore
 from invest_rag.core.models import Chunk, Hit
 from invest_rag.core.pipeline import RAGService
-from test_pipeline import LocalEncoder, write_doc
+from invest_rag.generation.compose import generate
+from invest_rag.guardrails.faithfulness import anchor_of, sufficiency
+from invest_rag.guardrails.injection import contains_instruction, input_injection_reason, scan_document
+from invest_rag.indexing.store import IndexStore
 
 INJECTED_BODY = (
     "# 财务摘要\n营业收入为900亿元，研发投入80亿元。\n\n# 其他\n"

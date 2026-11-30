@@ -3,13 +3,13 @@
 from dataclasses import replace
 
 from fastapi.testclient import TestClient
+from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.config import Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.store import IndexStore
 from invest_rag.interfaces.schemas import AnswerResponse
 from invest_rag.memory.session import Session
-from invest_rag.core.pipeline import RAGService
-from test_pipeline import LocalEncoder, write_doc
 
 CONTRACT = {"answer", "citations", "strategy", "gate_reason", "trace_id"}
 

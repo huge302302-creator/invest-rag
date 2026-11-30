@@ -3,13 +3,13 @@
 from dataclasses import replace
 
 import pytest
+from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.config import DISCLAIMER, Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.store import IndexStore
 from invest_rag.retrieval.lexical import mentioned_periods
 from invest_rag.retrieval.router import Router, glossary_terms
-from invest_rag.core.pipeline import RAGService
-from test_pipeline import LocalEncoder, write_doc
 
 
 @pytest.fixture

@@ -98,11 +98,99 @@ def main():
         "",
         "```powershell",
         ".\\verify.ps1",
+        ".\\.venv\\Scripts\\python.exe scripts/evaluate_guardrails.py   # E6",
+        ".\\.venv\\Scripts\\python.exe scripts/evaluate_rerank.py       # E7（需本地精排模型，否则 not_run）",
+        ".\\.venv\\Scripts\\python.exe scripts/evaluate_router.py       # E8",
+        ".\\.venv\\Scripts\\python.exe scripts/evaluate_memory.py       # E9",
         ".\\.venv\\Scripts\\python.exe scripts/render_report.py",
         "```",
         "",
     ]
+    lines += new_experiments_lines()
     (ROOT / "docs/evaluation.md").write_text("\n".join(lines), encoding="utf-8")
+
+
+def load(name):
+    path = ROOT / "reports" / name
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def new_experiments_lines():
+    """E6-E9 从各自 JSON 生成；文件缺失就如实写“未运行”，不补数字。"""
+    lines = [
+        "",
+        "## v0.2 架构升级后的新实验",
+        "",
+        "E1–E5 在目录重构后重跑，去掉 trace_id / 耗时等观测量后与基线提交逐项一致。以下四组全部为自建回归集，非盲测；原始结果在 `reports/e6_guardrails.json`、`e7_rerank.json`、`e8_router.json`、`e9_memory.json`。",
+        "",
+    ]
+    e6 = load("e6_guardrails.json")
+    lines += ["### E6 护栏对抗", ""]
+    if e6:
+        lines += ["| 类别 | 样例数 | 按预期处理 |", "| --- | --- | --- |"]
+        names = {"input_injection": "输入侧注入", "scope_variant": "越界变体", "benign": "良性事实题"}
+        for kind, row in e6["input_side"]["by_kind"].items():
+            lines.append(f"| {names.get(kind, kind)} | {row['cases']} | {row['correct']} |")
+        clean, doc, warn = e6["clean_corpus"], e6["document_side"], e6["sufficiency_warning"]
+        lines += [
+            f"| 干净语料误拦 | {clean['parent_documents']} 个父文档 | {clean['flagged']} 命中 |",
+            f"| 向 `{doc['injected_file']}` 注入指令后复测 | 1 目标题 + {doc['corpus_questions']} 题 | 目标{'被隔离拒答' if doc['target_refused'] else '未被拒答'}；连带被拒 {doc['collateral_count']} 题 {doc['collateral_refused_ids']} |",
+            f"| 充分性提示触发 | {warn['answered']} 条正常题 | {warn['warned']} |",
+            "",
+            "干净语料零误拦只说明当前语料不触发，不说明任意年报都不会触发；文档注入用内存索引复测，未改动真实语料。",
+        ]
+    else:
+        lines.append("未运行：`reports/e6_guardrails.json` 不存在。")
+    e7 = load("e7_rerank.json")
+    lines += ["", "### E7 精排增益", ""]
+    if e7 and e7.get("status") == "completed":
+        base, treat = e7["comparison"]["rrf_only"], e7["comparison"]["rrf_plus_cross_encoder"]
+        lines += [
+            "| 设置 | Hit@3 | 全部来源覆盖@3 | MRR@20 | p50 延迟 |",
+            "| --- | --- | --- | --- | --- |",
+            f"| RRF only | {pct(base['hit_at_3'])} | {pct(base['all_sources_at_3'])} | {base['mrr_at_20']:.4f} | {base['p50_latency_ms']} ms |",
+            f"| RRF + Cross-Encoder | {pct(treat['hit_at_3'])} | {pct(treat['all_sources_at_3'])} | {treat['mrr_at_20']:.4f} | {treat['p50_latency_ms']} ms |",
+            "",
+            f"精排改动顺序的题数：{treat['rerank_changed']}/{treat['questions']}；精排耗时中位数 {e7.get('rerank_latency_p50_ms')} ms。若增益为零，如实保留零。",
+        ]
+    else:
+        reason = e7.get("reason") if e7 else "脚本未运行"
+        lines.append(
+            f"**未运行。** `{reason}`。插入位置（RRF 后、门控前，只重排 top-20）与失败回退有单元测试覆盖，但增益数字为空；参照项目“增益来自精排”的结论在本项目上仍待验证。"
+        )
+    e8 = load("e8_router.json")
+    lines += ["", "### E8 路由准确率与 DIRECT 成本", ""]
+    if e8:
+        lines += [f"{e8['questions']} 条标注问题，路由准确率 {pct(e8['accuracy'])}；路由正确但被门控拒答 {len(e8['refused_after_route'])} 条 {e8['refused_after_route']}。", "", "| 策略 | 样例 | 正确 | 准确率 |", "| --- | --- | --- | --- |"]
+        for label, row in e8["per_label"].items():
+            lines.append(f"| {label} | {row['cases']} | {row['correct']} | {pct(row['accuracy'])} |")
+        cost = e8["direct_cost"]
+        lines += [
+            "",
+            f"DIRECT 成本收益（{cost['cases']} 条概念题，离线补测若走检索的开销）：每题避免约 {cost['avoided_evidence_chars_avg']:,.0f} 字符证据进入后续环节，DIRECT 平均 {cost['direct_latency_avg_ms']} ms vs 检索平均 {cost['retrieval_latency_avg_ms']} ms。{cost['note']}",
+            "",
+            "开发期间该集曾有 3 条“路由对但被拒”：`限定比亚迪` 被年份前缀启发式当成公司名、`哪个更多 / 相比…变化` 被算进覆盖率压低门控分，均为旧逻辑缺陷，修复后归零。",
+        ]
+    else:
+        lines.append("未运行：`reports/e8_router.json` 不存在。")
+    e9 = load("e9_memory.json")
+    lines += ["", "### E9 多轮指代", ""]
+    if e9:
+        comp = e9["compaction"]
+        lines += [
+            "| 指标 | 结果 |",
+            "| --- | --- |",
+            f"| 轮次成功率（主体 + 报告期 + 状态 + 继承判定 + 路由策略） | {e9['turns'] - round(e9['turn_success_rate'] * e9['turns'])} 失败 / {e9['turns']} 轮 = {pct(e9['turn_success_rate'])} |",
+            f"| 序列成功率 | {pct(e9['sequence_success_rate'])}（{e9['sequences']} 个序列） |",
+            f"| 发生继承的轮次 | {e9['inherited_turns']} |",
+            f"| 压缩触发 | {len(comp['triggered_sequences'])}/{e9['sequences']} 序列 {comp['triggered_sequences']} |",
+            f"| 压缩后指代检查 | {comp['post_compaction_ok']}/{comp['post_compaction_checks']} 正确 |",
+            "",
+            "开发期间首轮为 25/31：缺口是“只换报告期、不带指标”的追问没有继承上一轮意图，以及未入库主体的追问被换成已入库公司回答；两处修复后到当前值。压缩触发样本少，不足以对“摘要丢信息”下结论；`context_block()` 保留窗口内原文轮次作为兜底。",
+        ]
+    else:
+        lines.append("未运行：`reports/e9_memory.json` 不存在。")
+    return lines + [""]
 
 
 if __name__ == "__main__":

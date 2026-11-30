@@ -4,12 +4,12 @@ from invest_rag.generation.compose import generate
 from invest_rag.generation.context import excerpt
 from invest_rag.generation.gate import gate
 from invest_rag.guardrails.injection import input_injection_reason, scan_document
+from invest_rag.guardrails.scope import policy_reason
 from invest_rag.memory.session import ANSWER_HEAD_CHARS, Turn
 from invest_rag.observability.metrics import Metrics
 from invest_rag.observability.trace import Trace
 from invest_rag.retrieval.router import DEFINITIONS, Router, glossary_answer
 from invest_rag.retrieval.service import Retriever
-from invest_rag.guardrails.scope import policy_reason
 
 
 class RAGService:
@@ -41,6 +41,7 @@ class RAGService:
         result = self._answer(question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory, conversation)
         result.question = raw
         if session is not None:
+            assert memory is not None  # session 非 None 时上面必已解析
             route = result.trace["route"]
             # 记录实际生效的主体（含 infer_filters 识别出的未入库公司），追问时才能继续拒答而不是换成别家。
             effective = result.trace.get("filters", {})
@@ -127,10 +128,12 @@ class RAGService:
         trace.step("retrieval", candidates=len(hits), rerank=self.retriever.last_rerank.get("enabled"))
 
         supported = gate(hits, self.settings) if use_gate else hits
-        seen_parents = set()
-        supported = [
-            h for h in supported if not (h.chunk.doc_id in seen_parents or seen_parents.add(h.chunk.doc_id))
-        ]
+        seen_parents, deduped = set(), []
+        for h in supported:
+            if h.chunk.doc_id not in seen_parents:
+                seen_parents.add(h.chunk.doc_id)
+                deduped.append(h)
+        supported = deduped
         trace.step("gate", passed=len(supported), of=len(hits), enabled=use_gate)
 
         # 检索内容侧注入：正文夹带指令的候选整条隔离，不进入回答，也不进入 LLM 输入。

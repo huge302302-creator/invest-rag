@@ -1,5 +1,53 @@
 # 架构与关键取舍
 
+## 分层结构（v0.2）
+
+```text
+src/invest_rag/
+├── core/          models.py config.py pipeline.py(RAGService 编排)   # 契约与流程
+├── data/          documents.py ingest.py manifest.py                 # ① 数据准备
+├── indexing/      embeddings.py store.py                             # ② 索引（版本化 + 校验）
+├── retrieval/     lexical.py dense.py fusion.py diversity.py         # ③ 检索
+│                  service.py(Retriever) rerank.py router.py          #    精排 / 五路分流
+├── guardrails/    injection.py scope.py faithfulness.py              # ④ 护栏
+├── generation/    gate.py context.py compose.py                      # ⑤ 生成
+├── memory/        session.py budget.py compact.py                    # ⑥ 会话与预算
+├── observability/ trace.py metrics.py                                # ⑦ 可观测
+└── interfaces/    api.py cli.py schemas.py                           # ⑧ 对外契约
+```
+
+依赖方向自下而上：interfaces → core.pipeline → 其余各层；guardrails / memory / observability 不依赖 generation。
+
+## 一次问答的完整路径
+
+```mermaid
+flowchart TD
+  Q[用户问题 + 可选 session_id] --> M[会话指代消解：主体 / 报告期 / 意图继承]
+  M --> S[输入护栏：范围越界 / 提示注入] -->|命中| R[拒答 policy_refusal / injection_refusal]
+  S --> RT[路由 DIRECT / FACTUAL / FILTER / COMPARE / REFUSE]
+  RT -->|DIRECT| G[术语表直答，不检索]
+  RT -->|FACTUAL / FILTER| F[元数据预过滤]
+  RT -->|COMPARE| F2[按 公司×报告期 逐对检索]
+  F --> H[子集 FAISS + BM25 → RRF 融合 → 可选 Cross-Encoder 精排 → MMR/去重]
+  F2 --> H
+  H --> DG[检索内容护栏：正文夹带指令 → 整条隔离]
+  DG --> K[相关性门控 + 请求主体 / 组合覆盖检查] -->|不足| R
+  K --> P[证据摘录或 LLM 选摘] --> V[忠实度：引文逐字 + 充分性]
+  V --> O[answer / citations / strategy / gate_reason / trace_id]
+  O --> T[Trace 分步记录 + Metrics 计数] --> M2[写入会话：预算滑窗 / 超限压缩]
+```
+
+## 关键设计
+
+- **护栏分三处**：输入侧（`scope.py` 荐股/预测规则、`injection.py` 改写指令检测）在检索前；检索内容侧（同一 `injection.py` 的文档模式）在门控后整条隔离候选，不进入回答也不进入 LLM 输入；输出侧（`faithfulness.py`）要求引文是连续原文子串，且引文覆盖问题指标锚点。E6 报告三处各自的拦截率与干净语料误拦数。
+- **路由是确定性规则**：同一问题必然同一路由，便于复现。DIRECT 只在“概念问法 + 命中内置术语表 + 无公司/报告期”时触发，答案明确标注非入库报告。COMPARE 对 ≥2 个目标按 公司×报告期 逐对检索，每个被请求的组合都有自己的候选，再做组合覆盖检查。
+- **精排位置**：RRF 融合之后、门控之前，只重排融合 top-20；模型未配置或未下载时 `NullReranker` 显式跳过并在 trace 记录原因，不会悄悄换模型。
+- **会话记忆进入输入而非装饰**：`Session.resolve` 产出的补全提问直接替换原提问进入路由、检索与生成；`context_block()`（压缩摘要 + 窗口内轮次）进入 LLM 输入。E9 验证多轮指代与压缩后指代。未入库主体的追问继续拒答，不会换成已入库公司。
+- **预算单位是字符**：没有 tokenizer 依赖，`Budget` 用字符数做滑窗（默认 800 字、至少保留最近 4 轮）；超限部分用确定性抽取式摘要（主体 + 报告期 + 结论前 80 字），不调用 LLM。
+- **可观测**：每次问答一个 `trace_id`，`trace.steps` 记录 route / input_guardrails / retrieval / gate / document_guardrails / coverage_check / generation 各步耗时与决策；`/api/metrics` 给出拒答率、延迟分位与各策略计数；`/api/health` 报告实际后端（精排是否启用、LLM 是否配置）。
+
+## 索引与检索流水线（v0.1 起保持不变）
+
 ```mermaid
 flowchart TD
   A[公开 PDF / Markdown / TXT] --> B[来源核验 + 公司/报告期/类型]
@@ -35,6 +83,10 @@ flowchart TD
 - **引用验证的含义**：能够验证原文确实存在，不能证明引文已经回答了问题，也不能代替事实人工审核。界面显示的是相关性分数，不是概率或投资置信度。
 - **MMR 与去重**：MMR 提高多样性但可能降低单主题精度，因此通过 E4 检查代价。字符重叠阈值 30%，词集合 Jaccard 阈值 0.87；这些值是小语料工程参数。
 - **拒答策略**：规则式荐股判断覆盖常见表达，不能宣称覆盖所有对抗提示或具备金融合规认证。系统没有交易能力。
+- **注入检测是词面规则**：E6 的 15 条对抗样例与“向真实页面追加指令”的隔离测试都是自造回归集，不是盲测；改写、翻译、编码绕过未覆盖。干净语料 98 个父文档零误拦只说明当前语料不触发，不说明任意年报都不会触发。
+- **路由与指代是有限规则**：路由靠问法与实体模式，指代靠“无主体即继承上一轮 + 无实词即继承上一轮意图”。多主体轮次后的“它”会继承全部主体；概念直答轮次不产生可继承主体。没有用模型做指代消解。
+- **精排尚未评测**：E7 脚本与插入位置已完成，但 bge-reranker-base 未下载（约 1.1GB），`reports/e7_rerank.json` 为 not_run。参照项目“增益来自精排”的结论在本项目上仍待验证，不预设。
+- **充分性检查是下界**：只核对引文是否覆盖问题指标锚点与 ≥50% 实词，不判断语义正确；通过不等于引文足以回答。
 
 ## 索引持久化和数据一致性
 

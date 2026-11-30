@@ -9,7 +9,7 @@ import numpy as np
 class Metrics:
     def __init__(self):
         self.started_at = datetime.now(timezone.utc).isoformat()
-        self.counters = Counter()
+        self.counters: Counter[str] = Counter()
         self.latencies = defaultdict(list)
 
     def record(self, answer):

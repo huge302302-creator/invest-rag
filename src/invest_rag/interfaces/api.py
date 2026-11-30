@@ -1,12 +1,12 @@
-from contextlib import asynccontextmanager
 import os
 import threading
+from contextlib import asynccontextmanager
+from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from typing import Literal
 
 from invest_rag.core.config import ROOT
 from invest_rag.interfaces.cli import load_service

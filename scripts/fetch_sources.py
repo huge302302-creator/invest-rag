@@ -1,8 +1,8 @@
 """只下载固定的原始公开报告，不抓取新闻或实时行情。"""
 
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import httpx

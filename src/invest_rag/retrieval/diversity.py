@@ -20,7 +20,7 @@ def select_diverse(ranked, relevance, matrix, chunks, mmr_lambda, limit):
         / max(max(relevance.values()) - min(relevance.values()), 1e-8)
         for i in relevance
     }
-    selected = []
+    selected: list[int] = []
     while ranked and len(selected) < limit:
         if not selected:
             best = ranked[0]

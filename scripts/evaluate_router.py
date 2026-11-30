@@ -9,9 +9,9 @@ from datetime import datetime, timezone
 from time import perf_counter
 
 from invest_rag.core.config import ROOT, Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.embeddings import BGEEncoder
 from invest_rag.indexing.store import IndexStore
-from invest_rag.core.pipeline import RAGService
 
 
 def read_cases(name):

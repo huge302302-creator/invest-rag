@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "invest-rag"
-version = "0.1.0"
+version = "0.2.0"
 description = "可溯源的中文投资信息检索与问答助手"
 requires-python = ">=3.12,<3.14"
 dependencies = [
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<7", "ruff>=0.11,<1", "mypy>=1.14,<2"]
 
 [project.scripts]
 invest-rag = "invest_rag.interfaces.cli:main"
@@ -28,4 +28,16 @@ pythonpath = ["src"]
 line-length = 110
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F"]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+check_untyped_defs = true
+warn_unused_ignores = true
+no_implicit_optional = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["faiss.*", "jieba.*", "rank_bm25.*", "yaml.*", "pypdf.*", "sentence_transformers.*", "huggingface_hub.*", "dotenv.*"]
+ignore_missing_imports = true

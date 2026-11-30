@@ -1,3 +1,3 @@
-"""投资助手 RAG：文档、索引、检索、门控与生成。"""
+"""投资助手 RAG：8 层架构（core/data/indexing/retrieval/guardrails/generation/memory/observability/interfaces）。"""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

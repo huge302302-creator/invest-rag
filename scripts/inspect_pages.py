@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+
 from pypdf import PdfReader
 
 root = Path(__file__).resolve().parents[1]

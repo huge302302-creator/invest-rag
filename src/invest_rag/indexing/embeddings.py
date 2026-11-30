@@ -11,8 +11,8 @@ QUERY_PREFIX = "为这个句子生成表示以用于检索相关文章："
 
 class BGEEncoder:
     def __init__(self, model: str, cache_dir: Path):
-        from sentence_transformers import SentenceTransformer
         import torch
+        from sentence_transformers import SentenceTransformer
 
         torch.set_num_threads(min(4, torch.get_num_threads()))
         self.model = SentenceTransformer(model, device="cpu", trust_remote_code=False)

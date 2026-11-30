@@ -3,13 +3,13 @@
 from dataclasses import replace
 
 import pytest
+from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.config import Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.store import IndexStore
 from invest_rag.retrieval.rerank import CrossEncoderReranker, NullReranker, resolve_reranker
 from invest_rag.retrieval.service import Retriever
-from invest_rag.core.pipeline import RAGService
-from test_pipeline import LocalEncoder, write_doc
 
 
 class KeywordReranker:

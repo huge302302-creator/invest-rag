@@ -1,20 +1,20 @@
 """无外部 API。检索指标与答案人工判分严格区分。"""
 
 import argparse
-from dataclasses import replace
-from datetime import datetime, timezone
 import json
 import sys
+from dataclasses import replace
+from datetime import datetime, timezone
 from time import perf_counter
 
 import numpy as np
 
 from invest_rag.core.config import ROOT, Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.embeddings import BGEEncoder
 from invest_rag.indexing.store import IndexStore
 from invest_rag.retrieval.diversity import near_duplicate
 from invest_rag.retrieval.service import Retriever
-from invest_rag.core.pipeline import RAGService
 
 
 def read_cases(name):

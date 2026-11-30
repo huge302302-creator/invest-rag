@@ -1,9 +1,9 @@
 """显式导入，不覆盖已有材料；新增语料后由 build 切换新索引。"""
 
 import json
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
 
 import yaml
 

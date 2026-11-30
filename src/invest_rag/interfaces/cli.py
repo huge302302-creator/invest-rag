@@ -48,6 +48,7 @@ def main():
     settings = Settings()
     if args.command == "import":
         from pathlib import Path
+
         from invest_rag.data.ingest import ingest_file
 
         target = ingest_file(

@@ -6,13 +6,13 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
+from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.config import Settings
+from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.store import IndexStore
 from invest_rag.memory.budget import Budget
-from invest_rag.core.pipeline import RAGService
 from invest_rag.memory.session import Session, SessionStore, Turn
-from test_pipeline import LocalEncoder, write_doc
 
 
 @pytest.fixture

@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 
 from invest_rag.cli import load_service
 
-
 # status、预期公司/报告期和精确数值共同定义最低验收条件。
 # 这是诊断集。单位、列序、引文是否支持结论，仍需查看答案。
 CASES = [

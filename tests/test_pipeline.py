@@ -1,17 +1,17 @@
-from dataclasses import replace
 import hashlib
 import json
+from dataclasses import replace
 
 import numpy as np
 import pytest
 
 from invest_rag.core.config import DISCLAIMER, Settings
+from invest_rag.core.models import Chunk, Hit
+from invest_rag.core.pipeline import RAGService
 from invest_rag.data.documents import load_chunks, read_document, split_text
 from invest_rag.guardrails.faithfulness import validate_selections
 from invest_rag.guardrails.scope import policy_reason
 from invest_rag.indexing.store import IndexStore
-from invest_rag.core.models import Chunk, Hit
-from invest_rag.core.pipeline import RAGService
 
 
 class LocalEncoder:
@@ -216,7 +216,7 @@ def test_factual_share_repurchase_is_allowed():
 
 
 def test_rd_expense_is_not_rewritten_as_total_rd_investment():
-    from invest_rag.retrieval.lexical import normalize, content_terms
+    from invest_rag.retrieval.lexical import content_terms, normalize
 
     assert normalize("研发费用") == "研发费用"
     assert "报中" not in content_terms("比亚迪2024年报中仰望品牌包含哪些核心技术？", ["比亚迪"])
@@ -302,6 +302,7 @@ def test_llm_failure_falls_back_without_exposing_key(built, monkeypatch):
 
 def test_scanned_pdf_import_rejected_without_partial_files(tmp_path):
     from pypdf import PdfWriter
+
     from invest_rag.data.ingest import ingest_file
 
     source = tmp_path / "scan.pdf"
@@ -316,6 +317,7 @@ def test_scanned_pdf_import_rejected_without_partial_files(tmp_path):
 
 def test_api_validation_and_cross_origin(built, monkeypatch):
     from fastapi.testclient import TestClient
+
     import invest_rag.interfaces.api as api
 
     settings, encoder, store = built
