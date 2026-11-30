@@ -1,0 +1,34 @@
+from dataclasses import dataclass
+from pathlib import Path
+import os
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / ".env", override=False)
+
+
+@dataclass(frozen=True)
+class Settings:
+    corpus_dir: Path = ROOT / "data/corpus"
+    index_dir: Path = ROOT / "data/index"
+    cache_dir: Path = ROOT / "data/embedding_cache"
+    chunk_size: int = 500
+    overlap: int = 100
+    top_k: int = 3
+    recall_k: int = 20
+    rrf_k: int = 60
+    dense_threshold: float = 0.48
+    coverage_threshold: float = 0.45
+    mmr_lambda: float = 0.8
+
+    @property
+    def model(self) -> str:
+        configured = os.getenv("RAG_EMBEDDING_MODEL")
+        if configured:
+            return configured
+        local = Path("C:/research/Git-Hub/all-in-rag/models/bge-small-zh-v1.5")
+        return str(local) if (local / "model.safetensors").exists() else "BAAI/bge-small-zh-v1.5"
+
+
+DISCLAIMER = "本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。"

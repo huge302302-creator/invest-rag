@@ -1,0 +1,11 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/index/
+data/embedding_cache/
+data/raw/*.pdf
+tmp/
+*.log

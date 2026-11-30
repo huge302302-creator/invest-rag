@@ -1,0 +1,26 @@
+[
+  {
+    "id": "moutai_2024",
+    "company": "贵州茅台",
+    "period": "2024",
+    "published": "2025-04-03",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+    "sha256": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30"
+  },
+  {
+    "id": "byd_2024",
+    "company": "比亚迪",
+    "period": "2024",
+    "published": "2025-03-25",
+    "url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+    "sha256": "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3"
+  },
+  {
+    "id": "moutai_2023",
+    "company": "贵州茅台",
+    "period": "2023",
+    "published": "2024-04-03",
+    "url": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+    "sha256": "2125ff97a452ea79b0d784e2432f7d224b6aecc330b644b593477d69e22f4ed1"
+  }
+]

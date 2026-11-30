@@ -1,0 +1,186 @@
+{
+  "original_reports": 3,
+  "page_excerpts": 30,
+  "records": [
+    {
+      "doc_id": "moutai_2024_p002",
+      "source_report": "moutai_2024.pdf",
+      "page": 2,
+      "characters": 822
+    },
+    {
+      "doc_id": "moutai_2024_p005",
+      "source_report": "moutai_2024.pdf",
+      "page": 5,
+      "characters": 1020
+    },
+    {
+      "doc_id": "moutai_2024_p006",
+      "source_report": "moutai_2024.pdf",
+      "page": 6,
+      "characters": 1000
+    },
+    {
+      "doc_id": "moutai_2024_p008",
+      "source_report": "moutai_2024.pdf",
+      "page": 8,
+      "characters": 1673
+    },
+    {
+      "doc_id": "moutai_2024_p009",
+      "source_report": "moutai_2024.pdf",
+      "page": 9,
+      "characters": 1151
+    },
+    {
+      "doc_id": "moutai_2024_p010",
+      "source_report": "moutai_2024.pdf",
+      "page": 10,
+      "characters": 1045
+    },
+    {
+      "doc_id": "moutai_2024_p011",
+      "source_report": "moutai_2024.pdf",
+      "page": 11,
+      "characters": 703
+    },
+    {
+      "doc_id": "moutai_2024_p012",
+      "source_report": "moutai_2024.pdf",
+      "page": 12,
+      "characters": 1461
+    },
+    {
+      "doc_id": "moutai_2024_p014",
+      "source_report": "moutai_2024.pdf",
+      "page": 14,
+      "characters": 901
+    },
+    {
+      "doc_id": "moutai_2024_p016",
+      "source_report": "moutai_2024.pdf",
+      "page": 16,
+      "characters": 996
+    },
+    {
+      "doc_id": "byd_2024_p003",
+      "source_report": "byd_2024.pdf",
+      "page": 3,
+      "characters": 1705
+    },
+    {
+      "doc_id": "byd_2024_p005",
+      "source_report": "byd_2024.pdf",
+      "page": 5,
+      "characters": 405
+    },
+    {
+      "doc_id": "byd_2024_p011",
+      "source_report": "byd_2024.pdf",
+      "page": 11,
+      "characters": 1273
+    },
+    {
+      "doc_id": "byd_2024_p015",
+      "source_report": "byd_2024.pdf",
+      "page": 15,
+      "characters": 908
+    },
+    {
+      "doc_id": "byd_2024_p020",
+      "source_report": "byd_2024.pdf",
+      "page": 20,
+      "characters": 533
+    },
+    {
+      "doc_id": "byd_2024_p021",
+      "source_report": "byd_2024.pdf",
+      "page": 21,
+      "characters": 1669
+    },
+    {
+      "doc_id": "byd_2024_p023",
+      "source_report": "byd_2024.pdf",
+      "page": 23,
+      "characters": 1473
+    },
+    {
+      "doc_id": "byd_2024_p025",
+      "source_report": "byd_2024.pdf",
+      "page": 25,
+      "characters": 1477
+    },
+    {
+      "doc_id": "byd_2024_p034",
+      "source_report": "byd_2024.pdf",
+      "page": 34,
+      "characters": 1201
+    },
+    {
+      "doc_id": "byd_2024_p039",
+      "source_report": "byd_2024.pdf",
+      "page": 39,
+      "characters": 1125
+    },
+    {
+      "doc_id": "moutai_2023_p002",
+      "source_report": "moutai_2023.pdf",
+      "page": 2,
+      "characters": 730
+    },
+    {
+      "doc_id": "moutai_2023_p005",
+      "source_report": "moutai_2023.pdf",
+      "page": 5,
+      "characters": 1575
+    },
+    {
+      "doc_id": "moutai_2023_p006",
+      "source_report": "moutai_2023.pdf",
+      "page": 6,
+      "characters": 1334
+    },
+    {
+      "doc_id": "moutai_2023_p008",
+      "source_report": "moutai_2023.pdf",
+      "page": 8,
+      "characters": 1858
+    },
+    {
+      "doc_id": "moutai_2023_p009",
+      "source_report": "moutai_2023.pdf",
+      "page": 9,
+      "characters": 1186
+    },
+    {
+      "doc_id": "moutai_2023_p010",
+      "source_report": "moutai_2023.pdf",
+      "page": 10,
+      "characters": 874
+    },
+    {
+      "doc_id": "moutai_2023_p011",
+      "source_report": "moutai_2023.pdf",
+      "page": 11,
+      "characters": 807
+    },
+    {
+      "doc_id": "moutai_2023_p012",
+      "source_report": "moutai_2023.pdf",
+      "page": 12,
+      "characters": 1456
+    },
+    {
+      "doc_id": "moutai_2023_p015",
+      "source_report": "moutai_2023.pdf",
+      "page": 15,
+      "characters": 938
+    },
+    {
+      "doc_id": "moutai_2023_p017",
+      "source_report": "moutai_2023.pdf",
+      "page": 17,
+      "characters": 993
+    }
+  ]
+}

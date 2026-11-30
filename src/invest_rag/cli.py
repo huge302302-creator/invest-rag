@@ -1,0 +1,72 @@
+import argparse
+import json
+
+from .config import Settings
+from .embeddings import BGEEncoder
+from .index import IndexStore
+from .service import RAGService
+
+
+def load_service(settings=None):
+    settings = settings or Settings()
+    encoder = BGEEncoder(settings.model, settings.cache_dir)
+    return RAGService(IndexStore.load(settings, encoder), encoder, settings)
+
+
+def main():
+    import sys
+
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description="投资助手 RAG")
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("build", help="加载语料并构建 FAISS/BM25 索引")
+    ingest = sub.add_parser("import", help="导入公开文档并显式标注元数据")
+    ingest.add_argument("file")
+    ingest.add_argument("--company", required=True)
+    ingest.add_argument("--period", required=True)
+    ingest.add_argument("--doc-type", default="年报")
+    ingest.add_argument("--source-url", required=True)
+    ingest.add_argument("--title")
+    ask = sub.add_parser("ask", help="带引用问答")
+    ask.add_argument("question")
+    ask.add_argument("--company")
+    ask.add_argument("--period")
+    ask.add_argument("--strategy", choices=["hybrid", "dense", "bm25"], default="hybrid")
+    ask.add_argument("--json", action="store_true")
+    ask.add_argument("--llm", action="store_true", help="显式启用 API 证据压缩，可能产生 API 费用")
+    serve = sub.add_parser("serve", help="启动本地界面与 REST API")
+    serve.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run("invest_rag.api:app", host="127.0.0.1", port=args.port)
+        return
+    settings = Settings()
+    if args.command == "import":
+        from pathlib import Path
+        from .ingest import ingest_file
+
+        target = ingest_file(
+            Path(args.file),
+            settings.corpus_dir,
+            args.company,
+            args.period,
+            args.doc_type,
+            args.source_url,
+            args.title,
+        )
+        print(f"已导入：{target}\n请运行 invest-rag build 更新索引。")
+    elif args.command == "build":
+        encoder = BGEEncoder(settings.model, settings.cache_dir)
+        print(json.dumps(IndexStore.build(settings, encoder).manifest, ensure_ascii=False, indent=2))
+    else:
+        service = load_service(settings)
+        filters = {k: v for k, v in {"company": args.company, "period": args.period}.items() if v}
+        answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm)
+        print(json.dumps(answer.to_dict(), ensure_ascii=False, indent=2) if args.json else answer.answer)
+
+
+if __name__ == "__main__":
+    main()
