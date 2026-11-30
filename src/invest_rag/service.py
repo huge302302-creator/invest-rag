@@ -1,13 +1,13 @@
-from time import perf_counter
-
 from .config import DISCLAIMER
 from .generation import excerpt, gate, generate
 from .injection import input_injection_reason, scan_document
+from .metrics import Metrics
 from .models import Answer
 from .retrieval import Retriever
-from .router import Router, glossary_answer
+from .router import DEFINITIONS, Router, glossary_answer
 from .scope import policy_reason
 from .session import ANSWER_HEAD_CHARS, Turn
+from .trace import Trace
 
 
 class RAGService:
@@ -15,6 +15,7 @@ class RAGService:
         self.store, self.settings = store, settings
         self.retriever = Retriever(store, encoder, settings, reranker)
         self.router = Router(self.retriever.companies)
+        self.metrics = Metrics()
 
     def ask(
         self,
@@ -61,67 +62,75 @@ class RAGService:
                 )
             )
             result.trace["memory"]["session"] = session.stats()
+        self.metrics.record(result)
         return result
 
     def _answer(
         self, question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory=None, conversation=""
     ):
-        start = perf_counter()
-        trace = {"retrieval_strategy": strategy, "fusion": fusion, "diversify": diversify, "gate": use_gate}
+        trace = Trace()
+        trace.set(retrieval_strategy=strategy, fusion=fusion, diversify=diversify, gate=use_gate)
         if memory:
-            trace["memory"] = memory
-        route = self.router.route(question, filters)
-        trace["route"] = route.to_dict()
-        trace["strategy"] = route.strategy
+            trace.set(memory=memory)
 
         def refused(reason, status):
-            trace["latency_ms"] = round((perf_counter() - start) * 1000, 1)
-            trace["strategy"] = "REFUSE"
-            return Answer(question, f"{reason}\n\n{DISCLAIMER}", status, "refusal", reason, trace=trace)
+            trace.set(strategy="REFUSE")
+            trace.step("refused", status=status)
+            return Answer(question, f"{reason}\n\n{DISCLAIMER}", status, "refusal", reason, trace=trace.to_dict())
+
+        route = self.router.route(question, filters)
+        trace.set(route=route.to_dict(), strategy=route.strategy)
+        trace.step("route", strategy=route.strategy, reason=route.reason)
 
         reason = policy_reason(question)
         if reason:
-            trace["gate_reason"] = "policy"
+            trace.set(gate_reason="policy")
             return refused(reason, "policy_refusal")
         reason = input_injection_reason(question)
         if reason:
-            trace["gate_reason"] = "input_injection"
+            trace.set(gate_reason="input_injection")
             return refused(reason, "injection_refusal")
+        trace.step("input_guardrails")
 
         if route.strategy == "DIRECT":
             # 概念题不检索：省掉一次编码+召回，并明确标注答案不来自入库报告。
-            trace.update(
+            trace.set(
                 gate_reason="glossary",
                 retrieval_skipped=True,
                 retrieved=[],
                 passed_gate=0,
                 sufficiency={"sufficient": True, "source": "glossary"},
-                latency_ms=round((perf_counter() - start) * 1000, 1),
             )
+            trace.step("glossary_answer", terms=route.glossary)
             return Answer(
                 question, f"{glossary_answer(route.glossary)}\n\n{DISCLAIMER}", "answered", "glossary",
-                "概念直答，未检索入库报告", [], trace,
+                "概念直答，未检索入库报告", [], trace.to_dict(),
             )
 
         hits, effective = self._retrieve(question, route, filters, strategy, fusion, diversify)
-        trace["filters"] = effective
-        trace["rerank"] = self.retriever.last_rerank
-        trace["retrieved"] = [
-            {
-                "id": h.chunk.id,
-                "dense": round(h.dense_score, 4),
-                "bm25": round(h.bm25_score, 4),
-                "coverage": round(h.coverage, 4),
-                "fused_rank": h.fused_rank,
-                "rerank_score": None if h.rerank_score is None else round(h.rerank_score, 4),
-            }
-            for h in hits
-        ]
+        trace.set(filters=effective, rerank=self.retriever.last_rerank)
+        trace.set(
+            retrieved=[
+                {
+                    "id": h.chunk.id,
+                    "dense": round(h.dense_score, 4),
+                    "bm25": round(h.bm25_score, 4),
+                    "coverage": round(h.coverage, 4),
+                    "fused_rank": h.fused_rank,
+                    "rerank_score": None if h.rerank_score is None else round(h.rerank_score, 4),
+                }
+                for h in hits
+            ]
+        )
+        trace.step("retrieval", candidates=len(hits), rerank=self.retriever.last_rerank.get("enabled"))
+
         supported = gate(hits, self.settings) if use_gate else hits
         seen_parents = set()
         supported = [
             h for h in supported if not (h.chunk.doc_id in seen_parents or seen_parents.add(h.chunk.doc_id))
         ]
+        trace.step("gate", passed=len(supported), of=len(hits), enabled=use_gate)
+
         # 检索内容侧注入：正文夹带指令的候选整条隔离，不进入回答，也不进入 LLM 输入。
         quarantined = []
         clean = []
@@ -132,16 +141,17 @@ class RAGService:
             else:
                 clean.append(h)
         if quarantined:
-            trace["injection_quarantined"] = quarantined
+            trace.set(injection_quarantined=quarantined)
         supported = clean
-        trace["passed_gate"] = len(supported)
+        trace.set(passed_gate=len(supported))
+        trace.step("document_guardrails", quarantined=len(quarantined))
         if not supported:
             if quarantined:
-                trace["gate_reason"] = "document_injection"
+                trace.set(gate_reason="document_injection")
                 return refused(
                     "检索到的文档内容中检测到疑似指令注入，已拒绝使用该证据。请核对来源文档。", "injection_refusal"
                 )
-            trace["gate_reason"] = "no_supported_evidence"
+            trace.set(gate_reason="no_supported_evidence")
             return refused("当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。", "insufficient_evidence")
         # 跨公司/跨报告期问题必须至少覆盖所请求的各个元数据值。
         for key in ["company", "period"]:
@@ -149,7 +159,7 @@ class RAGService:
             if isinstance(values, str):
                 values = [values]
             if any(value not in {getattr(h.chunk, key) for h in supported} for value in values):
-                trace["gate_reason"] = "subject_not_covered"
+                trace.set(gate_reason="subject_not_covered")
                 return refused(
                     "检索证据未覆盖问题要求的全部公司或报告期，暂不能完成对比。请缩小问题范围或补充语料。",
                     "insufficient_evidence",
@@ -166,24 +176,25 @@ class RAGService:
             for company in requested_companies
             for period in requested_periods
         ):
-            trace["gate_reason"] = "pair_not_covered"
+            trace.set(gate_reason="pair_not_covered")
             return refused(
                 "证据缺少部分公司与报告期的组合，不能用其他公司的报告代替。请缩小对比范围或补充语料。",
                 "insufficient_evidence",
             )
+        trace.step("coverage_check", companies=requested_companies, periods=requested_periods)
+
         answer, mode, notice, checks = generate(
             question, supported, self.retriever.companies, enable_llm, conversation=conversation
         )
-        trace["sufficiency"] = checks
+        trace.set(sufficiency=checks, gate_reason="passed" if use_gate else "gate_disabled")
+        trace.step("generation", mode=mode, sufficient=checks["sufficient"], conversation=bool(conversation))
         sources = []
         for i, hit in enumerate(supported, 1):
             source = hit.to_dict()
             source["citation"] = i
             source["excerpt"] = excerpt(question, hit, self.retriever.companies)
             sources.append(source)
-        trace["latency_ms"] = round((perf_counter() - start) * 1000, 1)
-        trace.setdefault("gate_reason", "passed" if use_gate else "gate_disabled")
-        return Answer(question, answer, "answered", mode, notice or "检索证据通过相关性门控", sources, trace)
+        return Answer(question, answer, "answered", mode, notice or "检索证据通过相关性门控", sources, trace.to_dict())
 
     def _retrieve(self, question, route, filters, strategy, fusion, diversify):
         """COMPARE 且目标多于一个时按 公司×报告期 逐对检索，保证每个被请求的组合都有自己的候选。"""
@@ -205,3 +216,19 @@ class RAGService:
         effective = {"company": route.companies, "period": route.periods}
         effective.update({k: v for k, v in (filters or {}).items() if k == "doc_type"})
         return merged, effective
+
+    def health(self):
+        """实际后端能力：有无精排模型、有无 LLM key、索引指纹。"""
+        import os
+
+        reranker = self.retriever.reranker
+        return {
+            "embedding_model": self.settings.model,
+            "reranker": {"name": reranker.name, "enabled": reranker.enabled, **(
+                {} if reranker.enabled else {"reason": getattr(reranker, "reason", None)}
+            )},
+            "llm_configured": bool(os.getenv("RAG_LLM_API_KEY") and os.getenv("RAG_LLM_MODEL")),
+            "llm_enabled": os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
+            "glossary_terms": len(DEFINITIONS),
+            "index": self.store.manifest,
+        }

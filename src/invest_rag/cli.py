@@ -5,6 +5,7 @@ from .config import Settings
 from .embeddings import BGEEncoder
 from .index import IndexStore
 from .rerank import resolve_reranker
+from .schemas import AnswerResponse
 from .service import RAGService
 
 
@@ -66,7 +67,7 @@ def main():
         service = load_service(settings)
         filters = {k: v for k, v in {"company": args.company, "period": args.period}.items() if v}
         answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm)
-        print(json.dumps(answer.to_dict(), ensure_ascii=False, indent=2) if args.json else answer.answer)
+        print(json.dumps(AnswerResponse.from_answer(answer).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)
 
 
 if __name__ == "__main__":

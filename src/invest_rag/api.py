@@ -10,6 +10,7 @@ from typing import Literal
 
 from .cli import load_service
 from .config import ROOT
+from .schemas import AnswerResponse
 from .session import SessionStore
 
 
@@ -44,7 +45,14 @@ def home():
 
 @app.get("/api/health")
 def health(request: Request):
-    return {"status": "ok", "index": request.app.state.service.store.manifest}
+    """实际后端：有无精排模型、LLM 是否配置、索引指纹。"""
+    return {"status": "ok", "backend": request.app.state.service.health()}
+
+
+@app.get("/api/metrics")
+def metrics(request: Request):
+    """进程内累计指标：拒答率、延迟分位、各路由策略与门控原因计数。"""
+    return request.app.state.service.metrics.snapshot()
 
 
 @app.delete("/api/session/{session_id}")
@@ -92,17 +100,17 @@ def ask(query: Query, request: Request):
             for k, v in {"company": query.company, "period": query.period, "doc_type": query.doc_type}.items()
             if v
         }
-        # 总是分配会话并把 id 返回给界面；界面“新问题”时 DELETE 该会话。
         session = request.app.state.sessions.get(query.session_id)
-        result = request.app.state.service.ask(
+        service = request.app.state.service
+        result = service.ask(
             query.question,
             filters,
             strategy=query.strategy,
             enable_llm=os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
             session=session,
-        ).to_dict()
-        result["session_id"] = session.id if session else None
-        return result
+        )
+        # 总是把会话 id 返回给界面；界面“新问题”时 DELETE 该会话。
+        return AnswerResponse.from_answer(result, session.id).model_dump()
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     finally:

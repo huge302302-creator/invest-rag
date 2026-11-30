@@ -13,6 +13,7 @@ async function initialize() {
     $('statDocs').textContent = corpus.documents.length; $('statCompanies').textContent = corpus.companies.length; $('statPeriods').textContent = corpus.periods.length; $('docCount').textContent = corpus.documents.length;
     $('connection').replaceChildren(textEl('i', ''), document.createTextNode('本地知识库已就绪'));
     $('modeLabel').textContent = corpus.llm_enabled ? 'LLM 证据压缩已启用' : '本地证据摘录 · 无需 API';
+    fetch('/api/health').then(r => r.json()).then(h => { const rr = h.backend && h.backend.reranker; $('connection').title = rr && rr.enabled ? '精排已启用' : '精排未启用（未配置模型）'; }).catch(() => {});
     $('librarySummary').textContent = `${new Set(corpus.documents.map(d => d.source_url)).size} 份公开来源 · ${corpus.documents.length} 个文档 / 摘录`;
     for (const doc of corpus.documents) {
       const row = textEl('div', '', 'library-item'); const a = textEl('a', doc.title); a.href = safeLink(doc.source_url, doc.page); a.target = '_blank'; a.rel = 'noopener noreferrer';
@@ -20,11 +21,11 @@ async function initialize() {
     }
   } catch (e) { $('connection').textContent = '知识库连接失败'; status(`无法连接服务：${e.message}。请确认已构建索引并启动项目。`, true); }
 }
-function renderSource(source) {
-  const c = source.chunk, row = textEl('div', '', 'source-item');
-  row.append(textEl('div', `[${source.citation}] ${c.company} · ${c.period} ${c.doc_type}`, 'source-top'), textEl('h3', c.title), textEl('p', (source.excerpt || c.text).replace(/^#+\s/gm, '')));
+function renderSource(c) {
+  const row = textEl('div', 'source-item');
+  row.append(textEl('div', `[${c.citation}] ${c.company} · ${c.period} ${c.doc_type}`, 'source-top'), textEl('h3', c.title), textEl('p', (c.excerpt || '').replace(/^#+\s/gm, '')));
   const a = textEl('a', c.page ? `打开公开报告 · PDF 第 ${c.page} 页 ↗` : '打开公开来源 ↗'); a.href = safeLink(c.source_url, c.page); a.target = '_blank'; a.rel = 'noopener noreferrer'; row.appendChild(a);
-  row.appendChild(textEl('div', `相关性 ${source.dense_score.toFixed(3)} · 词面覆盖 ${Math.round(source.coverage * 100)}%`, 'source-scores')); return row;
+  row.appendChild(textEl('div', `相关性 ${c.dense_score.toFixed(3)} · 词面覆盖 ${Math.round(c.coverage * 100)}%${c.rerank_score != null ? ` · 精排 ${c.rerank_score.toFixed(3)}` : ''}`, 'source-scores')); return row;
 }
 $('queryForm').addEventListener('submit', async e => {
   e.preventDefault(); const question = $('question').value.trim(); if (!question) return;
@@ -35,8 +36,8 @@ $('queryForm').addEventListener('submit', async e => {
     if (data.session_id) sessionId = data.session_id;
     $('results').hidden = false; $('principles').hidden = true; $('answer').textContent = data.answer; $('trace').textContent = JSON.stringify(data.trace, null, 2);
     $('answerTag').textContent = data.status === 'answered' ? (data.mode === 'llm_extractive' ? 'LLM 引文已核验' : '原文证据摘录') : '证据不足 / 范围限制';
-    $('traceSummary').textContent = `${data.trace.latency_ms} ms · ${data.sources.length} 条来源`; $('sourceCount').textContent = data.sources.length;
-    $('sources').replaceChildren(...data.sources.map(renderSource)); if (!data.sources.length) $('sources').appendChild(textEl('p', '未提供满足条件的来源。可调整报告期或补充语料。', 'library-note'));
+    $('traceSummary').textContent = `${data.trace.latency_ms} ms · ${data.strategy} · ${data.citations.length} 条来源 · trace ${data.trace_id}`; $('sourceCount').textContent = data.citations.length;
+    $('sources').replaceChildren(...data.citations.map(renderSource)); if (!data.citations.length) $('sources').appendChild(textEl('p', '未提供满足条件的来源。可调整报告期或补充语料。', 'library-note'));
     status(data.reason); $('results').scrollIntoView({behavior: 'smooth', block: 'start'});
   } catch (err) { status(`本次检索未完成：${err.message}`, true); }
   finally { $('submit').disabled = false; $('submit').replaceChildren(document.createTextNode('检索并回答 '), textEl('span', '↗')); }
