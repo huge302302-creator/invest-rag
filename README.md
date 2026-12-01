@@ -114,7 +114,7 @@ RAG_RERANKER_MODEL=
 
 ```powershell
 .\verify.ps1                                   # ruff + pytest + E1-E5
-.\.venv\Scripts\python.exe -m mypy             # 39 个源文件
+.\.venv\Scripts\python.exe -m mypy             # 当前源文件类型检查
 .\.venv\Scripts\python.exe scripts/evaluate_guardrails.py   # E6 护栏对抗
 .\.venv\Scripts\python.exe scripts/evaluate_rerank.py       # E7（需本地精排模型）
 .\.venv\Scripts\python.exe scripts/evaluate_router.py       # E8 路由准确率 + DIRECT 成本
@@ -123,6 +123,7 @@ RAG_RERANKER_MODEL=
 .\.venv\Scripts\python.exe scripts/review_baseline.py       # 宿主机检查与报告
 .\.venv\Scripts\python.exe scripts/benchmark_latency.py     # 预热30次后，100次HTTP问答
 .\.venv\Scripts\python.exe scripts/check_regressions.py     # 与4abdf4d质量基线核对
+.\.venv\Scripts\python.exe scripts/check_migration.py       # S2与S1完整结果及受保护源码核对
 ```
 
 GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff、mypy、pytest 与覆盖率；评测脚本依赖本机模型与索引，只在本地运行。
@@ -135,7 +136,8 @@ GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff�
 
 ```text
 src/invest_rag/
-  core/          models.py config.py pipeline.py     契约、配置、RAGService 编排
+  core/          models.py config.py pipeline.py     契约、配置、RAGService 入口
+                 workflow.py                         LangGraph确定性状态图
   data/          documents.py ingest.py manifest.py  元数据、分块、导入、清单校验
   indexing/      embeddings.py store.py              BGE 编码、FAISS + JSON/NPY 版本化索引
   retrieval/     lexical.py dense.py fusion.py       分词/BM25、向量召回、RRF/加权融合
@@ -149,7 +151,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           108 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、评测工具
+tests/           115 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
@@ -161,3 +163,5 @@ reports/         真实运行结果与截图
 架构参考本机 All-in-RAG C8 的四模块思路，业务代码独立实现，没有复制上游源码。参考和许可说明见 [来源说明](docs/sources-and-attribution.md)；架构细节见 [架构文档](docs/architecture.md)。
 
 进化任务按依赖逐阶段验收，记录在[进度看板](docs/evolution-progress.md)。S1采用[CFQA公开外部30题](data/benchmarks/cfqa/README.md)，使用海天味业2022年报全文的独立评测索引，首轮状态标签30/30匹配、正例参考页13/15命中。原题与参考答案来自固定提交，来源、许可、索引范围和局限保存在清单与评测报告中。
+
+S2已完成LangChain接入、预过滤FAISS、RRF融合、ChatModel回退和LangGraph编排迁移。E1–E9及CFQA的答案、来源与trace步骤对照S1保持相等，见[迁移记录](docs/migration-langchain.md)。

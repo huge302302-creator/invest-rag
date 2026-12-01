@@ -1,14 +1,8 @@
-from invest_rag.core.config import DISCLAIMER
-from invest_rag.core.models import Answer
-from invest_rag.generation.compose import generate
-from invest_rag.generation.context import excerpt
-from invest_rag.generation.gate import gate
-from invest_rag.guardrails.injection import input_injection_reason, scan_document
-from invest_rag.guardrails.scope import policy_reason
+from invest_rag.core.workflow import RAGWorkflow, WorkflowState
 from invest_rag.memory.session import ANSWER_HEAD_CHARS, Turn
 from invest_rag.observability.metrics import Metrics
 from invest_rag.observability.trace import Trace
-from invest_rag.retrieval.router import DEFINITIONS, Router, glossary_answer
+from invest_rag.retrieval.router import DEFINITIONS, Router
 from invest_rag.retrieval.service import Retriever
 
 
@@ -18,6 +12,7 @@ class RAGService:
         self.retriever = Retriever(store, encoder, settings, reranker)
         self.router = Router(self.retriever.companies)
         self.metrics = Metrics()
+        self.workflow = RAGWorkflow(self)
 
     def ask(
         self,
@@ -75,131 +70,10 @@ class RAGService:
         trace.set(retrieval_strategy=strategy, fusion=fusion, diversify=diversify, gate=use_gate)
         if memory:
             trace.set(memory=memory)
-
-        def refused(reason, status):
-            trace.set(strategy="REFUSE")
-            trace.step("refused", status=status)
-            return Answer(question, f"{reason}\n\n{DISCLAIMER}", status, "refusal", reason, trace=trace.to_dict())
-
-        route = self.router.route(question, filters)
-        trace.set(route=route.to_dict(), strategy=route.strategy)
-        trace.step("route", strategy=route.strategy, reason=route.reason)
-
-        reason = policy_reason(question)
-        if reason:
-            trace.set(gate_reason="policy")
-            return refused(reason, "policy_refusal")
-        reason = input_injection_reason(question)
-        if reason:
-            trace.set(gate_reason="input_injection")
-            return refused(reason, "injection_refusal")
-        trace.step("input_guardrails")
-
-        if route.strategy == "DIRECT":
-            # 概念题不检索：省掉一次编码+召回，并明确标注答案不来自入库报告。
-            trace.set(
-                gate_reason="glossary",
-                retrieval_skipped=True,
-                retrieved=[],
-                passed_gate=0,
-                sufficiency={"sufficient": True, "source": "glossary"},
-            )
-            trace.step("glossary_answer", terms=route.glossary)
-            return Answer(
-                question, f"{glossary_answer(route.glossary)}\n\n{DISCLAIMER}", "answered", "glossary",
-                "概念直答，未检索入库报告", [], trace.to_dict(),
-            )
-
-        hits, effective = self._retrieve(question, route, filters, strategy, fusion, diversify)
-        trace.set(filters=effective, rerank=self.retriever.last_rerank)
-        trace.set(
-            retrieved=[
-                {
-                    "id": h.chunk.id,
-                    "dense": round(h.dense_score, 4),
-                    "bm25": round(h.bm25_score, 4),
-                    "coverage": round(h.coverage, 4),
-                    "fused_rank": h.fused_rank,
-                    "rerank_score": None if h.rerank_score is None else round(h.rerank_score, 4),
-                }
-                for h in hits
-            ]
-        )
-        trace.step("retrieval", candidates=len(hits), rerank=self.retriever.last_rerank.get("enabled"))
-
-        supported = gate(hits, self.settings) if use_gate else hits
-        seen_parents, deduped = set(), []
-        for h in supported:
-            if h.chunk.doc_id not in seen_parents:
-                seen_parents.add(h.chunk.doc_id)
-                deduped.append(h)
-        supported = deduped
-        trace.step("gate", passed=len(supported), of=len(hits), enabled=use_gate)
-
-        # 检索内容侧注入：正文夹带指令的候选整条隔离，不进入回答，也不进入 LLM 输入。
-        quarantined = []
-        clean = []
-        for h in supported:
-            findings = scan_document(h.chunk.parent_text or h.chunk.text)
-            if findings:
-                quarantined.append({"id": h.chunk.id, "doc_id": h.chunk.doc_id, "findings": findings})
-            else:
-                clean.append(h)
-        if quarantined:
-            trace.set(injection_quarantined=quarantined)
-        supported = clean
-        trace.set(passed_gate=len(supported))
-        trace.step("document_guardrails", quarantined=len(quarantined))
-        if not supported:
-            if quarantined:
-                trace.set(gate_reason="document_injection")
-                return refused(
-                    "检索到的文档内容中检测到疑似指令注入，已拒绝使用该证据。请核对来源文档。", "injection_refusal"
-                )
-            trace.set(gate_reason="no_supported_evidence")
-            return refused("当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。", "insufficient_evidence")
-        # 跨公司/跨报告期问题必须至少覆盖所请求的各个元数据值。
-        for key in ["company", "period"]:
-            values = effective.get(key, [])
-            if isinstance(values, str):
-                values = [values]
-            if any(value not in {getattr(h.chunk, key) for h in supported} for value in values):
-                trace.set(gate_reason="subject_not_covered")
-                return refused(
-                    "检索证据未覆盖问题要求的全部公司或报告期，暂不能完成对比。请缩小问题范围或补充语料。",
-                    "insufficient_evidence",
-                )
-        requested_companies = effective.get("company", [])
-        requested_periods = effective.get("period", [])
-        if isinstance(requested_companies, str):
-            requested_companies = [requested_companies]
-        if isinstance(requested_periods, str):
-            requested_periods = [requested_periods]
-        available_pairs = {(h.chunk.company, h.chunk.period) for h in supported}
-        if any(
-            (company, period) not in available_pairs
-            for company in requested_companies
-            for period in requested_periods
-        ):
-            trace.set(gate_reason="pair_not_covered")
-            return refused(
-                "证据缺少部分公司与报告期的组合，不能用其他公司的报告代替。请缩小对比范围或补充语料。",
-                "insufficient_evidence",
-            )
-        trace.step("coverage_check", companies=requested_companies, periods=requested_periods)
-
-        answer, mode, notice, checks = generate(
-            question, supported, self.retriever.companies, enable_llm, conversation=conversation
-        )
-        trace.set(sufficiency=checks, gate_reason="passed" if use_gate else "gate_disabled")
-        trace.step("generation", mode=mode, sufficient=checks["sufficient"], conversation=bool(conversation))
-        sources = []
-        for i, hit in enumerate(supported, 1):
-            source = hit.to_dict()
-            source["citation"] = i
-            source["excerpt"] = excerpt(question, hit, self.retriever.companies)
-            sources.append(source)
-        return Answer(question, answer, "answered", mode, notice or "检索证据通过相关性门控", sources, trace.to_dict())
+        state: WorkflowState = {"question": question, "filters": filters, "strategy": strategy, "fusion": fusion,
+                                "diversify": diversify, "use_gate": use_gate, "enable_llm": enable_llm,
+                                "conversation": conversation, "trace": trace, "result": None}
+        return self.workflow.graph.invoke(state)["result"]
 
     def _retrieve(self, question, route, filters, strategy, fusion, diversify):
         """COMPARE 且目标多于一个时按 公司×报告期 逐对检索，保证每个被请求的组合都有自己的候选。"""

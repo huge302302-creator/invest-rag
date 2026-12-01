@@ -1,0 +1,85 @@
+{
+  "baseline_commit": "a80200e",
+  "status": "passed",
+  "scope": "E1–E9及CFQA完整回答、引用与trace步骤逐字段相等，仅去除观测时间与随机请求标识",
+  "checks": [
+    {
+      "baseline_report": "evaluation.json",
+      "current_report": "reports\\evaluation.json",
+      "identical": true,
+      "expected_sha256": "58df8d0257d867975f8c18736de1f217456892264f725f03591b5f4e6dcdf66c",
+      "actual_sha256": "58df8d0257d867975f8c18736de1f217456892264f725f03591b5f4e6dcdf66c"
+    },
+    {
+      "baseline_report": "experiments.json",
+      "current_report": "reports\\experiments.json",
+      "identical": true,
+      "expected_sha256": "7d403fbe30d19062ea432b912b3a11055c9596c1733bdcab522954442acb3a5a",
+      "actual_sha256": "7d403fbe30d19062ea432b912b3a11055c9596c1733bdcab522954442acb3a5a"
+    },
+    {
+      "baseline_report": "answers.json",
+      "current_report": "reports\\answers.json",
+      "identical": true,
+      "expected_sha256": "a71e48ad635a2e6ecfae1d077bdd5f53cbc99198043b40f964a59b48e8722e8e",
+      "actual_sha256": "a71e48ad635a2e6ecfae1d077bdd5f53cbc99198043b40f964a59b48e8722e8e"
+    },
+    {
+      "baseline_report": "e6_guardrails.json",
+      "current_report": "reports\\e6_guardrails.json",
+      "identical": true,
+      "expected_sha256": "2233a486b47891cc261d33e13b34985546437e8ee24034783b18e6a543eb3169",
+      "actual_sha256": "2233a486b47891cc261d33e13b34985546437e8ee24034783b18e6a543eb3169"
+    },
+    {
+      "baseline_report": "e7_rerank.json",
+      "current_report": "reports\\e7_rerank.json",
+      "identical": true,
+      "expected_sha256": "99588a24813ceb3a5190b3b195f2a847d6cf09a06f3f1f883d2ba2f27e2c8972",
+      "actual_sha256": "99588a24813ceb3a5190b3b195f2a847d6cf09a06f3f1f883d2ba2f27e2c8972"
+    },
+    {
+      "baseline_report": "e8_router.json",
+      "current_report": "reports\\e8_router.json",
+      "identical": true,
+      "expected_sha256": "57006bf1e39c2ce615dd4028cb8a1aca5dc6c1bc0e70e9552dc4360622979f5b",
+      "actual_sha256": "57006bf1e39c2ce615dd4028cb8a1aca5dc6c1bc0e70e9552dc4360622979f5b"
+    },
+    {
+      "baseline_report": "e9_memory.json",
+      "current_report": "reports\\e9_memory.json",
+      "identical": true,
+      "expected_sha256": "9e772ed46e8fa3715d696b34d6c3797ac0ec2b1a1c6285c7bc03a052c674d8cc",
+      "actual_sha256": "9e772ed46e8fa3715d696b34d6c3797ac0ec2b1a1c6285c7bc03a052c674d8cc"
+    },
+    {
+      "baseline_report": "blind_v1.json",
+      "current_report": "reports\\blind_s2.json",
+      "identical": true,
+      "expected_sha256": "e0277f7101e9595568be0a45d4b08c9dd544a4efdc1a111b675f4eb81d37e9d0",
+      "actual_sha256": "e0277f7101e9595568be0a45d4b08c9dd544a4efdc1a111b675f4eb81d37e9d0"
+    },
+    {
+      "protected_sources": [
+        "src/invest_rag/guardrails",
+        "src/invest_rag/memory",
+        "src/invest_rag/retrieval/router.py",
+        "src/invest_rag/generation/gate.py",
+        "src/invest_rag/interfaces/schemas.py",
+        "web/app.js",
+        "scripts/evaluate.py",
+        "scripts/evaluate_blind.py",
+        "scripts/evaluate_guardrails.py",
+        "scripts/evaluate_memory.py",
+        "scripts/evaluate_rerank.py",
+        "scripts/evaluate_router.py"
+      ],
+      "identical": true,
+      "changed": []
+    },
+    {
+      "method": "RAGService.ask signature and body AST",
+      "identical": true
+    }
+  ]
+}
