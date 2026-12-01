@@ -54,5 +54,5 @@
     "scripts/evaluate_agent_loop.py": "99339f5927fde5a1d3463c805d7b65a1e28f387e2e03ada1e0f9a06522da89fd",
     "data/eval/agent_loop.jsonl": "5d052e4b99b503cbce85a14019ed9f39ee27b46c487737940bfc506fd67837c7"
   },
-  "evaluation_report_sha256": "5c606bcaf8a9d049e056f5f27fe0d0b7a0a051b606ade7e66b6fb272f6193622"
+  "evaluation_report_sha256": "8933475c912a8f3de402bad83d5a4bc46470994ac811c7443a12ab148f9fd976"
 }
