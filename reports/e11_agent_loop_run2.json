@@ -1,0 +1,3856 @@
+{
+  "status": "passed",
+  "checks": {
+    "coverage_improved_over_s3": true,
+    "all_tasks_successful": true,
+    "selection_validation_zero_failures": true,
+    "final_citations_valid": true,
+    "ten_paths_identical": true,
+    "all_budget_refusals_explicit": true,
+    "max_one_web_try": true,
+    "usage_recorded": true
+  },
+  "created_at": "2026-12-01T13:32:34.255923+00:00",
+  "source_commit": "74c7580a7e50fa85f4339aa366c7e0b35417f1b1",
+  "working_tree_may_include_uncommitted_code": true,
+  "model": "deepseek-flash",
+  "provider_host": "api.deepseek.com",
+  "scope": "真实API、真实BGE、完整ask；固定开发题6条及同题10次以上重复，非盲测",
+  "dataset_sha256": "5d052e4b99b503cbce85a14019ed9f39ee27b46c487737940bfc506fd67837c7",
+  "s3_coverage": 0.5,
+  "s4_coverage": 1.0,
+  "task_success_rate": 1.0,
+  "selection_validation_failures": 0,
+  "selection_attempts": 14,
+  "selection_validation_failure_rate": 0.0,
+  "average_steps": 10.666666666666666,
+  "cost": {
+    "requests_measured": 16,
+    "llm_calls": 30,
+    "input_tokens": 11415,
+    "output_tokens": 294,
+    "mean_total_tokens": 731.8125,
+    "mean_usd_peak_upper_estimate": 0.00023608125000000002,
+    "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "pricing_protocol": "DeepSeek Flash峰值费率、全部输入按cache miss估计上界，非实际账单"
+  },
+  "budget": {
+    "max_retrievals": 2,
+    "max_tokens": 16384,
+    "max_seconds": 120,
+    "max_web_tries": 1
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 21641.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "d7fa79c8d1b5",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "d7fa79c8d1b5",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 828,
+              "elapsed_ms": 21641.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 14,
+                    "total_tokens": 151
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\": \"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 7.8,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 2.0,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 2883.9,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8077.5,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.6,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.5,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 603.8,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 11578.1,
+          "agent_runtime": {
+            "wall_ms": 21641.0,
+            "worker_reused": false
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A02",
+      "question": "五粮液2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 8937.0,
+      "response": {
+        "question": "五粮液2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 五粮液 · 2022 · web · 抓取时间 2026-12-01T13:07:32.738535+00:00\n司 95,000,000.00      95,000,000.00  \n四川五粮液新零售管理有限公司 90,000,000.00      90,000,000.00  \n合计 11,416,902,138.11      11,416,902,138.11  \n（2） 对联营、合营企业投资 \n单位：元 \n投资单位 期初余额 (账面价值) \n本期增减变动 \n期末余额 \n(账面价值) \n减\n值\n准\n备\n期\n末\n余\n额 \n追加投资 \n减\n少\n投\n资 \n权益法下确认\n的投资损益 \n其\n他\n综\n合\n收\n益\n调\n整 \n其\n他\n权\n益\n变\n动 \n宣告发放现金\n股利或利润 \n计\n提\n减\n值\n准\n备 \n其\n他 \n一、合营企业 \n二、联营企业 \n瞭望东方传媒\n有限公司 25,565,938.31   563,199.61      26,129,137.92  \n四川省宜宾五\n粮液集团财务\n有限公司 \n1,865,633,396.55   87,543,010.97   23,038,080.00   1,930,138,327.52  \n北京中酒荟萃\n教育科技股份\n有限公司 \n5,508,129.61 5,625,000.00  -486,541.11      10,646,588.50  \n小计 1,896,707,464.47 5,625,000.00  87,619,669.47   23,038,080.00   1,966,914,053.94  \n合计 1,896,707,464.47 5,625,000.00  87,619,669.47   23,038,080.00   1,966,914,053.94  \n3、营业收入和营业成本 \n单位：元 \n项目 \n本期发生额 上期发生额 \n收入 成本 收入 成本 \n其他业务   6,072.98 3,997.51 \n合计   6,072.98 3,997.51 \n4、投资收益 \n单位：元 \n项目 本期发生额 上期发生额 \n成本法核算的长期股权投资收益 18,712,159,587.02  17,889,486,279.68\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "7b665740762f",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_2dc47ccc700c5520aa8e",
+            "chunk_id": "c2e53e6989367b0b622ea79d",
+            "company": "五粮液",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "2022年年度报告",
+            "section": "正文",
+            "page": 146,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216689063.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\df6272801d82d1a2627ebaf3\\1216689063.PDF",
+            "start": 1155,
+            "end": 1361,
+            "excerpt": "司 95,000,000.00      95,000,000.00  \n四川五粮液新零售管理有限公司 90,000,000.00      90,000,000.00  \n合计 11,416,902,138.11      11,416,902,138.11  \n（2） 对联营、合营企业投资 \n单位：元 \n投资单位 期初余额 (账面价值) \n本期增减变动 \n期末余额 \n(账面价值) \n减\n值\n准\n备\n期\n末\n余\n额 \n追加投资 \n减\n少\n投\n资 \n权益法下确认\n的投资损益 \n其\n他\n综\n合\n收\n益\n调\n整 \n其\n他\n权\n益\n变\n动 \n宣告发放现金\n股利或利润 \n计\n提\n减\n值\n准\n备 \n其\n他 \n一、合营企业 \n二、联营企业 \n瞭望东方传媒\n有限公司 25,565,938.31   563,199.61      26,129,137.92  \n四川省宜宾五\n粮液集团财务\n有限公司 \n1,865,633,396.55   87,543,010.97   23,038,080.00   1,930,138,327.52  \n北京中酒荟萃\n教育科技股份\n有限公司 \n5,508,129.61 5,625,000.00  -486,541.11      10,646,588.50  \n小计 1,896,707,464.47 5,625,000.00  87,619,669.47   23,038,080.00   1,966,914,053.94  \n合计 1,896,707,464.47 5,625,000.00  87,619,669.47   23,038,080.00   1,966,914,053.94  \n3、营业收入和营业成本 \n单位：元 \n项目 \n本期发生额 上期发生额 \n收入 成本 收入 成本 \n其他业务   6,072.98 3,997.51 \n合计   6,072.98 3,997.51 \n4、投资收益 \n单位：元 \n项目 本期发生额 上期发生额 \n成本法核算的长期股权投资收益 18,712,159,587.02  17,889,486,279.68",
+            "dense_score": 0.7630273103713989,
+            "bm25_score": 11.969338899690584,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:07:32.738535+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "7b665740762f",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "五粮液"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "五粮液"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\df6272801d82d1a2627ebaf3\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216689063.PDF",
+                "fetched_at": "2026-12-01T13:07:32.738535+00:00",
+                "sha256": "41240ddcd434c2a3b2c33b4643b031b2007c6e6dcd7a132f7a4d471f00993064",
+                "title": "2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 4686,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 858,
+              "elapsed_ms": 8937.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 752,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 139,
+                    "output_tokens": 13,
+                    "total_tokens": 152
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"000858 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 3934,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 700,
+                    "output_tokens": 6,
+                    "total_tokens": 706
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.9,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 423.0,
+              "query": "000858 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 7801.3,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.5,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.9,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "五粮液"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 700.0,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 8927.9,
+          "agent_runtime": {
+            "wall_ms": 8937.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A03",
+      "question": "比亚迪2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 24329.0,
+      "response": {
+        "question": "比亚迪2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 比亚迪 · 2022 · web · 抓取时间 2026-12-01T13:08:09.347605+00:00\n比亚迪股份有限公司 2022 年年度报告全文 \n262 \n十六、其他重要事项(续) \n \n1. 分部报告(续) \n \n其他信息 \n \n地区信息 \n \n营业收入 \n \n  2022 年   2021 年  \n       \n中国(包括港澳台地区)   332,607,435     152,235,378   \n境外   91,453,200     63,907,017   \n             \n   424,060,635     216,142,395   \n \n 对外交易收入按客户所处区域统计。 \n \n非流动资产总额 \n \n  2022 年   2021 年  \n       \n中国(包括港澳台地区)  238,541,045   121,102,905  \n境外  3,078,914   2,269,957  \n       \n  241,619,959   123,372,862  \n \n非流动资产按该资产所处区域统计，不包括商誉、其他权益工具投资、其他非流动金融资产、长期应收款和\n递延所得税资产。 \n \n主要客户信息 \n \n2022 年的营业收入人民币  47,760,432 千元(2021 年：人民币 34,994,623 千元)为对某一单个客户的收入。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "388e0fbb74d4",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_ad8e372674857158e6cf",
+            "chunk_id": "3437d133bb3216c5e506fd2f",
+            "company": "比亚迪",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "2022年年度报告",
+            "section": "正文",
+            "page": 263,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\7967cadd4acf2bf9ee77596a\\1216246589.PDF",
+            "start": 379,
+            "end": 550,
+            "excerpt": "比亚迪股份有限公司 2022 年年度报告全文 \n262 \n十六、其他重要事项(续) \n \n1. 分部报告(续) \n \n其他信息 \n \n地区信息 \n \n营业收入 \n \n  2022 年   2021 年  \n       \n中国(包括港澳台地区)   332,607,435     152,235,378   \n境外   91,453,200     63,907,017   \n             \n   424,060,635     216,142,395   \n \n 对外交易收入按客户所处区域统计。 \n \n非流动资产总额 \n \n  2022 年   2021 年  \n       \n中国(包括港澳台地区)  238,541,045   121,102,905  \n境外  3,078,914   2,269,957  \n       \n  241,619,959   123,372,862  \n \n非流动资产按该资产所处区域统计，不包括商誉、其他权益工具投资、其他非流动金融资产、长期应收款和\n递延所得税资产。 \n \n主要客户信息 \n \n2022 年的营业收入人民币  47,760,432 千元(2021 年：人民币 34,994,623 千元)为对某一单个客户的收入。",
+            "dense_score": 0.8185837268829346,
+            "bm25_score": 12.780454790030214,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:08:09.347605+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "388e0fbb74d4",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\7967cadd4acf2bf9ee77596a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF",
+                "fetched_at": "2026-12-01T13:08:09.347605+00:00",
+                "sha256": "1c65401fdc00cccef9b9333cf8d9aacade25aca3cc26accef3e537a07618fe09",
+                "title": "2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 4121,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 596,
+              "elapsed_ms": 24329.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 752,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 135,
+                    "output_tokens": 13,
+                    "total_tokens": 148
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"002594 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 3369,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 442,
+                    "output_tokens": 6,
+                    "total_tokens": 448
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.9,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.6
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.9,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.5,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 460.6,
+              "query": "002594 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 23010.4,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 854.3,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 24331.2,
+          "agent_runtime": {
+            "wall_ms": 24329.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A04",
+      "question": "宁德时代2023年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 14921.0,
+      "response": {
+        "question": "宁德时代2023年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 宁德时代 · 2023 · web · 抓取时间 2026-12-01T13:09:29.221077+00:00\n宁德时代新能源科技股份有限公司 2023年年度报告全文 \n119 \n一、营业总收入 40,091,704.49 32,859,398.75 \n其中：营业收入 40,091,704.49 32,859,398.75 \n利息收入   \n已赚保费   \n手续费及佣金收入   \n二、营业总成本 35,061,061.75 29,374,563.20 \n其中：营业成本 30,907,043.40 26,204,960.92 \n利息支出   \n手续费及佣金支出   \n退保金   \n赔付支出净额   \n提取保险责任合同准备金净\n额   \n保单红利支出   \n分保费用   \n税金及附加 169,550.77 90,748.45 \n销售费用 1,795,444.05 1,109,940.12 \n管理费用 846,182.43 697,866.94 \n研发费用 1,835,610.84 1,551,045.35 \n财务费用 -492,769.74 -279,998.58 \n其中：利息费用 344,651.58 213,237.54 \n利息收入 832,180.21 398,736.52 \n加：其他收益 626,738.80 303,734.48 \n投资收益（损失以“－”号填\n列） 318,920.12 251,453.86 \n其中：对联营企业和合营\n企业的投资收益 374,576.20 261,451.70 \n以摊余成本计量的\n金融资产终止确认收益 -63,672.46 -53,039.69 \n汇兑收益（损失以“-”号填列）   \n净敞口套期收益（损失以“－”\n号填列）   \n公允价值变动收益（损失以\n“－”号填列） 4,627.04 40,024.13 \n信用减值损失（损失以“-”号填\n列） -25,404.14 -114,624.79 \n资产减值损失（损失以“-”号填\n列） -585,392.69 -282,692.66 \n资产处置收益（损失以“-”号填\n列） 1,698.35 -532.27 \n三、营业利润（亏损以“－”号填列） 5,371,830.21 3,682,198.31\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "c60b4e2e35df",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_26c8318d16c737523e6e",
+            "chunk_id": "aace1fe44c737e70012db913",
+            "company": "宁德时代",
+            "period": "2023",
+            "doc_type": "年报",
+            "title": "2023年年度报告",
+            "section": "正文",
+            "page": 120,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\6cee741f3bae500b35e0413c\\1219313047.PDF",
+            "start": 755,
+            "end": 957,
+            "excerpt": "宁德时代新能源科技股份有限公司 2023年年度报告全文 \n119 \n一、营业总收入 40,091,704.49 32,859,398.75 \n其中：营业收入 40,091,704.49 32,859,398.75 \n利息收入   \n已赚保费   \n手续费及佣金收入   \n二、营业总成本 35,061,061.75 29,374,563.20 \n其中：营业成本 30,907,043.40 26,204,960.92 \n利息支出   \n手续费及佣金支出   \n退保金   \n赔付支出净额   \n提取保险责任合同准备金净\n额   \n保单红利支出   \n分保费用   \n税金及附加 169,550.77 90,748.45 \n销售费用 1,795,444.05 1,109,940.12 \n管理费用 846,182.43 697,866.94 \n研发费用 1,835,610.84 1,551,045.35 \n财务费用 -492,769.74 -279,998.58 \n其中：利息费用 344,651.58 213,237.54 \n利息收入 832,180.21 398,736.52 \n加：其他收益 626,738.80 303,734.48 \n投资收益（损失以“－”号填\n列） 318,920.12 251,453.86 \n其中：对联营企业和合营\n企业的投资收益 374,576.20 261,451.70 \n以摊余成本计量的\n金融资产终止确认收益 -63,672.46 -53,039.69 \n汇兑收益（损失以“-”号填列）   \n净敞口套期收益（损失以“－”\n号填列）   \n公允价值变动收益（损失以\n“－”号填列） 4,627.04 40,024.13 \n信用减值损失（损失以“-”号填\n列） -25,404.14 -114,624.79 \n资产减值损失（损失以“-”号填\n列） -585,392.69 -282,692.66 \n资产处置收益（损失以“-”号填\n列） 1,698.35 -532.27 \n三、营业利润（亏损以“－”号填列） 5,371,830.21 3,682,198.31",
+            "dense_score": 0.7449708580970764,
+            "bm25_score": 14.945627710498348,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:09:29.221077+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "c60b4e2e35df",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "宁德时代"
+            ],
+            "periods": [
+              "2023"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "宁德时代"
+            ],
+            "period": [
+              "2023"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\6cee741f3bae500b35e0413c\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF",
+                "fetched_at": "2026-12-01T13:09:29.221077+00:00",
+                "sha256": "6081f0377617dddb82f900569d6458c278a7ab26697b34c87684188eac083471",
+                "title": "2023年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 4760,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 854,
+              "elapsed_ms": 14921.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"300750 2023年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4002,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 698,
+                    "output_tokens": 6,
+                    "total_tokens": 704
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.2,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.5,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.5,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 500.5,
+              "query": "300750 2023年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 13821.3,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.8,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "宁德时代"
+              ],
+              "periods": [
+                "2023"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 590.3,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 14916.4,
+          "agent_runtime": {
+            "wall_ms": 14921.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A05",
+      "question": "贵州茅台2099年营业收入是多少？",
+      "expected": "insufficient_evidence",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 1204.0,
+      "response": {
+        "question": "贵州茅台2099年营业收入是多少？",
+        "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "insufficient_evidence",
+        "mode": "refusal",
+        "strategy": "REFUSE",
+        "gate_reason": "no_supported_evidence",
+        "trace_id": "62835d4d8eb4",
+        "citations": [],
+        "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+        "session_id": null,
+        "trace": {
+          "trace_id": "62835d4d8eb4",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2099"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2099"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\150ed57bbba4369429698c80\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [],
+            "llm_used": true
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 758,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 150,
+              "elapsed_ms": 1204.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2099年年度报告\"}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.6,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 1192.9,
+              "query": "600519 2099年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 1.1,
+              "candidates": 0,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.8,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.3,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 1196.9,
+          "agent_runtime": {
+            "wall_ms": 1204.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A06",
+      "question": "不存在示例公司2022年营业收入是多少？",
+      "expected": "insufficient_evidence",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 1000.0,
+      "response": {
+        "question": "不存在示例公司2022年营业收入是多少？",
+        "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "insufficient_evidence",
+        "mode": "refusal",
+        "strategy": "REFUSE",
+        "gate_reason": "no_supported_evidence",
+        "trace_id": "5f319f3c6cfd",
+        "citations": [],
+        "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+        "session_id": null,
+        "trace": {
+          "trace_id": "5f319f3c6cfd",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "不存在示例公司"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "不存在示例公司"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\610943489d7f05bb6ad1358b\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [],
+            "llm_used": true
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 776,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 153,
+              "elapsed_ms": 1000.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 776,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 139,
+                    "output_tokens": 14,
+                    "total_tokens": 153
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"不存在示例公司 2022年年度报告\"}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.7,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.1,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 1004.0,
+              "query": "不存在示例公司 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 0.7,
+              "candidates": 0,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.3,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.2,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 1006.9,
+          "agent_runtime": {
+            "wall_ms": 1000.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    }
+  ],
+  "repeated_cases": [
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9281.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "a743a28c88ed",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "a743a28c88ed",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9281.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.7,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.3,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 912.3,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 7528.4,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 832.9,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9276.6,
+          "agent_runtime": {
+            "wall_ms": 9281.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 10250.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "5cf109ca0f05",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "5cf109ca0f05",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 10250.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.3,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.5,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.4,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 757.6,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 7917.9,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.9,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.6,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1566.5,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 10246.8,
+          "agent_runtime": {
+            "wall_ms": 10250.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 10203.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "4cd157f886d8",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "4cd157f886d8",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 10203.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 2.1,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.7
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.0,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.5,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 728.5,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8878.4,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 1.6,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.6,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 593.5,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 10207.9,
+          "agent_runtime": {
+            "wall_ms": 10203.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 12750.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "4b0f0127837e",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "4b0f0127837e",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 12750.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.6,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 587.6,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 11669.1,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 488.6,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 12748.3,
+          "agent_runtime": {
+            "wall_ms": 12750.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9312.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "9effdbcfdf22",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "9effdbcfdf22",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9312.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.2,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.4,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.3,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 459.8,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8214.8,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.9,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 630.8,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9309.5,
+          "agent_runtime": {
+            "wall_ms": 9312.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9594.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "037dd2103600",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "037dd2103600",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9594.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.5,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.4,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.3,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 588.8,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8088.6,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 1.0,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 1.5,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 906.9,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9589.8,
+          "agent_runtime": {
+            "wall_ms": 9594.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9344.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "a91ec0d51268",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "a91ec0d51268",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9344.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.1,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.5,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.4,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 566.5,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8298.1,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.4,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.2,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 476.2,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9344.3,
+          "agent_runtime": {
+            "wall_ms": 9344.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9375.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "a0995e149249",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "a0995e149249",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9359.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.7,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 620.8,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 7860.5,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 876.2,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9360.4,
+          "agent_runtime": {
+            "wall_ms": 9375.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9437.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "af4b4a06dbaf",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "af4b4a06dbaf",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9437.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.5,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.5,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.3,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 551.1,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8148.2,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.8,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 746.2,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9449.7,
+          "agent_runtime": {
+            "wall_ms": 9437.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": true,
+      "literal_citations_valid": true,
+      "wall_ms": 9344.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "以下原文可供核对（保留各自单位与口径，来源差异并列展示）：\n\n[1] 贵州茅台 · 2022 · web · 抓取时间 2026-12-01T13:06:58.763562+00:00\n2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_extractive",
+        "strategy": "FILTER",
+        "gate_reason": "passed",
+        "trace_id": "4a4a7b5987a5",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "web_734e16a411ae365b6aa4",
+            "chunk_id": "58244f51ae7dbf35d5e76274",
+            "company": "贵州茅台",
+            "period": "2022",
+            "doc_type": "年报",
+            "title": "贵州茅台2022年年度报告",
+            "section": "正文",
+            "page": 52,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\1216281757.PDF",
+            "start": 0,
+            "end": 481,
+            "excerpt": "2022 年年度报告 \n52 / 127 \n \n相关信息披露详见财务报表附注 “三（十\n八） 收入”、“六(三十六)营业收入、 营业成\n本”。 \n2022 年度，财务报表所示营业收入发\n生额为人民币 12,409,984.38 万元。贵州茅\n台对于茅台酒及系列酒销售产生的收入是\n在商品控制权已转移至客户时确认的，根\n据销售合同约定，通常以客户收货确认作\n为销售收入的确认时点。 \n由于营业收入是贵州茅台的关键业绩\n指标之一，我们将贵州茅台营业收入的确\n认作为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解和评价管理层与收入确认相关的关键内部控制的设计和运行有效性； \n2.选取样本检查销售合同，识别与商品控制权转移相关的合同条款与条件，\n评价收入确认时点是否符合企业会计准则的要求； \n3.结合产品类型对收入以及毛利情况执行分析，判断本期收入金额是否出现\n异常波动的情况； \n4.对本年记录的收入交易选取样本，核对收入确认时的原始凭单，包括发票、\n销售合同及出库单，评价相关收入确认是否符合公司收入确认的会计政策； \n5.选取接近年末的销售交易样本，检查相关支持性文件（包括发货单或客户\n确认已收货的文件）的样本，以评估收入是否在适当的会计期间内确认。 \n（二）关联方关系及其交易的披露 \n相关信息披露详见财务报表附注“十一、 关\n联方关系及其交易”。 \n贵州茅台 2022 年度存在与关联方之间\n涉及不同交易类别且金额重大的关联方交\n易，包括向关联方销售商品、采购原材料\n和接受劳务、获得资金（吸收存款）和提\n供贷款等。 \n关联方关系的识别以及关联方交易披\n露的完整性是审计关注的重点。因此我们\n将关联方关系及其交易的公允性、披露的\n完整性确定为关键审计事项。 \n2022 年度财务报表审计中，我们执行的审计程序主要包括： \n1.了解贵州茅台识别关联方的程序，评估并测试贵州茅台识别和披露关联方\n关系及其交易的内部控制。 \n2.向管理层和治理层获取信息以识别所有已知关联方的名称，并就该信息的\n完整性执行以下的审计程序： \n（1） 将其与财务系统中导出的",
+            "dense_score": 0.754955530166626,
+            "bm25_score": 15.26108839135389,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "web",
+            "fetched_at": "2026-12-01T13:06:58.763562+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": null,
+        "trace": {
+          "trace_id": "4a4a7b5987a5",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "FILTER",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 1,
+          "gate_reason": "passed",
+          "web": {
+            "provider": "cninfo_annual_report_title_search",
+            "requests": [
+              {
+                "snapshot": "C:\\forwork\\ai\\invest-rag\\data\\online\\d8302811bd1f1b5c48314e5a\\snapshot.json",
+                "replayed": true
+              }
+            ],
+            "quarantined": [],
+            "errors": [],
+            "retrieved": [
+              {
+                "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+                "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+                "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+                "title": "贵州茅台2022年年度报告"
+              }
+            ],
+            "llm_used": true
+          },
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "agent": {
+            "web_tries": 1,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 2,
+              "max_retrievals": 2,
+              "reserved_tokens": 5668,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 827,
+              "elapsed_ms": 9344.0,
+              "max_seconds": 120,
+              "llm_calls": [
+                {
+                  "purpose": "query_rewrite",
+                  "reserved_tokens": 758,
+                  "output_limit": 128,
+                  "usage": {
+                    "input_tokens": 137,
+                    "output_tokens": 13,
+                    "total_tokens": 150
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"search_query\":\"600519 2022年年度报告\"}"
+                },
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 4910,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 671,
+                    "output_tokens": 6,
+                    "total_tokens": 677
+                  },
+                  "completed": true,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.3,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.2,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "rewrite_query",
+              "ms": 565.5,
+              "query": "600519 2022年年度报告",
+              "web_tries": 1
+            },
+            {
+              "step": "web_search",
+              "ms": 8465.2,
+              "candidates": 3,
+              "web_tries": 1
+            },
+            {
+              "step": "gate",
+              "ms": 0.9,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.8,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2022"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 306.3,
+              "mode": "llm_extractive",
+              "sufficient": true
+            }
+          ],
+          "latency_ms": 9340.8,
+          "agent_runtime": {
+            "wall_ms": 9344.0,
+            "worker_reused": true
+          }
+        }
+      },
+      "answer_correctness": null
+    }
+  ],
+  "budget_controls": [
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": false,
+      "literal_citations_valid": true,
+      "wall_ms": 11734.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "本次任务已达到预算上限，未继续检索或生成。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "budget_exceeded",
+        "mode": "refusal",
+        "strategy": "REFUSE",
+        "gate_reason": "budget_exceeded",
+        "trace_id": "1a16ba7b8420",
+        "citations": [],
+        "reason": "本次任务已达到预算上限，未继续检索或生成。",
+        "session_id": null,
+        "trace": {
+          "trace_id": "1a16ba7b8420",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "budget_exceeded",
+          "budget_exceeded": "retrieval_count",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 1,
+              "reserved_tokens": 0,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 0,
+              "elapsed_ms": 11734.0,
+              "max_seconds": 120,
+              "llm_calls": []
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 9.0,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 2.4,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.9,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 1.1,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.7,
+              "status": "budget_exceeded"
+            }
+          ],
+          "latency_ms": 14.5,
+          "agent_runtime": {
+            "wall_ms": 11734.0,
+            "worker_reused": false
+          }
+        }
+      },
+      "answer_correctness": null,
+      "limit_field": "agent_max_retrievals",
+      "limit_value": 1,
+      "budget_refusal": true
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": false,
+      "literal_citations_valid": true,
+      "wall_ms": 11500.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "本次任务已达到预算上限，未继续检索或生成。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "budget_exceeded",
+        "mode": "refusal",
+        "strategy": "REFUSE",
+        "gate_reason": "budget_exceeded",
+        "trace_id": "65960c9260ed",
+        "citations": [],
+        "reason": "本次任务已达到预算上限，未继续检索或生成。",
+        "session_id": null,
+        "trace": {
+          "trace_id": "65960c9260ed",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "budget_exceeded",
+          "budget_exceeded": "token_reservation",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 0,
+              "max_tokens": 1,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 0,
+              "elapsed_ms": 11500.0,
+              "max_seconds": 120,
+              "llm_calls": []
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 11.1,
+              "strategy": "FILTER",
+              "reason": "explicit_filter"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.6
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.6,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.7,
+              "status": "budget_exceeded"
+            }
+          ],
+          "latency_ms": 14.8,
+          "agent_runtime": {
+            "wall_ms": 11500.0,
+            "worker_reused": false
+          }
+        }
+      },
+      "answer_correctness": null,
+      "limit_field": "agent_max_tokens",
+      "limit_value": 1,
+      "budget_refusal": true
+    },
+    {
+      "id": "A01",
+      "question": "贵州茅台2022年营业收入是多少？",
+      "expected": "answered",
+      "task_success": false,
+      "literal_citations_valid": true,
+      "wall_ms": 219.0,
+      "response": {
+        "question": "贵州茅台2022年营业收入是多少？",
+        "answer": "本次任务已达到时间预算上限，工作进程已终止。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "budget_exceeded",
+        "mode": "refusal",
+        "strategy": "REFUSE",
+        "gate_reason": "budget_exceeded",
+        "trace_id": "be2069c822ea",
+        "citations": [],
+        "reason": "本次任务已达到时间预算上限，工作进程已终止。",
+        "session_id": null,
+        "trace": {
+          "trace_id": "be2069c822ea",
+          "route": {
+            "strategy": "FILTER",
+            "reason": "explicit_filter",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "gate": true,
+          "gate_reason": "budget_exceeded",
+          "agent": {
+            "error": "wall_time",
+            "budget": {
+              "max_seconds": 0.2,
+              "max_tokens": 16384,
+              "actual_tokens": null,
+              "worker_usage_known": false
+            }
+          },
+          "steps": [
+            {
+              "step": "refused",
+              "ms": 218.1,
+              "status": "budget_exceeded"
+            }
+          ],
+          "latency_ms": 218.1
+        }
+      },
+      "answer_correctness": null,
+      "limit_field": "agent_max_seconds",
+      "limit_value": 0.2,
+      "budget_refusal": true
+    }
+  ],
+  "preparation": [],
+  "limitations": [
+    "自动成功指标包含状态、原文引文与词面充分性，不等于人工语义正确率",
+    "原文候选编号选择协议，逐字校验仍由原validate_selections执行",
+    "原复制引文协议首轮失败保存在s4-first-smoke.json",
+    "模型返回原文中存在但语义不支持的数字仍需人工核验"
+  ]
+}
