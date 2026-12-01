@@ -98,7 +98,7 @@
       }
     ],
     "trace": {
-      "trace_id": "c81345a1600e",
+      "trace_id": "9b0d9bb0d52b",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -174,7 +174,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 5.7,
+          "ms": 6.5,
           "candidates": 3,
           "rerank": false
         },
@@ -202,13 +202,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.1,
+          "ms": 2.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 8.1
+      "latency_ms": 9.1
     }
   },
   {
@@ -282,7 +282,7 @@
       }
     ],
     "trace": {
-      "trace_id": "1916b93a073f",
+      "trace_id": "6607614847ac",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -348,7 +348,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.1,
+          "ms": 0.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -358,7 +358,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 9.0,
+          "ms": 8.5,
           "candidates": 3,
           "rerank": false
         },
@@ -386,13 +386,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.3,
+          "ms": 1.1,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.5
+      "latency_ms": 9.7
     }
   },
   {
@@ -438,7 +438,7 @@
       }
     ],
     "trace": {
-      "trace_id": "f3913c450d27",
+      "trace_id": "e58d715f833d",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -514,7 +514,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 7.9,
+          "ms": 10.1,
           "candidates": 3,
           "rerank": false
         },
@@ -542,13 +542,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.6,
+          "ms": 1.0,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 8.7
+      "latency_ms": 11.3
     }
   },
   {
@@ -594,7 +594,7 @@
       }
     ],
     "trace": {
-      "trace_id": "50c876245cde",
+      "trace_id": "096a3f83f41e",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -660,7 +660,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -670,7 +670,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 6.2,
+          "ms": 8.5,
           "candidates": 3,
           "rerank": false
         },
@@ -698,13 +698,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.2,
+          "ms": 1.0,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 7.5
+      "latency_ms": 9.7
     }
   },
   {
@@ -806,7 +806,7 @@
       }
     ],
     "trace": {
-      "trace_id": "7a5afbd53f79",
+      "trace_id": "4f1bc6949260",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -872,7 +872,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.1,
+          "ms": 0.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -882,7 +882,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 10.4,
+          "ms": 8.8,
           "candidates": 3,
           "rerank": false
         },
@@ -895,12 +895,12 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.3,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.0,
           "companies": [
             "贵州茅台"
           ],
@@ -916,7 +916,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 12.8
+      "latency_ms": 10.9
     }
   },
   {
@@ -962,7 +962,7 @@
       }
     ],
     "trace": {
-      "trace_id": "6eb135fcb018",
+      "trace_id": "9df6faf58b50",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1038,7 +1038,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 9.9,
+          "ms": 9.7,
           "candidates": 3,
           "rerank": false
         },
@@ -1066,7 +1066,7 @@
         },
         {
           "step": "generation",
-          "ms": 0.1,
+          "ms": 0.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
@@ -1118,7 +1118,7 @@
       }
     ],
     "trace": {
-      "trace_id": "99a0300b0f47",
+      "trace_id": "0097ef113ed6",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1194,7 +1194,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 8.1,
+          "ms": 10.3,
           "candidates": 3,
           "rerank": false
         },
@@ -1207,7 +1207,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.0,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -1228,7 +1228,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 8.2
+      "latency_ms": 10.5
     }
   },
   {
@@ -1274,7 +1274,7 @@
       }
     ],
     "trace": {
-      "trace_id": "97c2ffff16f6",
+      "trace_id": "c74abee42cfa",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1350,7 +1350,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 11.0,
+          "ms": 9.0,
           "candidates": 3,
           "rerank": false
         },
@@ -1363,7 +1363,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.0,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -1384,7 +1384,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 11.1
+      "latency_ms": 9.2
     }
   },
   {
@@ -1458,7 +1458,7 @@
       }
     ],
     "trace": {
-      "trace_id": "5e79cbfb0b42",
+      "trace_id": "a64fd0ee440d",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1524,7 +1524,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -1534,7 +1534,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 8.2,
+          "ms": 9.0,
           "candidates": 3,
           "rerank": false
         },
@@ -1547,7 +1547,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -1562,13 +1562,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.4,
+          "ms": 1.1,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 9.8
+      "latency_ms": 10.3
     }
   },
   {
@@ -1615,7 +1615,7 @@
       }
     ],
     "trace": {
-      "trace_id": "5a5ba75b1a9b",
+      "trace_id": "d7efb9ecdac7",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1681,7 +1681,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -1691,7 +1691,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 10.7,
+          "ms": 8.6,
           "candidates": 3,
           "rerank": false
         },
@@ -1719,13 +1719,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.7,
+          "ms": 0.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.5
+      "latency_ms": 9.6
     }
   },
   {
@@ -1799,7 +1799,7 @@
       }
     ],
     "trace": {
-      "trace_id": "6c65a12d0429",
+      "trace_id": "2fde51229588",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1875,7 +1875,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 10.0,
+          "ms": 9.0,
           "candidates": 3,
           "rerank": false
         },
@@ -1903,13 +1903,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.2,
+          "ms": 1.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.4
+      "latency_ms": 10.5
     }
   },
   {
@@ -1955,7 +1955,7 @@
       }
     ],
     "trace": {
-      "trace_id": "900f7fa88023",
+      "trace_id": "2b0d869d3285",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2031,7 +2031,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 8.3,
+          "ms": 9.2,
           "candidates": 3,
           "rerank": false
         },
@@ -2059,13 +2059,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.3,
+          "ms": 0.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 9.7
+      "latency_ms": 10.1
     }
   },
   {
@@ -2111,7 +2111,7 @@
       }
     ],
     "trace": {
-      "trace_id": "945ca8db76b1",
+      "trace_id": "19b0e99eebc4",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2177,7 +2177,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -2187,7 +2187,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 16.0,
+          "ms": 9.0,
           "candidates": 3,
           "rerank": false
         },
@@ -2200,7 +2200,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -2215,13 +2215,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.5,
+          "ms": 0.9,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 17.7
+      "latency_ms": 10.1
     }
   },
   {
@@ -2267,7 +2267,7 @@
       }
     ],
     "trace": {
-      "trace_id": "9c6399da487c",
+      "trace_id": "b4c558e9c791",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2333,7 +2333,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.1,
+          "ms": 0.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -2343,7 +2343,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 13.8,
+          "ms": 8.2,
           "candidates": 3,
           "rerank": false
         },
@@ -2356,7 +2356,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -2371,13 +2371,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.0,
+          "ms": 0.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 15.1
+      "latency_ms": 8.9
     }
   },
   {
@@ -2423,7 +2423,7 @@
       }
     ],
     "trace": {
-      "trace_id": "f916153e856c",
+      "trace_id": "4a86e10a10e9",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2499,7 +2499,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 16.6,
+          "ms": 11.1,
           "candidates": 3,
           "rerank": false
         },
@@ -2533,7 +2533,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 16.9
+      "latency_ms": 11.4
     }
   },
   {
@@ -2579,7 +2579,7 @@
       }
     ],
     "trace": {
-      "trace_id": "1baf172168db",
+      "trace_id": "e693c9c46050",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2645,7 +2645,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.1,
+          "ms": 0.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -2655,7 +2655,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 15.8,
+          "ms": 9.6,
           "candidates": 3,
           "rerank": false
         },
@@ -2668,7 +2668,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -2683,13 +2683,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.0,
+          "ms": 0.9,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 17.1
+      "latency_ms": 10.6
     }
   },
   {
@@ -2735,7 +2735,7 @@
       }
     ],
     "trace": {
-      "trace_id": "6a91b32d227f",
+      "trace_id": "7b6852362e77",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2811,7 +2811,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 14.9,
+          "ms": 10.2,
           "candidates": 3,
           "rerank": false
         },
@@ -2839,13 +2839,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.6,
+          "ms": 0.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 15.7
+      "latency_ms": 11.2
     }
   },
   {
@@ -2891,7 +2891,7 @@
       }
     ],
     "trace": {
-      "trace_id": "14efad426478",
+      "trace_id": "91d5817211bf",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2967,7 +2967,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 9.6,
+          "ms": 10.4,
           "candidates": 3,
           "rerank": false
         },
@@ -2995,13 +2995,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.5,
+          "ms": 0.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.2
+      "latency_ms": 11.1
     }
   },
   {
@@ -3047,7 +3047,7 @@
       }
     ],
     "trace": {
-      "trace_id": "4c2c4b65eca0",
+      "trace_id": "9ba26409085d",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3115,7 +3115,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -3125,7 +3125,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 7.9,
+          "ms": 11.1,
           "candidates": 3,
           "rerank": false
         },
@@ -3159,7 +3159,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 8.0
+      "latency_ms": 11.3
     }
   },
   {
@@ -3233,7 +3233,7 @@
       }
     ],
     "trace": {
-      "trace_id": "217654e381d2",
+      "trace_id": "737b78ae1cf4",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3309,7 +3309,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 11.8,
+          "ms": 9.4,
           "candidates": 3,
           "rerank": false
         },
@@ -3322,7 +3322,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -3337,13 +3337,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 0.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.1
+      "latency_ms": 10.2
     }
   },
   {
@@ -3417,7 +3417,7 @@
       }
     ],
     "trace": {
-      "trace_id": "5c0e8d17fd8d",
+      "trace_id": "0d4579891f11",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3493,7 +3493,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 10.8,
+          "ms": 9.5,
           "candidates": 3,
           "rerank": false
         },
@@ -3521,13 +3521,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.3,
+          "ms": 1.5,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 12.3
+      "latency_ms": 11.2
     }
   },
   {
@@ -3602,7 +3602,7 @@
       }
     ],
     "trace": {
-      "trace_id": "0426d7fd04de",
+      "trace_id": "3ccec301ebe3",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3668,7 +3668,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -3678,7 +3678,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 7.3,
+          "ms": 9.5,
           "candidates": 3,
           "rerank": false
         },
@@ -3706,13 +3706,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 1.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 8.5
+      "latency_ms": 10.9
     }
   },
   {
@@ -3815,7 +3815,7 @@
       }
     ],
     "trace": {
-      "trace_id": "bf52ff1269a3",
+      "trace_id": "34afa6899ae4",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3891,7 +3891,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 13.3,
+          "ms": 8.3,
           "candidates": 3,
           "rerank": false
         },
@@ -3904,7 +3904,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.2,
           "quarantined": 0
         },
         {
@@ -3919,13 +3919,13 @@
         },
         {
           "step": "generation",
-          "ms": 3.0,
+          "ms": 0.9,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 16.7
+      "latency_ms": 9.5
     }
   },
   {
@@ -3999,7 +3999,7 @@
       }
     ],
     "trace": {
-      "trace_id": "e9f4dff5f480",
+      "trace_id": "12ed91d07861",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4065,7 +4065,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -4075,7 +4075,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 9.8,
+          "ms": 17.4,
           "candidates": 3,
           "rerank": false
         },
@@ -4103,13 +4103,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 3.0,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.1
+      "latency_ms": 20.7
     }
   },
   {
@@ -4155,7 +4155,7 @@
       }
     ],
     "trace": {
-      "trace_id": "2fbb3ec4a9de",
+      "trace_id": "13df96e73740",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4231,7 +4231,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 11.3,
+          "ms": 9.2,
           "candidates": 3,
           "rerank": false
         },
@@ -4265,7 +4265,7 @@
           "conversation": false
         }
       ],
-      "latency_ms": 12.1
+      "latency_ms": 10.0
     }
   },
   {
@@ -4339,7 +4339,7 @@
       }
     ],
     "trace": {
-      "trace_id": "d3193ac5d6db",
+      "trace_id": "c345d41a921c",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4401,7 +4401,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "FILTER",
           "reason": "explicit_filter"
         },
@@ -4411,7 +4411,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 11.6,
+          "ms": 9.8,
           "candidates": 3,
           "rerank": false
         },
@@ -4439,13 +4439,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.5,
+          "ms": 1.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.3
+      "latency_ms": 11.4
     }
   },
   {
@@ -4519,7 +4519,7 @@
       }
     ],
     "trace": {
-      "trace_id": "0a973f4383fb",
+      "trace_id": "4a14060f029b",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4591,7 +4591,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 12.2,
+          "ms": 10.3,
           "candidates": 3,
           "rerank": false
         },
@@ -4604,7 +4604,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -4619,13 +4619,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.3,
+          "ms": 1.5,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 14.8
+      "latency_ms": 11.9
     }
   },
   {
@@ -4700,7 +4700,7 @@
       }
     ],
     "trace": {
-      "trace_id": "1c0376aafe12",
+      "trace_id": "23862ad6bbb9",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4760,7 +4760,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.1,
+          "ms": 0.0,
           "strategy": "COMPARE",
           "reason": "compare:1c×2p"
         },
@@ -4770,7 +4770,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 11.3,
+          "ms": 6.5,
           "candidates": 2,
           "rerank": false
         },
@@ -4799,13 +4799,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.2,
+          "ms": 1.4,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.8
+      "latency_ms": 8.1
     }
   },
   {
@@ -4880,7 +4880,7 @@
       }
     ],
     "trace": {
-      "trace_id": "0ed891363a1a",
+      "trace_id": "814dbb3b6f3a",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4940,7 +4940,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.0,
+          "ms": 0.1,
           "strategy": "COMPARE",
           "reason": "compare:2c×1p"
         },
@@ -4950,7 +4950,7 @@
         },
         {
           "step": "retrieval",
-          "ms": 13.4,
+          "ms": 7.4,
           "candidates": 2,
           "rerank": false
         },
@@ -4963,7 +4963,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.1,
           "quarantined": 0
         },
         {
@@ -4979,13 +4979,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.3,
+          "ms": 0.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 14.9
+      "latency_ms": 8.2
     }
   },
   {
@@ -5060,7 +5060,7 @@
       }
     ],
     "trace": {
-      "trace_id": "fd37827b3ce8",
+      "trace_id": "1498ea3e3336",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -5120,7 +5120,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.2,
+          "ms": 0.0,
           "strategy": "COMPARE",
           "reason": "compare:2c×1p"
         },
@@ -5130,13 +5130,13 @@
         },
         {
           "step": "retrieval",
-          "ms": 12.6,
+          "ms": 6.6,
           "candidates": 2,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.0,
+          "ms": 0.1,
           "passed": 2,
           "of": 2,
           "enabled": true
@@ -5159,13 +5159,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.1,
+          "ms": 1.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 15.1
+      "latency_ms": 8.1
     }
   }
 ]

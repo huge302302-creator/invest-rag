@@ -24,4 +24,8 @@ ScopedFAISS继承LangChain FAISS接口，在向量搜索前筛出元数据子集
 
 ## 模型与编排
 
-待迁移。模型异常及无效引文的回退结果、trace步骤、会话记录和ask签名均纳入对照。
+EvidenceChatModel封装现有OpenAI兼容客户端，保留请求参数、消息内容和客户端替身。ChatModel与引文解析组成Runnable链，通过with_fallbacks捕获提供方异常及无效引用，回退到原本地摘录。充分性检查继续由原逻辑执行，API错误名称出现在原格式提示中，密钥使用SecretStr字段并排除序列化。
+
+模型与引文回退相关原测试全部通过，mypy覆盖42个源文件。在线付费API兼容性仍待实际调用验证。
+
+编排待迁移。trace步骤、会话记录和ask签名纳入逐题对照。
