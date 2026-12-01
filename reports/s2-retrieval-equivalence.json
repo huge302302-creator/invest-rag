@@ -1,0 +1,6 @@
+{
+  "baseline_commit": "a80200e",
+  "scope": "CFQA 30题完整问答，忽略时间戳、trace_id、session_id和耗时，保留答案、引用和步骤",
+  "status": "passed",
+  "questions": 30
+}

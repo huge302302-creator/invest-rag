@@ -16,7 +16,11 @@ SourceTextSplitter实现TextSplitter接口，调用既有标题与自然边界�
 
 ## 存储与检索
 
-待迁移。FAISS元数据过滤需要在检索前筛选子集，序列化继续使用版本清单与文件校验。RRF权重、常数、候选ID和并列顺序以S1为准。
+ScopedFAISS继承LangChain FAISS接口，在向量搜索前筛出元数据子集并构建子索引，支持标准as_retriever的filter参数。IndexStore继续负责版本清单与文件校验，原有索引可直接加载。
+
+双路已召回的名次作为Runnable输入EnsembleRetriever，RRF权重设为1与1，常数保持60，以候选ID去重。Hit继续记录原分数尺度，并列分数按稳定chunk ID排序。加权融合、MMR与门控沿用原规则。
+
+这一子步骤112项测试通过，mypy覆盖41个源文件。开发集的质量指标、答案与来源仍等于S1；CFQA30题的完整答案、引用及trace步骤经去除观测时间与随机ID后，与首轮记录相等。结果在reports/s2-retrieval-equivalence.json。
 
 ## 模型与编排
 

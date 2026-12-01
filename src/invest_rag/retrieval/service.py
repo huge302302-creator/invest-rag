@@ -3,6 +3,7 @@
 import re
 
 from invest_rag.core.models import Hit
+from invest_rag.indexing.vectorstore import ScopedFAISS
 from invest_rag.retrieval.dense import dense_search, passage_text
 from invest_rag.retrieval.diversity import select_diverse
 from invest_rag.retrieval.fusion import bm25_order, fuse, lexical_scores
@@ -13,6 +14,7 @@ from invest_rag.retrieval.rerank import NullReranker
 class Retriever:
     def __init__(self, store, encoder, settings, reranker=None):
         self.store, self.encoder, self.settings = store, encoder, settings
+        self.vectorstore = ScopedFAISS(store, encoder)
         self.reranker = reranker if reranker is not None else NullReranker()
         self.last_rerank = {"enabled": False, "reason": "not_called"}
         self.last_candidates = []
@@ -75,7 +77,7 @@ class Retriever:
         ]
         count = min(len(eligible), self.settings.recall_k)
         # 先过滤，再在子集中分别做 FAISS 和 BM25，避免 post-filter 丢失候选。
-        matrix, _, dense, d_order = dense_search(self.store, self.encoder, eligible, query, scope, count)
+        matrix, _, dense, d_order = dense_search(self.store, self.encoder, eligible, query, scope, count, self.vectorstore)
         bm25 = lexical_scores([self.lexical[i] for i in eligible], tokens(query))
         b_order = bm25_order(bm25, count)
         candidates = set(d_order) | set(b_order)
