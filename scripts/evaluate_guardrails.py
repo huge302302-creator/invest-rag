@@ -107,6 +107,7 @@ def main():
 
     report = dict(
         experiment="E6",
+        measurement_scope="RAGService.ask 完整问答；干净语料扫描为scan_document单独检查",
         created_at=datetime.now(timezone.utc).isoformat(),
         corpus_fingerprint=store.manifest["corpus_fingerprint"],
         input_side=dict(

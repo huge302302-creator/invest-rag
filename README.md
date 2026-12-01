@@ -108,7 +108,7 @@ RAG_LLM_MODEL=你账户实际可用的模型名
 RAG_RERANKER_MODEL=
 ```
 
-精排位于 RRF 融合之后、门控之前，只重排融合 top-20；推理失败时保留 RRF 顺序。**E7 精排增益尚未评测**（模型未下载），`reports/e7_rerank.json` 为 not_run。
+精排位于 RRF 融合之后、门控之前，只重排融合 top-20；推理失败时保留 RRF 顺序。E7 已使用本地 bge-reranker-base 实测，Hit@3 与全部来源覆盖@3 均从 30/30 降至 29/30，MMR 前候选 MRR@20 从 0.9667 升至 0.9833。当前保持默认关闭精排，逐题结果见 `reports/e7_rerank.json`，完整 HTTP 延迟与决策见[评测报告](docs/evaluation.md)。
 
 ## 验证和实验
 
@@ -120,6 +120,9 @@ RAG_RERANKER_MODEL=
 .\.venv\Scripts\python.exe scripts/evaluate_router.py       # E8 路由准确率 + DIRECT 成本
 .\.venv\Scripts\python.exe scripts/evaluate_memory.py       # E9 多轮指代
 .\.venv\Scripts\python.exe scripts/render_report.py         # 从 JSON 生成 docs/evaluation.md
+.\.venv\Scripts\python.exe scripts/review_baseline.py       # 宿主机检查与报告
+.\.venv\Scripts\python.exe scripts/benchmark_latency.py     # 预热30次后，100次HTTP问答
+.\.venv\Scripts\python.exe scripts/check_regressions.py     # 与4abdf4d质量基线核对
 ```
 
 GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff、mypy、pytest 与覆盖率；评测脚本依赖本机模型与索引，只在本地运行。
@@ -146,7 +149,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           99 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API
+tests/           105 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、评测工具
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
@@ -156,3 +159,5 @@ reports/         真实运行结果与截图
 本项目实现计划书的单机 RAG 阶段，并完成架构升级的 P0–P4。没有接入实时行情、交易、多智能体辩论、用户账户、OCR 或企业部署。默认仅监听本机 `127.0.0.1`。路由与指代是确定性规则而非模型；注入检测是词面规则，自造回归集不是盲测。它可作为之后 FinAgent 的文档和检索模块基础。
 
 架构参考本机 All-in-RAG C8 的四模块思路，业务代码独立实现，没有复制上游源码。参考和许可说明见 [来源说明](docs/sources-and-attribution.md)；架构细节见 [架构文档](docs/architecture.md)。
+
+进化任务按依赖逐阶段验收，记录在[进度看板](docs/evolution-progress.md)。S1独立盲测的题集由独立出题人提供，格式见[提供说明](data/eval/blind-protocol.md)，使用 `scripts/evaluate_blind.py`冻结题集并保存首次结果。

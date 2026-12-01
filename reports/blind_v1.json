@@ -1,0 +1,8 @@
+{
+  "status": "awaiting_independent_dataset",
+  "questions": 0,
+  "results": null,
+  "reason": "等待独立出题人提供30题及可答/不可答标注。",
+  "protocol": "data/eval/blind-protocol.md",
+  "runner": "scripts/evaluate_blind.py"
+}

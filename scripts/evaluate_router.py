@@ -75,6 +75,7 @@ def main():
     correct = sum(r["correct"] for r in rows)
     report = dict(
         experiment="E8",
+        measurement_scope="路由标注对照完整ask的route；DIRECT成本为ask直答与Retriever.search检索耗时对照",
         created_at=datetime.now(timezone.utc).isoformat(),
         corpus_fingerprint=store.manifest["corpus_fingerprint"],
         questions=total,

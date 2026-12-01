@@ -1,5 +1,10 @@
 {
-  "created_at": "2026-11-30T10:30:33.560898+00:00",
+  "created_at": "2026-12-01T03:00:47.913111+00:00",
+  "measurement_scope": {
+    "retrieval": "Retriever.search 单次检索",
+    "guardrails": "RAGService.ask 完整问答",
+    "generation": "RAGService.ask 完整问答，本地证据摘录"
+  },
   "model_signature": "257f373a1361fb9bc59d24e556db8c0a62a0b9e8935a09fbabda7abdb0536615",
   "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
   "index": {
@@ -26,7 +31,7 @@
     "source_group_recall": 1.0,
     "evidence_anchor_coverage": 1.0,
     "duplicate_ratio": 0.0,
-    "p50_ms": 14.561299998604227,
+    "p50_ms": 12.751549998938572,
     "rows": [
       {
         "id": "Q01",
@@ -49,7 +54,7 @@
             "2024"
           ]
         },
-        "latency_ms": 10.921499997493811
+        "latency_ms": 9.73119999980554
       },
       {
         "id": "Q02",
@@ -72,7 +77,7 @@
             "2024"
           ]
         },
-        "latency_ms": 12.479299999540672
+        "latency_ms": 13.259500003186986
       },
       {
         "id": "Q03",
@@ -95,7 +100,7 @@
             "2024"
           ]
         },
-        "latency_ms": 5.120000001625158
+        "latency_ms": 7.451999998011161
       },
       {
         "id": "Q04",
@@ -118,7 +123,7 @@
             "2024"
           ]
         },
-        "latency_ms": 7.525299995904788
+        "latency_ms": 7.126099997549318
       },
       {
         "id": "Q05",
@@ -141,7 +146,7 @@
             "2024"
           ]
         },
-        "latency_ms": 16.480799997225404
+        "latency_ms": 12.771800000336953
       },
       {
         "id": "Q06",
@@ -164,7 +169,7 @@
             "2024"
           ]
         },
-        "latency_ms": 15.354400005890056
+        "latency_ms": 13.36250000167638
       },
       {
         "id": "Q07",
@@ -187,7 +192,7 @@
             "2024"
           ]
         },
-        "latency_ms": 13.843799999449402
+        "latency_ms": 13.63830000627786
       },
       {
         "id": "Q08",
@@ -210,7 +215,7 @@
             "2024"
           ]
         },
-        "latency_ms": 9.182800000417046
+        "latency_ms": 13.208200005465187
       },
       {
         "id": "Q09",
@@ -233,7 +238,7 @@
             "2024"
           ]
         },
-        "latency_ms": 10.32159999886062
+        "latency_ms": 10.841099996468984
       },
       {
         "id": "Q10",
@@ -256,7 +261,7 @@
             "2024"
           ]
         },
-        "latency_ms": 11.447700002463534
+        "latency_ms": 11.701999996148515
       },
       {
         "id": "Q11",
@@ -279,7 +284,7 @@
             "2023"
           ]
         },
-        "latency_ms": 14.66630000504665
+        "latency_ms": 14.790799999900628
       },
       {
         "id": "Q12",
@@ -302,7 +307,7 @@
             "2023"
           ]
         },
-        "latency_ms": 11.730299986083992
+        "latency_ms": 9.196999999403488
       },
       {
         "id": "Q13",
@@ -325,7 +330,7 @@
             "2023"
           ]
         },
-        "latency_ms": 14.456299992161803
+        "latency_ms": 11.099600000306964
       },
       {
         "id": "Q14",
@@ -348,7 +353,7 @@
             "2023"
           ]
         },
-        "latency_ms": 10.699199992814101
+        "latency_ms": 11.412499996367842
       },
       {
         "id": "Q15",
@@ -371,7 +376,7 @@
             "2023"
           ]
         },
-        "latency_ms": 14.371099998243153
+        "latency_ms": 12.100100000679959
       },
       {
         "id": "Q16",
@@ -394,7 +399,7 @@
             "2024"
           ]
         },
-        "latency_ms": 15.5399000068428
+        "latency_ms": 11.00600000063423
       },
       {
         "id": "Q17",
@@ -417,7 +422,7 @@
             "2024"
           ]
         },
-        "latency_ms": 17.518699998618104
+        "latency_ms": 13.293900003191084
       },
       {
         "id": "Q18",
@@ -440,7 +445,7 @@
             "2024"
           ]
         },
-        "latency_ms": 9.608599997591227
+        "latency_ms": 11.85290000285022
       },
       {
         "id": "Q19",
@@ -463,7 +468,7 @@
             "2024"
           ]
         },
-        "latency_ms": 15.732900006696582
+        "latency_ms": 11.088899998867419
       },
       {
         "id": "Q20",
@@ -486,7 +491,7 @@
             "2024"
           ]
         },
-        "latency_ms": 15.446199991856702
+        "latency_ms": 14.476199998171069
       },
       {
         "id": "Q21",
@@ -509,7 +514,7 @@
             "2024"
           ]
         },
-        "latency_ms": 15.76730000670068
+        "latency_ms": 13.980900002934504
       },
       {
         "id": "Q22",
@@ -532,7 +537,7 @@
             "2024"
           ]
         },
-        "latency_ms": 12.364599999273196
+        "latency_ms": 11.410799997975118
       },
       {
         "id": "Q23",
@@ -555,7 +560,7 @@
             "2024"
           ]
         },
-        "latency_ms": 13.441200004308484
+        "latency_ms": 9.972499996365514
       },
       {
         "id": "Q24",
@@ -578,7 +583,7 @@
             "2024"
           ]
         },
-        "latency_ms": 18.858199997339398
+        "latency_ms": 13.184300005377736
       },
       {
         "id": "Q25",
@@ -601,7 +606,7 @@
             "2024"
           ]
         },
-        "latency_ms": 16.06290000199806
+        "latency_ms": 12.969099996553268
       },
       {
         "id": "Q26",
@@ -620,7 +625,7 @@
           "company": "贵州茅台",
           "period": "2023"
         },
-        "latency_ms": 22.05569999932777
+        "latency_ms": 13.165800002752803
       },
       {
         "id": "Q27",
@@ -639,7 +644,7 @@
           "company": "比亚迪",
           "period": "2024"
         },
-        "latency_ms": 18.867099992348813
+        "latency_ms": 12.73129999754019
       },
       {
         "id": "Q28",
@@ -663,7 +668,7 @@
             "2024"
           ]
         },
-        "latency_ms": 16.042899995227344
+        "latency_ms": 13.869700000213925
       },
       {
         "id": "Q29",
@@ -687,7 +692,7 @@
             "2024"
           ]
         },
-        "latency_ms": 17.741799994837493
+        "latency_ms": 15.419700001075398
       },
       {
         "id": "Q30",
@@ -711,7 +716,7 @@
             "2024"
           ]
         },
-        "latency_ms": 16.44379999197554
+        "latency_ms": 13.412200001766905
       }
     ]
   },
@@ -728,7 +733,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "40aa0e804d00",
+          "trace_id": "3369c682c086",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -794,7 +799,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 2.8,
+              "ms": 2.2,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -804,7 +809,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 6.3,
+              "ms": 4.9,
               "candidates": 3,
               "rerank": false
             },
@@ -817,7 +822,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.9,
+              "ms": 2.2,
               "quarantined": 0
             },
             {
@@ -832,13 +837,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.5,
+              "ms": 0.7,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 10.5
+          "latency_ms": 10.0
         }
       },
       {
@@ -847,7 +852,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "e4bad4100d74",
+          "trace_id": "c30860adc3a8",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -923,7 +928,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 9.6,
+              "ms": 8.1,
               "candidates": 3,
               "rerank": false
             },
@@ -957,7 +962,7 @@
               "conversation": false
             }
           ],
-          "latency_ms": 10.3
+          "latency_ms": 8.8
         }
       },
       {
@@ -966,7 +971,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "672bbc16e665",
+          "trace_id": "70ffb599d036",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1042,7 +1047,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 8.7,
+              "ms": 6.9,
               "candidates": 3,
               "rerank": false
             },
@@ -1055,7 +1060,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.1,
+              "ms": 0.2,
               "quarantined": 0
             },
             {
@@ -1070,13 +1075,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.8,
+              "ms": 1.1,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 9.6
+          "latency_ms": 8.2
         }
       },
       {
@@ -1085,7 +1090,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "9b3fcd209a99",
+          "trace_id": "9cd787b77ad2",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1159,11 +1164,11 @@
             },
             {
               "step": "input_guardrails",
-              "ms": 0.0
+              "ms": 0.1
             },
             {
               "step": "retrieval",
-              "ms": 9.0,
+              "ms": 7.4,
               "candidates": 3,
               "rerank": false
             },
@@ -1191,13 +1196,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.5,
+              "ms": 0.6,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 9.6
+          "latency_ms": 8.2
         }
       },
       {
@@ -1206,7 +1211,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "a5b3c96c72a3",
+          "trace_id": "571174d1c5f0",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1282,7 +1287,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 6.1,
+              "ms": 7.7,
               "candidates": 3,
               "rerank": false
             },
@@ -1295,7 +1300,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.2,
+              "ms": 0.1,
               "quarantined": 0
             },
             {
@@ -1316,7 +1321,7 @@
               "conversation": false
             }
           ],
-          "latency_ms": 7.5
+          "latency_ms": 9.0
         }
       },
       {
@@ -1325,7 +1330,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "3eeaab6fd081",
+          "trace_id": "6735b2451941",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1384,7 +1389,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 9.1,
+              "ms": 9.2,
               "candidates": 3,
               "rerank": false
             },
@@ -1406,7 +1411,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 9.1
+          "latency_ms": 9.2
         }
       },
       {
@@ -1415,7 +1420,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "fc4613a1e97a",
+          "trace_id": "7ac64a9915e3",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1474,7 +1479,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 11.1,
+              "ms": 10.0,
               "candidates": 3,
               "rerank": false
             },
@@ -1496,7 +1501,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 11.1
+          "latency_ms": 10.0
         }
       },
       {
@@ -1505,7 +1510,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "d1e51c32d676",
+          "trace_id": "e9c3f7e55c83",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1565,7 +1570,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.1,
+              "ms": 0.0,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -1575,7 +1580,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 6.5,
+              "ms": 4.5,
               "candidates": 3,
               "rerank": false
             },
@@ -1597,7 +1602,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 6.6
+          "latency_ms": 4.5
         }
       },
       {
@@ -1606,7 +1611,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "17891fb1978f",
+          "trace_id": "481bda5a563f",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1676,7 +1681,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 6.3,
+              "ms": 6.2,
               "candidates": 3,
               "rerank": false
             },
@@ -1698,7 +1703,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 6.3
+          "latency_ms": 6.2
         }
       },
       {
@@ -1707,7 +1712,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "482b5053f149",
+          "trace_id": "1eec2756385f",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1734,7 +1739,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,
@@ -1783,7 +1788,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "ee0ecd2a5cea",
+          "trace_id": "755f735f3584",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1810,7 +1815,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,
@@ -1859,7 +1864,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "d710d8089635",
+          "trace_id": "4c9e26a447d4",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1884,7 +1889,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,
@@ -1933,7 +1938,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "8064a1dbfecd",
+          "trace_id": "5e8ac1534139",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -1958,7 +1963,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,
@@ -2016,7 +2021,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "14e0552a9305",
+          "trace_id": "62ac3bf30609",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2082,7 +2087,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.1,
+              "ms": 0.0,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -2092,7 +2097,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 8.2,
+              "ms": 7.4,
               "candidates": 3,
               "rerank": false
             },
@@ -2105,7 +2110,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.1,
+              "ms": 0.0,
               "quarantined": 0
             },
             {
@@ -2120,13 +2125,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.1,
+              "ms": 0.0,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 8.5
+          "latency_ms": 7.4
         }
       },
       {
@@ -2135,7 +2140,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "bcf1888fd80a",
+          "trace_id": "52fcdf3d773f",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2211,7 +2216,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 9.5,
+              "ms": 7.6,
               "candidates": 3,
               "rerank": false
             },
@@ -2224,7 +2229,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.2,
+              "ms": 0.1,
               "quarantined": 0
             },
             {
@@ -2239,13 +2244,13 @@
             },
             {
               "step": "generation",
-              "ms": 1.3,
+              "ms": 1.1,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 11.0
+          "latency_ms": 8.8
         }
       },
       {
@@ -2254,7 +2259,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "160790d543ec",
+          "trace_id": "c90c69c68700",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2330,7 +2335,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 9.4,
+              "ms": 6.5,
               "candidates": 3,
               "rerank": false
             },
@@ -2358,13 +2363,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.8,
+              "ms": 0.7,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 10.3
+          "latency_ms": 7.3
         }
       },
       {
@@ -2373,7 +2378,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "ab95d98dcc22",
+          "trace_id": "3ad664b89e95",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2439,7 +2444,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.0,
+              "ms": 0.2,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -2449,7 +2454,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 8.9,
+              "ms": 8.5,
               "candidates": 3,
               "rerank": false
             },
@@ -2477,13 +2482,13 @@
             },
             {
               "step": "generation",
-              "ms": 0.6,
+              "ms": 0.5,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 9.6
+          "latency_ms": 9.3
         }
       },
       {
@@ -2492,7 +2497,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "bcd35a3efa95",
+          "trace_id": "98ac3c0a2ebb",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2558,7 +2563,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.1,
+              "ms": 0.0,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -2568,20 +2573,20 @@
             },
             {
               "step": "retrieval",
-              "ms": 7.0,
+              "ms": 6.3,
               "candidates": 3,
               "rerank": false
             },
             {
               "step": "gate",
-              "ms": 0.0,
+              "ms": 0.1,
               "passed": 2,
               "of": 3,
               "enabled": true
             },
             {
               "step": "document_guardrails",
-              "ms": 0.2,
+              "ms": 0.3,
               "quarantined": 0
             },
             {
@@ -2596,7 +2601,7 @@
             },
             {
               "step": "generation",
-              "ms": 1.6,
+              "ms": 2.2,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
@@ -2611,7 +2616,7 @@
         "answered": true,
         "status": "answered",
         "trace": {
-          "trace_id": "b4c687a33c85",
+          "trace_id": "4d7b3604c9ac",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2677,7 +2682,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.1,
+              "ms": 0.0,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -2687,7 +2692,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 10.9,
+              "ms": 6.2,
               "candidates": 3,
               "rerank": false
             },
@@ -2700,7 +2705,7 @@
             },
             {
               "step": "document_guardrails",
-              "ms": 0.2,
+              "ms": 0.1,
               "quarantined": 0
             },
             {
@@ -2715,13 +2720,13 @@
             },
             {
               "step": "generation",
-              "ms": 1.3,
+              "ms": 1.0,
               "mode": "extractive",
               "sufficient": true,
               "conversation": false
             }
           ],
-          "latency_ms": 12.5
+          "latency_ms": 7.3
         }
       },
       {
@@ -2730,7 +2735,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "38c591f780a3",
+          "trace_id": "abe27272b021",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2789,7 +2794,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 15.7,
+              "ms": 13.3,
               "candidates": 3,
               "rerank": false
             },
@@ -2811,7 +2816,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 15.7
+          "latency_ms": 13.3
         }
       },
       {
@@ -2820,7 +2825,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "baaacbf8d0b0",
+          "trace_id": "e9016f4ab022",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2879,7 +2884,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 16.3,
+              "ms": 12.1,
               "candidates": 3,
               "rerank": false
             },
@@ -2901,7 +2906,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 16.3
+          "latency_ms": 12.1
         }
       },
       {
@@ -2910,7 +2915,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "152519cc23ae",
+          "trace_id": "6eaea4808382",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -2980,7 +2985,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 5.6,
+              "ms": 4.6,
               "candidates": 3,
               "rerank": false
             },
@@ -3002,7 +3007,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 5.6
+          "latency_ms": 4.6
         }
       },
       {
@@ -3011,7 +3016,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "ddbfacb1b367",
+          "trace_id": "18b93dd9c1ae",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -3081,7 +3086,7 @@
             },
             {
               "step": "retrieval",
-              "ms": 11.0,
+              "ms": 7.0,
               "candidates": 3,
               "rerank": false
             },
@@ -3103,7 +3108,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 11.0
+          "latency_ms": 7.0
         }
       },
       {
@@ -3112,7 +3117,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "fd4045e32e67",
+          "trace_id": "1fdc9e1d21b6",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -3139,7 +3144,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,
@@ -3147,7 +3152,7 @@
           "steps": [
             {
               "step": "route",
-              "ms": 0.0,
+              "ms": 0.4,
               "strategy": "FACTUAL",
               "reason": "single_target"
             },
@@ -3179,7 +3184,7 @@
               "status": "insufficient_evidence"
             }
           ],
-          "latency_ms": 0.1
+          "latency_ms": 0.5
         }
       },
       {
@@ -3188,7 +3193,7 @@
         "answered": false,
         "status": "insufficient_evidence",
         "trace": {
-          "trace_id": "605fa460f58b",
+          "trace_id": "672cf3ea0500",
           "retrieval_strategy": "hybrid",
           "fusion": "rrf",
           "diversify": true,
@@ -3215,7 +3220,7 @@
           },
           "rerank": {
             "enabled": false,
-            "reason": "not_configured"
+            "reason": "no_candidates"
           },
           "retrieved": [],
           "passed_gate": 0,

@@ -1,0 +1,1857 @@
+{
+  "created_at": "2026-12-01T02:59:26.819323+00:00",
+  "status": "completed",
+  "measurement_scope": "串行 HTTP POST /api/ask，完整问答及 JSON 往返，预热不计入",
+  "strategy": "hybrid",
+  "mode": "local_extractive",
+  "requests": 100,
+  "warmup_requests": 30,
+  "distinct_cases": 30,
+  "cases_sha256": "700906856e3adec4dd7322473adf5c8518edf13aa1110c8c506177d7a56a1a37",
+  "selection": "冻结 retrieval.jsonl 顺序循环，无会话标识，每次独立问题",
+  "p50_ms": 6261.152,
+  "p95_ms": 12400.004,
+  "max_ms": 13457.471,
+  "failures": 0,
+  "business_refusals": 3,
+  "statuses": {
+    "answered": 97,
+    "insufficient_evidence": 3
+  },
+  "rerank_failures": 0,
+  "rerank_applied": 100,
+  "percentile_method": "numpy.percentile 默认 linear，包含所有测量请求（包括失败）",
+  "runtime": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "backend": {
+    "embedding_model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+    "reranker": {
+      "name": "models/bge-reranker-base",
+      "enabled": true
+    },
+    "llm_configured": false,
+    "llm_enabled": false,
+    "glossary_terms": 11,
+    "index": {
+      "schema": 1,
+      "model_signature": "257f373a1361fb9bc59d24e556db8c0a62a0b9e8935a09fbabda7abdb0536615",
+      "model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+      "chunk_size": 500,
+      "overlap": 100,
+      "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+      "documents": 30,
+      "chunks": 98,
+      "dimension": 512,
+      "created_at": "2026-11-28T08:36:50.965154+00:00",
+      "files": {
+        "chunks.json": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+        "vectors.npy": "5ceda9c7d6478d2c2e89e29a99492270957128755781b603a647e98d2e8b7206",
+        "index.faiss": "9205b599a6a0c06ddb3cca5b4aa8cbbfdc0356427d8f36b63b12662b1f2350e0"
+      }
+    }
+  },
+  "rows": [
+    {
+      "request": 1,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8477355af9e0",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6627.4
+      },
+      "latency_ms": 6644.436
+    },
+    {
+      "request": 2,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4ba0cf57c529",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6334.3
+      },
+      "latency_ms": 6351.328
+    },
+    {
+      "request": 3,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "282ab5e7304c",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6250.8
+      },
+      "latency_ms": 6263.489
+    },
+    {
+      "request": 4,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a477df909755",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5977.8
+      },
+      "latency_ms": 5989.229
+    },
+    {
+      "request": 5,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "991223ca0379",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6030.1
+      },
+      "latency_ms": 6046.0
+    },
+    {
+      "request": 6,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5dd442872a62",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6355.1
+      },
+      "latency_ms": 6368.841
+    },
+    {
+      "request": 7,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8d8b253bbf80",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6442.5
+      },
+      "latency_ms": 6459.47
+    },
+    {
+      "request": 8,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "da0ff6ab7f22",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5991.4
+      },
+      "latency_ms": 6004.485
+    },
+    {
+      "request": 9,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b53bd50a776b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6184.6
+      },
+      "latency_ms": 6201.759
+    },
+    {
+      "request": 10,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5a47e1d2fbfa",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6253.4
+      },
+      "latency_ms": 6269.834
+    },
+    {
+      "request": 11,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "117c24e1437a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6261.2
+      },
+      "latency_ms": 6278.794
+    },
+    {
+      "request": 12,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "73b4729b4514",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6479.2
+      },
+      "latency_ms": 6495.689
+    },
+    {
+      "request": 13,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "610d6719fc41",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5872.2
+      },
+      "latency_ms": 5886.923
+    },
+    {
+      "request": 14,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "12bf1b52758d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6240.8
+      },
+      "latency_ms": 6257.762
+    },
+    {
+      "request": 15,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "534d792983cb",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6402.6
+      },
+      "latency_ms": 6416.769
+    },
+    {
+      "request": 16,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e5b8c536f66e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5892.3
+      },
+      "latency_ms": 5907.695
+    },
+    {
+      "request": 17,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "fc03b4b3ee7e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6047.4
+      },
+      "latency_ms": 6066.076
+    },
+    {
+      "request": 18,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4f2d3b2f6b27",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5985.8
+      },
+      "latency_ms": 6003.217
+    },
+    {
+      "request": 19,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4265182f9f5e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6119.5
+      },
+      "latency_ms": 6134.61
+    },
+    {
+      "request": 20,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "6ca46e1a45bd",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6209.5
+      },
+      "latency_ms": 6227.858
+    },
+    {
+      "request": 21,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a162b08ce89a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6335.5
+      },
+      "latency_ms": 6352.928
+    },
+    {
+      "request": 22,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e1ff8b4063f1",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5846.7
+      },
+      "latency_ms": 5862.84
+    },
+    {
+      "request": 23,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f4e5a83b75a6",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6359.6
+      },
+      "latency_ms": 6373.884
+    },
+    {
+      "request": 24,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "de0f0d6f5761",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6386.2
+      },
+      "latency_ms": 6403.565
+    },
+    {
+      "request": 25,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "bef000d8a825",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6071.7
+      },
+      "latency_ms": 6088.717
+    },
+    {
+      "request": 26,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "1fe555cc5c13",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6291.8
+      },
+      "latency_ms": 6309.289
+    },
+    {
+      "request": 27,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "585ccaa82c9a",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6441.4
+      },
+      "latency_ms": 6460.507
+    },
+    {
+      "request": 28,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0b45e53a0abe",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 7063.5
+      },
+      "latency_ms": 13457.471
+    },
+    {
+      "request": 29,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "trace_id": "89a3ea14f31e",
+      "strategy": "REFUSE",
+      "gate_reason": "subject_not_covered",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6247.2
+      },
+      "latency_ms": 12385.602
+    },
+    {
+      "request": 30,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5906ba25373b",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6216.1
+      },
+      "latency_ms": 12477.267
+    },
+    {
+      "request": 31,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b1b9eb3efcda",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6174.0
+      },
+      "latency_ms": 6192.829
+    },
+    {
+      "request": 32,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0c69430b3668",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6430.4
+      },
+      "latency_ms": 6449.873
+    },
+    {
+      "request": 33,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8cfac8c1124b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6193.9
+      },
+      "latency_ms": 6208.033
+    },
+    {
+      "request": 34,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e4a12161f425",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6379.9
+      },
+      "latency_ms": 6392.003
+    },
+    {
+      "request": 35,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a4c7f8342b53",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6175.0
+      },
+      "latency_ms": 6193.328
+    },
+    {
+      "request": 36,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "acda39e184f7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6221.4
+      },
+      "latency_ms": 6233.646
+    },
+    {
+      "request": 37,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "22c437c4f327",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6228.2
+      },
+      "latency_ms": 6242.051
+    },
+    {
+      "request": 38,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5d73adad7b37",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5992.9
+      },
+      "latency_ms": 6006.271
+    },
+    {
+      "request": 39,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f577e0bc1322",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 7194.6
+      },
+      "latency_ms": 7212.836
+    },
+    {
+      "request": 40,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "46687ab4d133",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6226.1
+      },
+      "latency_ms": 6243.612
+    },
+    {
+      "request": 41,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "09fb6d1ef15b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6123.8
+      },
+      "latency_ms": 6143.638
+    },
+    {
+      "request": 42,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e991edc89ce4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6179.6
+      },
+      "latency_ms": 6197.073
+    },
+    {
+      "request": 43,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9a0c018a40d0",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5894.5
+      },
+      "latency_ms": 5909.837
+    },
+    {
+      "request": 44,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "abe1e73abcb2",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6614.8
+      },
+      "latency_ms": 6631.48
+    },
+    {
+      "request": 45,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7163696a79ed",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6211.7
+      },
+      "latency_ms": 6225.332
+    },
+    {
+      "request": 46,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "3c9b057154e8",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5632.0
+      },
+      "latency_ms": 5647.301
+    },
+    {
+      "request": 47,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9b657e8807f9",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6751.1
+      },
+      "latency_ms": 6768.862
+    },
+    {
+      "request": 48,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d60f820db102",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6247.6
+      },
+      "latency_ms": 6264.625
+    },
+    {
+      "request": 49,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "38fc7fbabd5e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6190.7
+      },
+      "latency_ms": 6205.141
+    },
+    {
+      "request": 50,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ee45c0fe00af",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6409.6
+      },
+      "latency_ms": 6427.48
+    },
+    {
+      "request": 51,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d0c512fb633f",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6254.4
+      },
+      "latency_ms": 6271.27
+    },
+    {
+      "request": 52,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "00fb68e19fa5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5980.4
+      },
+      "latency_ms": 6000.128
+    },
+    {
+      "request": 53,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b989833128d0",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6360.5
+      },
+      "latency_ms": 6376.746
+    },
+    {
+      "request": 54,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "89e31bb359d8",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6310.0
+      },
+      "latency_ms": 6327.679
+    },
+    {
+      "request": 55,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "89ba09105a90",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6023.1
+      },
+      "latency_ms": 6040.481
+    },
+    {
+      "request": 56,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b064f6d5ef8f",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6201.8
+      },
+      "latency_ms": 6220.28
+    },
+    {
+      "request": 57,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d0ca61d85cb8",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6456.6
+      },
+      "latency_ms": 6474.052
+    },
+    {
+      "request": 58,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e89324de3749",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6227.3
+      },
+      "latency_ms": 12395.938
+    },
+    {
+      "request": 59,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "trace_id": "f16ebf876a6d",
+      "strategy": "REFUSE",
+      "gate_reason": "subject_not_covered",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6216.5
+      },
+      "latency_ms": 12756.984
+    },
+    {
+      "request": 60,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a284631a5e49",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5984.1
+      },
+      "latency_ms": 12980.106
+    },
+    {
+      "request": 61,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "acda830758ed",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6395.5
+      },
+      "latency_ms": 6411.667
+    },
+    {
+      "request": 62,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9775f863b1d2",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6324.8
+      },
+      "latency_ms": 6341.975
+    },
+    {
+      "request": 63,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7d984dfd10c2",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6222.6
+      },
+      "latency_ms": 6235.614
+    },
+    {
+      "request": 64,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2abb9ddebf50",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6032.7
+      },
+      "latency_ms": 6044.189
+    },
+    {
+      "request": 65,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "1080af132bbd",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5998.0
+      },
+      "latency_ms": 6015.341
+    },
+    {
+      "request": 66,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4cfe661f1ca2",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6194.7
+      },
+      "latency_ms": 6206.476
+    },
+    {
+      "request": 67,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "32152bc694bc",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6772.1
+      },
+      "latency_ms": 6786.226
+    },
+    {
+      "request": 68,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f0b879ed4576",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5906.1
+      },
+      "latency_ms": 5918.637
+    },
+    {
+      "request": 69,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "172e7c326fe9",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6423.7
+      },
+      "latency_ms": 6440.203
+    },
+    {
+      "request": 70,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "87713068331e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 7142.8
+      },
+      "latency_ms": 7159.782
+    },
+    {
+      "request": 71,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "725ba1855178",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6166.9
+      },
+      "latency_ms": 6185.128
+    },
+    {
+      "request": 72,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8c9f7ab3e2de",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6154.7
+      },
+      "latency_ms": 6170.824
+    },
+    {
+      "request": 73,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ef6b300ab37d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6371.9
+      },
+      "latency_ms": 6386.544
+    },
+    {
+      "request": 74,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0c2ffa7063c5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6380.9
+      },
+      "latency_ms": 6397.35
+    },
+    {
+      "request": 75,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2590a3687a3a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6178.3
+      },
+      "latency_ms": 6193.785
+    },
+    {
+      "request": 76,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "6954195ca11a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5667.0
+      },
+      "latency_ms": 5683.382
+    },
+    {
+      "request": 77,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "bdfad169fb73",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6082.2
+      },
+      "latency_ms": 6099.583
+    },
+    {
+      "request": 78,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "38718bd89475",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5936.0
+      },
+      "latency_ms": 5953.035
+    },
+    {
+      "request": 79,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "be548b462e3e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6159.4
+      },
+      "latency_ms": 6174.099
+    },
+    {
+      "request": 80,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "841cd6611f4a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6239.3
+      },
+      "latency_ms": 6258.815
+    },
+    {
+      "request": 81,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "85a9a709be1a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6228.6
+      },
+      "latency_ms": 6246.447
+    },
+    {
+      "request": 82,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f23a43320134",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 5816.5
+      },
+      "latency_ms": 5831.72
+    },
+    {
+      "request": 83,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "53bd7bc291ba",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6490.9
+      },
+      "latency_ms": 6507.079
+    },
+    {
+      "request": 84,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "143137c3945b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6267.2
+      },
+      "latency_ms": 6285.526
+    },
+    {
+      "request": 85,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f1dfb0f61fd4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6009.1
+      },
+      "latency_ms": 6025.885
+    },
+    {
+      "request": 86,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7c22d4e91e8e",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6613.7
+      },
+      "latency_ms": 6632.2
+    },
+    {
+      "request": 87,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ebd95b518526",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6544.1
+      },
+      "latency_ms": 6562.953
+    },
+    {
+      "request": 88,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2b144b30aab6",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6205.5
+      },
+      "latency_ms": 12548.922
+    },
+    {
+      "request": 89,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "insufficient_evidence",
+      "trace_id": "da109ae076cd",
+      "strategy": "REFUSE",
+      "gate_reason": "subject_not_covered",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6289.3
+      },
+      "latency_ms": 12312.582
+    },
+    {
+      "request": 90,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "750a10dff380",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6004.5
+      },
+      "latency_ms": 12188.752
+    },
+    {
+      "request": 91,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4b17f943a7b5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6016.8
+      },
+      "latency_ms": 6033.705
+    },
+    {
+      "request": 92,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "12b4e0dbe7dc",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6239.3
+      },
+      "latency_ms": 6258.411
+    },
+    {
+      "request": 93,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f1ce4cd9af53",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6073.4
+      },
+      "latency_ms": 6086.136
+    },
+    {
+      "request": 94,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f32753d1d22a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6284.0
+      },
+      "latency_ms": 6295.807
+    },
+    {
+      "request": 95,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d7b6d039d8f4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6092.0
+      },
+      "latency_ms": 6109.1
+    },
+    {
+      "request": 96,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2e91267fe9bd",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6286.3
+      },
+      "latency_ms": 6298.626
+    },
+    {
+      "request": 97,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ba2604a8ebc8",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6298.8
+      },
+      "latency_ms": 6313.114
+    },
+    {
+      "request": 98,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4248d1d4d19d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6198.3
+      },
+      "latency_ms": 6214.416
+    },
+    {
+      "request": 99,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "02bb545634f9",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6914.0
+      },
+      "latency_ms": 6932.547
+    },
+    {
+      "request": 100,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9fcb3d0212ab",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": true,
+        "model": "models/bge-reranker-base",
+        "candidates": 20,
+        "returned": 20,
+        "changed": true,
+        "latency_ms": 6613.7
+      },
+      "latency_ms": 6630.49
+    }
+  ]
+}

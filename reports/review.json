@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-01T03:04:32.733670+00:00",
+  "status": "passed",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "checks": [
+    {
+      "check": "pytest",
+      "command": [
+        "C:\\forwork\\ai\\invest-rag\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "output": "........................................................................ [ 68%]\n.................................                                        [100%]\n105 passed in 5.98s",
+      "passed_tests": 105
+    },
+    {
+      "check": "ruff",
+      "command": [
+        "C:\\forwork\\ai\\invest-rag\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "scripts",
+        "tests"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "check": "mypy",
+      "command": [
+        "C:\\forwork\\ai\\invest-rag\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy"
+      ],
+      "exit_code": 0,
+      "output": "Success: no issues found in 39 source files"
+    }
+  ]
+}

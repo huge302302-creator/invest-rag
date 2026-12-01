@@ -111,3 +111,13 @@ def test_cross_encoder_orders_by_score_with_fake_model():
 def test_null_reranker_passthrough_shape():
     order, scores, info = NullReranker("x").rerank("q", ["a", "b"], 2)
     assert order == [0, 1] and scores == [0.0, 0.0] and info == {"enabled": False, "reason": "x"}
+
+
+def test_candidate_trace_matches_reranked_pool_and_clears_on_no_results(built):
+    settings, encoder, store = built
+    retriever = Retriever(store, encoder, settings, KeywordReranker("900亿"))
+    retriever.search("营业收入")
+    assert retriever.last_candidates[0] == "b" and retriever.last_rerank["enabled"]
+    retriever.search("营业收入", {"company": "不存在"})
+    assert retriever.last_candidates == []
+    assert retriever.last_rerank == {"enabled": False, "reason": "no_candidates"}

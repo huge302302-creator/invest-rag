@@ -95,6 +95,8 @@ def main():
     output.mkdir(exist_ok=True)
     result = dict(
         created_at=datetime.now(timezone.utc).isoformat(),
+        measurement_scope={"retrieval": "Retriever.search 单次检索", "guardrails": "RAGService.ask 完整问答",
+                           "generation": "RAGService.ask 完整问答，本地证据摘录"},
         model_signature=encoder.signature,
         corpus_fingerprint=store.manifest["corpus_fingerprint"],
         index=store.manifest,
@@ -124,6 +126,7 @@ def main():
             experiments.append(
                 dict(
                     experiment=group,
+                    measurement_scope="Retriever.search 单次检索",
                     label=label,
                     **{k: v for k, v in metrics.items() if k != "rows"},
                     details=metrics["rows"],
@@ -156,7 +159,8 @@ def main():
             run("MMR+dedup=" + str(diversify), "E4", diversify=diversify)
         for enabled in [False, True]:
             metrics = gate_evaluation(store, encoder, settings, use_gate=enabled)
-            experiments.append(dict(experiment="E5", label="gate=" + str(enabled), **metrics))
+            experiments.append(dict(experiment="E5", label="gate=" + str(enabled),
+                                    measurement_scope="RAGService.ask 完整问答，仅切换相关性门控", **metrics))
             print("gate", enabled, "unsupported_answer_rate", metrics["unsupported_answer_rate"], flush=True)
         (output / "experiments.json").write_text(
             json.dumps(experiments, ensure_ascii=False, indent=2), encoding="utf-8"

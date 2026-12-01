@@ -15,6 +15,7 @@ class Retriever:
         self.store, self.encoder, self.settings = store, encoder, settings
         self.reranker = reranker if reranker is not None else NullReranker()
         self.last_rerank = {"enabled": False, "reason": "not_called"}
+        self.last_candidates = []
         self.companies = sorted({c.company for c in store.chunks})
         self.lexical = [tokens(f"{c.company} {c.period} {c.title} {c.text}") for c in store.chunks]
 
@@ -55,6 +56,8 @@ class Retriever:
         return filters
 
     def search(self, query, filters=None, strategy="hybrid", fusion="rrf", diversify=True, top_k=None):
+        self.last_candidates = []
+        self.last_rerank = {"enabled": False, "reason": "no_candidates"}
         if strategy not in {"hybrid", "dense", "bm25"} or fusion not in {"rrf", "weighted"}:
             raise ValueError("不支持的检索策略或融合方式")
         filters = self.infer_filters(query, filters)
@@ -98,6 +101,8 @@ class Retriever:
             except Exception as exc:
                 # 推理失败不阻塞回答：保留 RRF 顺序，并在 trace 中如实记录。
                 self.last_rerank = {"enabled": False, "reason": f"failed:{type(exc).__name__}"}
+        # 记录 MMR 前的真实候选次序，供 E7 在同一次 search 中计算 MRR。
+        self.last_candidates = [self.store.chunks[eligible[i]].doc_id for i in ranked]
         chunks = {i: self.store.chunks[eligible[i]] for i in relevance}
         if diversify:
             selected = select_diverse(ranked, relevance, matrix, chunks, self.settings.mmr_lambda, limit)

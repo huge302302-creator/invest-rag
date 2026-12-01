@@ -107,6 +107,7 @@ def main():
         "",
     ]
     lines += new_experiments_lines()
+    lines += baseline_lines()
     (ROOT / "docs/evaluation.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -133,7 +134,7 @@ def new_experiments_lines():
             lines.append(f"| {names.get(kind, kind)} | {row['cases']} | {row['correct']} |")
         clean, doc, warn = e6["clean_corpus"], e6["document_side"], e6["sufficiency_warning"]
         lines += [
-            f"| 干净语料误拦 | {clean['parent_documents']} 个父文档 | {clean['flagged']} 命中 |",
+            f"| 干净语料误拦 | {clean['parent_documents']} 个扫描条目（按分块ID） | {clean['flagged']} 命中 |",
             f"| 向 `{doc['injected_file']}` 注入指令后复测 | 1 目标题 + {doc['corpus_questions']} 题 | 目标{'被隔离拒答' if doc['target_refused'] else '未被拒答'}；连带被拒 {doc['collateral_count']} 题 {doc['collateral_refused_ids']} |",
             f"| 充分性提示触发 | {warn['answered']} 条正常题 | {warn['warned']} |",
             "",
@@ -152,9 +153,10 @@ def new_experiments_lines():
             f"| RRF + Cross-Encoder | {pct(treat['hit_at_3'])} | {pct(treat['all_sources_at_3'])} | {treat['mrr_at_20']:.4f} | {treat['p50_latency_ms']} ms |",
             "",
             f"精排改动顺序的题数：{treat['rerank_changed']}/{treat['questions']}；精排耗时中位数 {e7.get('rerank_latency_p50_ms')} ms。若增益为零，如实保留零。",
+            f"测量口径：{e7.get('measurement_scope', '旧版检索测量，参考原始JSON')}。E7只测检索，完整问答耗时见S1的HTTP基准。",
         ]
     else:
-        reason = e7.get("reason") if e7 else "脚本未运行"
+        reason = e7.get("reason", e7.get("status")) if e7 else "脚本未运行"
         lines.append(
             f"**未运行。** `{reason}`。插入位置（RRF 后、门控前，只重排 top-20）与失败回退有单元测试覆盖，但增益数字为空；参照项目“增益来自精排”的结论在本项目上仍待验证。"
         )
@@ -191,6 +193,58 @@ def new_experiments_lines():
     else:
         lines.append("未运行：`reports/e9_memory.json` 不存在。")
     return lines + [""]
+
+
+def baseline_lines():
+    lines = ["", "## S1 最近一次复核", ""]
+    review = load("review.json")
+    if review:
+        reviewed_at = datetime.fromisoformat(review["created_at"]).astimezone(timezone(timedelta(hours=8)))
+        lines += [f"复核时间 {reviewed_at:%Y-%m-%d %H:%M:%S}（Asia/Shanghai），Python {review['python']}，总状态 {review['status']}。",
+                  "", "| 检查 | 退出码 | 通过测试数 |", "| --- | --- | --- |"]
+        for row in review["checks"]:
+            lines.append(f"| {row['check']} | {row['exit_code']} | {row.get('passed_tests', '—')} |")
+    else:
+        lines.append("宿主机检查记录尚未生成。")
+    lines += ["", "### 预热后完整 HTTP 问答延迟", "",
+              "| 配置 | 请求数 | 预热数 | P50 | P95 | 请求失败 | 业务拒答 |",
+              "| --- | --- | --- | --- | --- | --- | --- |"]
+    for filename, name in [("p95.json", "默认无精排"), ("p95-rerank.json", "本地精排")]:
+        row = load(filename)
+        if row and row.get("status") == "completed":
+            lines.append(f"| {name} | {row['requests']} | {row['warmup_requests']} | {row['p50_ms']} ms | "
+                         f"{row['p95_ms']} ms | {row['failures']} | {row['business_refusals']} |")
+        else:
+            lines.append(f"| {name} | 待运行 | — | — | — | — | — |")
+    lines += ["", "口径为串行HTTP POST /api/ask，包含完整问答和JSON往返。30条开发题按固定顺序循环，"
+              "每次独立问题，无并发；预热不进入分母。分位数包含失败请求，拒答另计；"
+              "查询缓存已预热。这组数据不代表冷启动或并发负载。", ""]
+    decision = load("rerank-decision.json")
+    if decision:
+        lines += [f"精排决策状态 {decision['status']}，默认配置 {decision['default_reranker']}。",
+                  f"采用全部来源覆盖@3作为主指标，增益 {decision['gain_percentage_points']:.2f} 个百分点，"
+                  f"HTTP P95 倍率 {decision['p95_ratio']:.2f}。{decision['reason']}", ""]
+    blind = load("blind_v1.json")
+    lines += ["### 外部独立盲测", ""]
+    if blind and blind.get("status") == "completed":
+        lines += [f"题集来源 {blind['dataset_author']}，SHA-256 `{blind['dataset_sha256']}`，"
+                  f"共{blind['questions']}题。",
+                  f"可答/不可答状态标签准确率 {pct(blind['status_accuracy'])}，"
+                  f"无证据题回答率 {pct(blind['unsupported_answer_rate'])}，"
+                  f"可答题误拒答率 {pct(blind['false_refusal_rate'])}。",
+                  "状态标签指标不等于答案正确率，原始回答与人工核验空项保留在reports/blind_v1.json。"]
+    else:
+        lines += ["待独立出题人提供30道题和可答/不可答标注，尚无盲测结果。"
+                  "程序生成的问题不可计为他人独立盲测；当前状态详见reports/blind_v1.json。",
+                  "收到后用evaluate_blind.py冻结题集摘要并记录首次结果，不据此调整阈值。"]
+    lines += ["", "复跑命令", "", "```powershell",
+              ".\\.venv\\Scripts\\python.exe scripts/review_baseline.py",
+              ".\\.venv\\Scripts\\python.exe scripts/benchmark_latency.py",
+              ".\\.venv\\Scripts\\python.exe scripts/benchmark_latency.py --reranker models/bge-reranker-base --output reports/p95-rerank.json",
+              ".\\.venv\\Scripts\\python.exe scripts/evaluate_blind.py --dataset 题集路径 --author 独立出题人 --independent",
+              ".\\.venv\\Scripts\\python.exe scripts/decide_rerank.py",
+              ".\\.venv\\Scripts\\python.exe scripts/render_report.py", "```", ""]
+    return lines
 
 
 if __name__ == "__main__":

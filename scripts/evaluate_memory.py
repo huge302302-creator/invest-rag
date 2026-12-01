@@ -62,6 +62,7 @@ def main():
     post_compaction = [r for r in turn_rows if r["after_compaction"]]
     report = dict(
         experiment="E9",
+        measurement_scope="携带Session的RAGService.ask完整多轮问答",
         created_at=datetime.now(timezone.utc).isoformat(),
         corpus_fingerprint=store.manifest["corpus_fingerprint"],
         sequences=len(sequences),

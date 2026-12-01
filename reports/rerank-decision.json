@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-12-01T03:02:11.314653+00:00",
+  "status": "decided",
+  "quality_regression_in_treatment": true,
+  "default_reranker": "off",
+  "gain_percentage_points": -3.33,
+  "p95_ratio": 552.6341,
+  "criterion": "全部来源覆盖@3增益<2个百分点且HTTP P95至少翻倍时关闭；质量退化时保持关闭",
+  "reason": "精排实验组来源覆盖下降，保持默认关闭，以无精排基线继续验收。"
+}

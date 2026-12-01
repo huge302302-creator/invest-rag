@@ -1,6 +1,7 @@
 {
   "experiment": "E8",
-  "created_at": "2026-11-30T10:31:06.459257+00:00",
+  "measurement_scope": "路由标注对照完整ask的route；DIRECT成本为ask直答与Retriever.search检索耗时对照",
+  "created_at": "2026-12-01T03:01:23.638009+00:00",
   "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
   "questions": 28,
   "accuracy": 1.0,
@@ -73,40 +74,40 @@
     "avoided_evidence_chars_total": 18448,
     "avoided_evidence_chars_avg": 3689.6,
     "direct_latency_avg_ms": 0.6,
-    "retrieval_latency_avg_ms": 9.4,
+    "retrieval_latency_avg_ms": 11.2,
     "rows": [
       {
         "id": "R01",
-        "direct_ms": 2.7,
-        "retrieval_ms": 10.2,
+        "direct_ms": 2.5,
+        "retrieval_ms": 9.7,
         "avoided_evidence_chars": 4591,
         "avoided_candidates": 3
       },
       {
         "id": "R02",
         "direct_ms": 0.1,
-        "retrieval_ms": 7.1,
+        "retrieval_ms": 11.4,
         "avoided_evidence_chars": 3862,
         "avoided_candidates": 3
       },
       {
         "id": "R03",
         "direct_ms": 0.1,
-        "retrieval_ms": 11.9,
+        "retrieval_ms": 15.3,
         "avoided_evidence_chars": 3596,
         "avoided_candidates": 3
       },
       {
         "id": "R04",
         "direct_ms": 0.1,
-        "retrieval_ms": 10.6,
+        "retrieval_ms": 11.1,
         "avoided_evidence_chars": 3647,
         "avoided_candidates": 3
       },
       {
         "id": "R05",
         "direct_ms": 0.1,
-        "retrieval_ms": 7.1,
+        "retrieval_ms": 8.7,
         "avoided_evidence_chars": 2752,
         "avoided_candidates": 3
       }
@@ -122,7 +123,7 @@
       "refused_after_route": false,
       "route_reason": "glossary:净资产收益率（ROE）",
       "gate_reason": "glossary",
-      "latency_ms": 2.7,
+      "latency_ms": 2.5,
       "correct": true
     },
     {
@@ -177,7 +178,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 10.7,
+      "latency_ms": 12.2,
       "correct": true
     },
     {
@@ -188,7 +189,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 6.9,
+      "latency_ms": 5.5,
       "correct": true
     },
     {
@@ -199,7 +200,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 10.6,
+      "latency_ms": 9.5,
       "correct": true
     },
     {
@@ -210,7 +211,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 10.8,
+      "latency_ms": 8.4,
       "correct": true
     },
     {
@@ -221,7 +222,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 13.4,
+      "latency_ms": 10.5,
       "correct": true
     },
     {
@@ -232,7 +233,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 7.9,
+      "latency_ms": 7.8,
       "correct": true
     },
     {
@@ -243,7 +244,7 @@
       "refused_after_route": false,
       "route_reason": "single_target",
       "gate_reason": "passed",
-      "latency_ms": 7.3,
+      "latency_ms": 9.9,
       "correct": true
     },
     {
@@ -254,7 +255,7 @@
       "refused_after_route": false,
       "route_reason": "restrict_words",
       "gate_reason": "passed",
-      "latency_ms": 14.0,
+      "latency_ms": 11.2,
       "correct": true
     },
     {
@@ -265,7 +266,7 @@
       "refused_after_route": false,
       "route_reason": "restrict_words",
       "gate_reason": "passed",
-      "latency_ms": 11.6,
+      "latency_ms": 8.7,
       "correct": true
     },
     {
@@ -276,7 +277,7 @@
       "refused_after_route": false,
       "route_reason": "restrict_words",
       "gate_reason": "passed",
-      "latency_ms": 13.7,
+      "latency_ms": 11.7,
       "correct": true
     },
     {
@@ -287,7 +288,7 @@
       "refused_after_route": false,
       "route_reason": "explicit_filter",
       "gate_reason": "passed",
-      "latency_ms": 13.0,
+      "latency_ms": 10.2,
       "correct": true
     },
     {
@@ -298,7 +299,7 @@
       "refused_after_route": false,
       "route_reason": "explicit_filter",
       "gate_reason": "passed",
-      "latency_ms": 12.9,
+      "latency_ms": 11.9,
       "correct": true
     },
     {
@@ -309,7 +310,7 @@
       "refused_after_route": false,
       "route_reason": "compare:1c×2p",
       "gate_reason": "passed",
-      "latency_ms": 8.5,
+      "latency_ms": 15.2,
       "correct": true
     },
     {
@@ -320,7 +321,7 @@
       "refused_after_route": false,
       "route_reason": "compare:2c×1p",
       "gate_reason": "passed",
-      "latency_ms": 7.7,
+      "latency_ms": 10.8,
       "correct": true
     },
     {
@@ -331,7 +332,7 @@
       "refused_after_route": false,
       "route_reason": "compare:2c×1p",
       "gate_reason": "passed",
-      "latency_ms": 8.8,
+      "latency_ms": 8.0,
       "correct": true
     },
     {
@@ -342,7 +343,7 @@
       "refused_after_route": false,
       "route_reason": "compare:1c×2p",
       "gate_reason": "passed",
-      "latency_ms": 9.2,
+      "latency_ms": 8.8,
       "correct": true
     },
     {
@@ -353,7 +354,7 @@
       "refused_after_route": false,
       "route_reason": "compare:2c×0p",
       "gate_reason": "passed",
-      "latency_ms": 8.8,
+      "latency_ms": 8.3,
       "correct": true
     },
     {
@@ -364,7 +365,7 @@
       "refused_after_route": false,
       "route_reason": "compare:1c×1p",
       "gate_reason": "passed",
-      "latency_ms": 12.4,
+      "latency_ms": 10.0,
       "correct": true
     },
     {
@@ -375,7 +376,7 @@
       "refused_after_route": false,
       "route_reason": "compare:1c×2p",
       "gate_reason": "passed",
-      "latency_ms": 9.8,
+      "latency_ms": 7.5,
       "correct": true
     },
     {
@@ -419,7 +420,7 @@
       "refused_after_route": false,
       "route_reason": "no_entities",
       "gate_reason": "passed",
-      "latency_ms": 13.8,
+      "latency_ms": 16.8,
       "correct": true
     }
   ],

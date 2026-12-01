@@ -1,0 +1,1457 @@
+{
+  "created_at": "2026-12-01T03:02:10.938829+00:00",
+  "status": "completed",
+  "measurement_scope": "串行 HTTP POST /api/ask，完整问答及 JSON 往返，预热不计入",
+  "strategy": "hybrid",
+  "mode": "local_extractive",
+  "requests": 100,
+  "warmup_requests": 30,
+  "distinct_cases": 30,
+  "cases_sha256": "700906856e3adec4dd7322473adf5c8518edf13aa1110c8c506177d7a56a1a37",
+  "selection": "冻结 retrieval.jsonl 顺序循环，无会话标识，每次独立问题",
+  "p50_ms": 13.873,
+  "p95_ms": 22.438,
+  "max_ms": 28.023,
+  "failures": 0,
+  "business_refusals": 0,
+  "statuses": {
+    "answered": 100
+  },
+  "rerank_failures": 0,
+  "rerank_applied": 0,
+  "percentile_method": "numpy.percentile 默认 linear，包含所有测量请求（包括失败）",
+  "runtime": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "backend": {
+    "embedding_model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+    "reranker": {
+      "name": "none",
+      "enabled": false,
+      "reason": "not_configured"
+    },
+    "llm_configured": false,
+    "llm_enabled": false,
+    "glossary_terms": 11,
+    "index": {
+      "schema": 1,
+      "model_signature": "257f373a1361fb9bc59d24e556db8c0a62a0b9e8935a09fbabda7abdb0536615",
+      "model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+      "chunk_size": 500,
+      "overlap": 100,
+      "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+      "documents": 30,
+      "chunks": 98,
+      "dimension": 512,
+      "created_at": "2026-11-28T08:36:50.965154+00:00",
+      "files": {
+        "chunks.json": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+        "vectors.npy": "5ceda9c7d6478d2c2e89e29a99492270957128755781b603a647e98d2e8b7206",
+        "index.faiss": "9205b599a6a0c06ddb3cca5b4aa8cbbfdc0356427d8f36b63b12662b1f2350e0"
+      }
+    }
+  },
+  "rows": [
+    {
+      "request": 1,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f9890e1e3f39",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 17.422
+    },
+    {
+      "request": 2,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "165a039c4bc4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 27.025
+    },
+    {
+      "request": 3,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "3cfd31fe5a0c",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.075
+    },
+    {
+      "request": 4,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9b837eb177b4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.361
+    },
+    {
+      "request": 5,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8d54ece9fcf5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 21.31
+    },
+    {
+      "request": 6,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "3f9ea6677080",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.408
+    },
+    {
+      "request": 7,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e227ccc99afc",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.264
+    },
+    {
+      "request": 8,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "478523ca1a40",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.217
+    },
+    {
+      "request": 9,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "457b5d129835",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 19.069
+    },
+    {
+      "request": 10,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "17a53e7c3f74",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.813
+    },
+    {
+      "request": 11,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2381b7e09462",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 21.259
+    },
+    {
+      "request": 12,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "6d6b97a9863a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.212
+    },
+    {
+      "request": 13,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9dd79c36f37f",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.13
+    },
+    {
+      "request": 14,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "84811c6d5aca",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.881
+    },
+    {
+      "request": 15,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "385dcac8e1b3",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 17.856
+    },
+    {
+      "request": 16,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b6118b05b4bc",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.354
+    },
+    {
+      "request": 17,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e3aa5c79faa7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.938
+    },
+    {
+      "request": 18,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "bc4ccb793a77",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.604
+    },
+    {
+      "request": 19,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "54b012f26685",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.876
+    },
+    {
+      "request": 20,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "52c9f9e7e5e1",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 22.437
+    },
+    {
+      "request": 21,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5a9d3a2c3e31",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 22.433
+    },
+    {
+      "request": 22,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7d71e020fb16",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 21.072
+    },
+    {
+      "request": 23,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a8904a30deab",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 24.064
+    },
+    {
+      "request": 24,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "98759aaa6883",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.147
+    },
+    {
+      "request": 25,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b9de09f39428",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 17.577
+    },
+    {
+      "request": 26,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f7a8cd09d465",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 23.487
+    },
+    {
+      "request": 27,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "97223f3f54eb",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 22.462
+    },
+    {
+      "request": 28,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "128b36f55828",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.225
+    },
+    {
+      "request": 29,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f2539977c176",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.043
+    },
+    {
+      "request": 30,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4a68e9aeb1ab",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 19.013
+    },
+    {
+      "request": 31,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "1648be866db8",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.05
+    },
+    {
+      "request": 32,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f5e8dfed6ef1",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 21.097
+    },
+    {
+      "request": 33,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "17b1a47088de",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.143
+    },
+    {
+      "request": 34,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f33da77d445b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.615
+    },
+    {
+      "request": 35,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "79435857273e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 28.023
+    },
+    {
+      "request": 36,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "3f6dacf40e36",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.523
+    },
+    {
+      "request": 37,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "23020ea9fd0b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.27
+    },
+    {
+      "request": 38,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "1a1c1534ed7d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.023
+    },
+    {
+      "request": 39,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e4c2dd58ae0c",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.55
+    },
+    {
+      "request": 40,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7b29fe74080b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.427
+    },
+    {
+      "request": 41,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0cae1623ef8b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.261
+    },
+    {
+      "request": 42,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "c2845f4d7cc7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.41
+    },
+    {
+      "request": 43,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a497a97f3f4e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.372
+    },
+    {
+      "request": 44,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d9fff5f60b51",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.024
+    },
+    {
+      "request": 45,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "c01863916dba",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.641
+    },
+    {
+      "request": 46,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f83af507e2f1",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.475
+    },
+    {
+      "request": 47,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "fcc2897788e7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.24
+    },
+    {
+      "request": 48,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "fd491d2a68f7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.846
+    },
+    {
+      "request": 49,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7ae6b11c139d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.303
+    },
+    {
+      "request": 50,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ca49f415fe8d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.344
+    },
+    {
+      "request": 51,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f4fb11a912a5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.511
+    },
+    {
+      "request": 52,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ca749c10b0b2",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.971
+    },
+    {
+      "request": 53,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "fa79623c388a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 16.206
+    },
+    {
+      "request": 54,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b68deb29ce2f",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.117
+    },
+    {
+      "request": 55,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e0f572576d69",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.455
+    },
+    {
+      "request": 56,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4cb4ca9cd947",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.137
+    },
+    {
+      "request": 57,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a652d6be9209",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.984
+    },
+    {
+      "request": 58,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "c4f3e50de880",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.612
+    },
+    {
+      "request": 59,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "ef395cd26bb5",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 8.736
+    },
+    {
+      "request": 60,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9f973831c112",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.748
+    },
+    {
+      "request": 61,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0174e6d4c375",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.963
+    },
+    {
+      "request": 62,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9e6227f80cc4",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.841
+    },
+    {
+      "request": 63,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2e00cc8983ec",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 8.11
+    },
+    {
+      "request": 64,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "963b9148c0db",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.274
+    },
+    {
+      "request": 65,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "c28fc2e54c34",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.236
+    },
+    {
+      "request": 66,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "514e65bcf02a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.813
+    },
+    {
+      "request": 67,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "2658edc444ad",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.519
+    },
+    {
+      "request": 68,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "913fd625e242",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.255
+    },
+    {
+      "request": 69,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7d2a804877bd",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.785
+    },
+    {
+      "request": 70,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4dfc72486ee0",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.228
+    },
+    {
+      "request": 71,
+      "case_id": "Q11",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "9cbcb77e3c9e",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.926
+    },
+    {
+      "request": 72,
+      "case_id": "Q12",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "72813afa99bf",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.15
+    },
+    {
+      "request": 73,
+      "case_id": "Q13",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "d71bb4bc0491",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.332
+    },
+    {
+      "request": 74,
+      "case_id": "Q14",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "b0f4c09db57d",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.934
+    },
+    {
+      "request": 75,
+      "case_id": "Q15",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5e858df123ca",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.444
+    },
+    {
+      "request": 76,
+      "case_id": "Q16",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "603ec26556fa",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.456
+    },
+    {
+      "request": 77,
+      "case_id": "Q17",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f25f27f00109",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.822
+    },
+    {
+      "request": 78,
+      "case_id": "Q18",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "465561e5dcee",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.234
+    },
+    {
+      "request": 79,
+      "case_id": "Q19",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "5489238a2d93",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.184
+    },
+    {
+      "request": 80,
+      "case_id": "Q20",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "05173efc824b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.018
+    },
+    {
+      "request": 81,
+      "case_id": "Q21",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "7af9b8fe2a29",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 15.414
+    },
+    {
+      "request": 82,
+      "case_id": "Q22",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "56692f06362a",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.015
+    },
+    {
+      "request": 83,
+      "case_id": "Q23",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "40370c5d1241",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.479
+    },
+    {
+      "request": 84,
+      "case_id": "Q24",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8d87cfd37892",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.997
+    },
+    {
+      "request": 85,
+      "case_id": "Q25",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "95b4029af8f1",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 11.903
+    },
+    {
+      "request": 86,
+      "case_id": "Q26",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "4cc8a5ccb8f7",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.382
+    },
+    {
+      "request": 87,
+      "case_id": "Q27",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "6e197835be15",
+      "strategy": "FILTER",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.962
+    },
+    {
+      "request": 88,
+      "case_id": "Q28",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "f1ee0bd9fa24",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.051
+    },
+    {
+      "request": 89,
+      "case_id": "Q29",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "8854c3f43f95",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 12.899
+    },
+    {
+      "request": 90,
+      "case_id": "Q30",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "868c341a8ac3",
+      "strategy": "COMPARE",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.602
+    },
+    {
+      "request": 91,
+      "case_id": "Q01",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a0c715616df7",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.226
+    },
+    {
+      "request": 92,
+      "case_id": "Q02",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "1596b40cae16",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 13.535
+    },
+    {
+      "request": 93,
+      "case_id": "Q03",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "e38a127dabf5",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.71
+    },
+    {
+      "request": 94,
+      "case_id": "Q04",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "995ab881077c",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 9.786
+    },
+    {
+      "request": 95,
+      "case_id": "Q05",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "899993bc2a86",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 17.077
+    },
+    {
+      "request": 96,
+      "case_id": "Q06",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "0feda33999fa",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 18.185
+    },
+    {
+      "request": 97,
+      "case_id": "Q07",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "bfd836739395",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.599
+    },
+    {
+      "request": 98,
+      "case_id": "Q08",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "528eaeb06700",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.154
+    },
+    {
+      "request": 99,
+      "case_id": "Q09",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "359e06723595",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 14.008
+    },
+    {
+      "request": 100,
+      "case_id": "Q10",
+      "http_status": 200,
+      "status": "answered",
+      "trace_id": "a01b2604b07b",
+      "strategy": "FACTUAL",
+      "gate_reason": "passed",
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "latency_ms": 10.169
+    }
+  ]
+}
