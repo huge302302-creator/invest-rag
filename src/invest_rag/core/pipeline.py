@@ -19,6 +19,11 @@ class RAGService:
 
             self.web_retriever = WebSearchRetriever(CNInfoSource(settings.web_cache_dir), encoder, settings)
         self.workflow = RAGWorkflow(self)
+        self.agent_runner = None
+        if settings.agent_enabled:
+            from invest_rag.core.agent_runner import IsolatedAgentRunner
+
+            self.agent_runner = IsolatedAgentRunner(self)
 
     def ask(
         self,
@@ -72,6 +77,8 @@ class RAGService:
     def _answer(
         self, question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory=None, conversation=""
     ):
+        if self.agent_runner is not None:
+            return self.agent_runner.ask(question, filters, strategy, fusion, diversify, enable_llm, memory, conversation)
         trace = Trace()
         trace.set(retrieval_strategy=strategy, fusion=fusion, diversify=diversify, gate=use_gate)
         if memory:
@@ -102,6 +109,12 @@ class RAGService:
         effective.update({k: v for k, v in (filters or {}).items() if k == "doc_type"})
         return merged, effective
 
+    def close(self):
+        if self.agent_runner is not None:
+            self.agent_runner.close()
+        if self.web_retriever is not None:
+            self.web_retriever.source.client.close()
+
     def health(self):
         """实际后端能力：有无精排模型、有无 LLM key、索引指纹。"""
         import os
@@ -119,4 +132,9 @@ class RAGService:
             "web": {"enabled": self.web_retriever is not None,
                     "provider": "cninfo_annual_report_title_search",
                     "threshold_margin": self.settings.web_threshold_margin},
+            **({"agent": {"enabled": True, "max_web_tries": 1,
+                          "max_retrievals": self.settings.agent_max_retrievals,
+                          "max_tokens": self.settings.agent_max_tokens,
+                          "max_seconds": self.settings.agent_max_seconds,
+                          "deadline_enforced_by": "terminable_process"}} if self.agent_runner is not None else {}),
         }

@@ -20,8 +20,7 @@ async def lifespan(app):
     app.state.lock = threading.Lock()
     app.state.sessions = SessionStore()
     yield
-    if app.state.service.web_retriever is not None:
-        app.state.service.web_retriever.source.client.close()
+    app.state.service.close()
 
 
 app = FastAPI(title="知衡 · 投资信息助手", version="0.1.0", lifespan=lifespan)

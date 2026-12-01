@@ -37,14 +37,14 @@ class PublicSourceClient:
     def close(self):
         self.client.close()
 
-    def _read(self, url, limit, interval):
+    def _read(self, url, limit, interval, method="GET", data=None):
         origin = validate_url(url)
         if origin in self.last_request:
             delay = interval - (self.clock() - self.last_request[origin])
             if delay > 0:
                 self.sleep(delay)
         self.last_request[origin] = self.clock()
-        with self.client.stream("GET", url) as response:
+        with self.client.stream(method, url, data=data) as response:
             content = bytearray()
             for part in response.iter_bytes():
                 content.extend(part)
@@ -54,7 +54,7 @@ class PublicSourceClient:
             headers = {k: v for k, v in response.headers.items() if k.lower() not in {"content-encoding", "content-length"}}
             result = httpx.Response(response.status_code, headers=headers,
                                     content=bytes(content), request=response.request)
-        self.events.append({"url": url, "fetched_at": utc_now(), "status": result.status_code,
+        self.events.append({"url": url, "method": method, "fetched_at": utc_now(), "status": result.status_code,
                             "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest()})
         return result
 
@@ -73,6 +73,12 @@ class PublicSourceClient:
         return self.robots[origin]
 
     def get(self, url, limit=20 * 1024 * 1024):
+        return self.request(url, limit=limit)
+
+    def post(self, url, data, limit=2_000_000):
+        return self.request(url, limit=limit, method="POST", data=data)
+
+    def request(self, url, limit, method="GET", data=None):
         for _ in range(4):
             origin = validate_url(url)
             policy = self._policy(origin)
@@ -81,9 +87,11 @@ class PublicSourceClient:
             delay = policy.crawl_delay(USER_AGENT) or policy.crawl_delay("*") or 0
             rate = policy.request_rate(USER_AGENT) or policy.request_rate("*")
             spacing = rate.seconds / rate.requests if rate and rate.requests else 0
-            response = self._read(url, limit, max(self.interval, delay, spacing))
+            response = self._read(url, limit, max(self.interval, delay, spacing), method=method, data=data)
             if response.status_code in {301, 302, 303, 307, 308}:
                 url = urljoin(url, response.headers["location"])
+                if response.status_code in {301, 302, 303}:
+                    method, data = "GET", None
                 continue
             response.raise_for_status()
             return response

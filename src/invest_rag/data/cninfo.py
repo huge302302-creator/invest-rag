@@ -23,7 +23,7 @@ def matches_annual_report(title, name, company, period):
     subject = re.escape(re.sub(r"\s+", "", company))
     pattern = (rf"(?:{subject}[：:])?(?:{subject})?{period}年年度报告"
                r"(?:[（(](?:修订版|修订稿|修订|更新版|更新后|更正版|更正后)[）)])?")
-    return name == company and re.fullmatch(pattern, compact) is not None
+    return re.sub(r"\s+", "", name) == re.sub(r"\s+", "", company) and re.fullmatch(pattern, compact) is not None
 
 
 class CNInfoSource:
@@ -33,10 +33,34 @@ class CNInfoSource:
         self.offline = offline
         self.events: list[dict] = []
 
-    def reports(self, company, period):
+    def query(self, company, period, search_query):
+        code = re.search(r"(?<!\d)\d{6}(?!\d)", search_query or "")
+        if code:
+            # 模型只提出检索词；证券代码必须经官方主体元数据核对。
+            lookup = self.client.post("https://www.cninfo.com.cn/new/information/topSearch/query",
+                                      {"keyWord": code.group(), "maxNum": "10"}).json()
+            matches = [item for item in lookup if item.get("code") == code.group()
+                       and re.sub(r"\s+", "", clean_markup(item.get("zwjc"))) == re.sub(r"\s+", "", company)]
+            if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9_]+", matches[0].get("orgId", "")):
+                raise ValueError("官方证券代码与原问题主体不匹配")
+            return self.client.post("https://www.cninfo.com.cn/new/hisAnnouncement/query", {
+                "stock": code.group() + "," + matches[0]["orgId"], "tabName": "fulltext",
+                "pageSize": "30", "pageNum": "1", "column": "sse" if code.group().startswith("6") else "szse",
+                "category": "category_ndbg_szsh", "searchkey": f"{period}年年度报告",
+                "seDate": f"{int(period) + 1}-01-01~{int(period) + 2}-12-31",
+            })
+        params = {"searchkey": search_query or f"{company}{period}年年度报告", "isfulltext": "false",
+                  "sortName": "time", "sortType": "desc", "pageNum": 1, "pageSize": 10, "sdate": "", "edate": ""}
+        return self.client.get(SEARCH_URL + "?" + urlencode(params), limit=2_000_000)
+
+    def reports(self, company, period, search_query=None):
         if not company or not re.fullmatch(r"20\d{2}", period):
             return []
-        key = hashlib.sha256(f"{company}:{period}:annual-v1".encode()).hexdigest()[:24]
+        default_query = f"{company}{period}年年度报告"
+        cache_key = f"{company}:{period}:annual-v1"
+        if search_query is not None and search_query != default_query:
+            cache_key += ":query:" + search_query
+        key = hashlib.sha256(cache_key.encode()).hexdigest()[:24]
         directory = self.cache_dir / key
         snapshot = directory / "snapshot.json"
         if snapshot.exists():
@@ -45,10 +69,7 @@ class CNInfoSource:
         else:
             if self.offline:
                 raise FileNotFoundError(f"未找到联网快照：{company} {period}")
-            params = {"searchkey": f"{company}{period}年年度报告", "isfulltext": "false",
-                      "sortName": "time", "sortType": "desc", "pageNum": 1, "pageSize": 10,
-                      "sdate": "", "edate": ""}
-            response = self.client.get(SEARCH_URL + "?" + urlencode(params), limit=2_000_000)
+            response = self.query(company, period, search_query)
             data = response.json()
             if not isinstance(data, dict) or "announcements" not in data:
                 raise ValueError("公告搜索响应不符合预期结构")

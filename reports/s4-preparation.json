@@ -1,0 +1,82 @@
+[
+  {
+    "id": "A01",
+    "seconds": 34.625,
+    "candidates": 3,
+    "trace": {
+      "provider": "cninfo_annual_report_title_search",
+      "requests": [],
+      "quarantined": [],
+      "errors": [],
+      "retrieved": [
+        {
+          "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+          "fetched_at": "2026-12-01T13:06:58.763562+00:00",
+          "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+          "title": "贵州茅台2022年年度报告"
+        }
+      ],
+      "llm_used": true
+    }
+  },
+  {
+    "id": "A02",
+    "seconds": 37.032,
+    "candidates": 3,
+    "trace": {
+      "provider": "cninfo_annual_report_title_search",
+      "requests": [],
+      "quarantined": [],
+      "errors": [],
+      "retrieved": [
+        {
+          "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216689063.PDF",
+          "fetched_at": "2026-12-01T13:07:32.738535+00:00",
+          "sha256": "41240ddcd434c2a3b2c33b4643b031b2007c6e6dcd7a132f7a4d471f00993064",
+          "title": "2022年年度报告"
+        }
+      ],
+      "llm_used": true
+    }
+  },
+  {
+    "id": "A03",
+    "seconds": 79.906,
+    "candidates": 3,
+    "trace": {
+      "provider": "cninfo_annual_report_title_search",
+      "requests": [],
+      "quarantined": [],
+      "errors": [],
+      "retrieved": [
+        {
+          "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF",
+          "fetched_at": "2026-12-01T13:08:09.347605+00:00",
+          "sha256": "1c65401fdc00cccef9b9333cf8d9aacade25aca3cc26accef3e537a07618fe09",
+          "title": "2022年年度报告"
+        }
+      ],
+      "llm_used": true
+    }
+  },
+  {
+    "id": "A04",
+    "seconds": 54.031,
+    "candidates": 3,
+    "trace": {
+      "provider": "cninfo_annual_report_title_search",
+      "requests": [],
+      "quarantined": [],
+      "errors": [],
+      "retrieved": [
+        {
+          "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF",
+          "fetched_at": "2026-12-01T13:09:29.221077+00:00",
+          "sha256": "6081f0377617dddb82f900569d6458c278a7ab26697b34c87684188eac083471",
+          "title": "2023年年度报告"
+        }
+      ],
+      "llm_used": true
+    }
+  }
+]

@@ -281,6 +281,27 @@ def evolution_lines():
     s3 = load("s3-regressions.json")
     if s3:
         lines += ["", f"S3本地回归 {s3['status']}，基线 `{s3['baseline_commit']}`。{s3['scope']}。"]
+    e11 = load("e11_agent_loop.json")
+    lines += ["", "## E11 单工具反馈环", ""]
+    if e11 and e11.get("status") in {"passed", "failed"}:
+        cost = e11["cost"]
+        lines += [f"状态 {e11['status']}，模型 {e11['model']}。{e11['scope']}。",
+                  f"缺报告正例覆盖率从{pct(e11['s3_coverage'])}提升至{pct(e11['s4_coverage'])}，"
+                  f"6题自动任务成功率{pct(e11['task_success_rate'])}。",
+                  f"原始选摘校验失败 {e11['selection_validation_failures']}/{e11['selection_attempts']}，"
+                  f"同题重复{len(e11['repeated_cases'])}次分支一致性 {e11['checks']['ten_paths_identical']}，"
+                  f"三个预算拒答检查 {e11['checks']['all_budget_refusals_explicit']}。",
+                  f"平均步骤{e11['average_steps']:.2f}，共测量{cost['requests_measured']}问、{cost['llm_calls']}次实际模型调用，"
+                  f"输入{cost['input_tokens']}、输出{cost['output_tokens']} tokens。",
+                  f"逐问平均{cost['mean_total_tokens']} tokens，峰值费率费用上界估计{cost['mean_usd_peak_upper_estimate']}美元/问；非实际账单。",
+                  f"计价来源 {cost['pricing_source']}。{cost['pricing_protocol']}。",
+                  "", *e11["limitations"],
+                  "", "首轮复制引文协议失败单独保存在reports/s4-first-smoke.json，正式候选编号协议的E11不覆盖该历史记录。"]
+    else:
+        lines.append("尚无完整真实模型验收记录。")
+    s4 = load("s4-regressions.json")
+    if s4:
+        lines += ["", f"S4默认路径回归 {s4['status']}，基线 `{s4['baseline_commit']}`。{s4['scope']}。"]
     return lines + [""]
 
 

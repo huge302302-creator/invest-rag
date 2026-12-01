@@ -16,9 +16,9 @@ class WebSearchRetriever:
         self.last_trace = {}
         self.indexes = {}
 
-    def retrieve(self, question, filters):
+    def retrieve(self, question, filters, search_query=None):
         self.last_trace = {"provider": "cninfo_annual_report_title_search", "requests": [], "quarantined": [],
-                           "errors": [], "retrieved": [], "llm_used": False}
+                           "errors": [], "retrieved": [], "llm_used": search_query is not None}
         def values(key):
             return filters.get(key, []) if isinstance(filters.get(key, []), list) else [filters[key]]
         if filters.get("doc_type") and "年报" not in values("doc_type"):
@@ -31,7 +31,8 @@ class WebSearchRetriever:
         for company, period in pairs:
             try:
                 event_start = len(self.source.events)
-                documents = self.source.reports(company, period)
+                documents = (self.source.reports(company, period, search_query=search_query)
+                             if search_query is not None else self.source.reports(company, period))
                 self.last_trace["requests"].extend(self.source.events[event_start:])
                 for document in documents:
                     # 防止其他提供方实现绕过全文扫描；命中时整份丢弃。

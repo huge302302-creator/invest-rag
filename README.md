@@ -99,7 +99,7 @@ RAG_LLM_MODEL=你账户实际可用的模型名
 
 重启服务后生效；命令行通过 `--llm` 显式启用。接口兼容 OpenAI Chat Completions，可配置 Moonshot 等端点。不会假设注册赠送额度或替你充值。
 
-模型负责挑选和压缩原文证据，所有引文都要通过“引用编号有效 + 引文是连续原文子串 + 引文覆盖问题指标词”的检查；API 故障、额度不足或引文不合格时回退本地摘录。**没有实际调用付费 API 验证在线兼容性**，但本地引用校验与错误回退路径有测试。
+模型负责挑选原文证据，所有引文都要通过“引用编号有效 + 引文是连续原文子串 + 引文覆盖问题指标词”的检查；API 故障、额度不足或引文不合格时回退本地摘录。S4已使用DeepSeek官方deepseek-flash完成真实API验收，反馈环采用候选编号选择协议。Moonshot等兼容接口仍需按实际账户验证。
 
 ## 可选精排
 
@@ -126,6 +126,9 @@ RAG_RERANKER_MODEL=
 .\.venv\Scripts\python.exe scripts/check_migration.py       # S2阶段专用验收，冻结结果见s2-equivalence.json
 .\.venv\Scripts\python.exe scripts/evaluate_web.py --live  # E10巨潮全文检索，首次获取快照
 .\.venv\Scripts\python.exe scripts/check_web_regressions.py # S3默认本地路径与S2对照
+.\.venv\Scripts\python.exe scripts/evaluate_agent_loop.py # E11真实模型，已有结果须另指定--output
+.\.venv\Scripts\python.exe scripts/check_agent_regressions.py # S4关闭反馈环时与S3对照
+.\.venv\Scripts\python.exe scripts/check_agent_readiness.py # S5三次连续提交门槛，未满足时退出2
 ```
 
 GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff、mypy、pytest 与覆盖率；评测脚本依赖本机模型与索引，只在本地运行。
@@ -153,7 +156,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           135 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界
+tests/           152 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界、反馈环预算
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
@@ -169,3 +172,5 @@ reports/         真实运行结果与截图
 S2已完成LangChain接入、预过滤FAISS、RRF融合、ChatModel回退和LangGraph编排迁移。E1–E9及CFQA的答案、来源与trace步骤对照S1保持相等，见[迁移记录](docs/migration-langchain.md)。
 
 S3新增可选的巨潮年度报告联网检索、来源时间与类型、全文注入隔离，以及fetch-announcements→build导入流程。命令行ask加--web或服务端设置RAG_ENABLE_WEB=true开启。E10缺报告正例覆盖从0/4提升至2/4，10条注入样例全部隔离，默认本地评测不变。范围、复现与限制见[联网来源说明](docs/web-sources.md)。
+
+S4通过--agent显式启用一次网页反馈检索、模型选择原文及三类预算控制，默认关闭。DeepSeek真实模型验收的缺报告正例覆盖从2/4提升至4/4，6题自动任务成功，14次选摘零校验失败，同题10次分支一致。状态图、预算表及费用估计见[反馈环说明](docs/agent-loop.md)。

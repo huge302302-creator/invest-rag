@@ -12,7 +12,12 @@ from invest_rag.retrieval.rerank import resolve_reranker
 
 
 def load_service(settings=None):
-    settings = settings or replace(Settings(), web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true")
+    settings = settings or replace(Settings(),
+        web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true",
+        agent_enabled=os.getenv("RAG_ENABLE_AGENT_LOOP", "false").lower() == "true",
+        agent_max_retrievals=int(os.getenv("RAG_AGENT_MAX_RETRIEVALS", "2")),
+        agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
+        agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120")))
     encoder = BGEEncoder(settings.model, settings.cache_dir)
     return RAGService(IndexStore.load(settings, encoder), encoder, settings, resolve_reranker(settings))
 
@@ -40,6 +45,7 @@ def main():
     ask.add_argument("--json", action="store_true")
     ask.add_argument("--llm", action="store_true", help="显式启用 API 证据压缩，可能产生 API 费用")
     ask.add_argument("--web", action="store_true", help="固定规则检索巨潮年报全文，联网内容先过护栏")
+    ask.add_argument("--agent", action="store_true", help="显式启用S4一次网页补检与LLM选摘，可能产生API费用")
     fetch = sub.add_parser("fetch-announcements", help="限频获取巨潮年度报告并导入，随后显式build")
     fetch.add_argument("--company", required=True)
     fetch.add_argument("--period", required=True)
@@ -91,10 +97,16 @@ def main():
         encoder = BGEEncoder(settings.model, settings.cache_dir)
         print(json.dumps(IndexStore.build(settings, encoder).manifest, ensure_ascii=False, indent=2))
     else:
-        service = load_service(replace(settings, web_enabled=args.web))
+        service = load_service(replace(settings, web_enabled=args.web and not args.agent, agent_enabled=args.agent,
+            agent_max_retrievals=int(os.getenv("RAG_AGENT_MAX_RETRIEVALS", "2")),
+            agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
+            agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120"))))
         filters = {k: v for k, v in {"company": args.company, "period": args.period}.items() if v}
-        answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm)
-        print(json.dumps(AnswerResponse.from_answer(answer).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)
+        try:
+            answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm or args.agent)
+            print(json.dumps(AnswerResponse.from_answer(answer).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)
+        finally:
+            service.close()
 
 
 if __name__ == "__main__":

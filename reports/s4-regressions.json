@@ -1,0 +1,58 @@
+{
+  "baseline_commit": "48503ba",
+  "status": "passed",
+  "scope": "关闭Agent时E1–E6、E8–E9和CFQA完整回答、来源、步骤不变，仅忽略观测量、新增默认来源字段及health的LLM配置布尔值",
+  "checks": [
+    {
+      "before": "evaluation.json",
+      "after": "evaluation.json",
+      "identical": true
+    },
+    {
+      "before": "experiments.json",
+      "after": "experiments.json",
+      "identical": true
+    },
+    {
+      "before": "answers.json",
+      "after": "answers.json",
+      "identical": true
+    },
+    {
+      "before": "e6_guardrails.json",
+      "after": "e6_guardrails.json",
+      "identical": true
+    },
+    {
+      "before": "e8_router.json",
+      "after": "e8_router.json",
+      "identical": true
+    },
+    {
+      "before": "e9_memory.json",
+      "after": "e9_memory.json",
+      "identical": true
+    },
+    {
+      "before": "blind_s3.json",
+      "after": "blind_s4.json",
+      "identical": true
+    },
+    {
+      "protected_modules": [
+        "src/invest_rag/guardrails",
+        "src/invest_rag/retrieval/router.py",
+        "src/invest_rag/generation/gate.py",
+        "src/invest_rag/memory",
+        "src/invest_rag/interfaces/schemas.py",
+        "web/app.js"
+      ],
+      "identical": true,
+      "changed": []
+    },
+    {
+      "method": "RAGService.ask signature and body AST",
+      "identical": true
+    }
+  ]
+}

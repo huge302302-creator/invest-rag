@@ -25,6 +25,16 @@ class Settings:
     web_enabled: bool = False
     web_cache_dir: Path = ROOT / "data/online"
     web_threshold_margin: float = 0.05
+    agent_enabled: bool = False
+    agent_max_retrievals: int = 2
+    agent_max_tokens: int = 16384
+    agent_max_seconds: float = 120
+
+    def __post_init__(self):
+        if not 1 <= self.agent_max_retrievals <= 16 or not 1 <= self.agent_max_tokens <= 200000:
+            raise ValueError("Agent检索次数须为1至16，token预算须为1至200000")
+        if not 0 < self.agent_max_seconds <= 600:
+            raise ValueError("Agent时间预算须大于0且不超过600秒")
 
     @property
     def model(self) -> str:
