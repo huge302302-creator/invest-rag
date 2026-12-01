@@ -16,6 +16,29 @@ def script(name):
     return module
 
 
+def test_revenue_audit_uses_response_citations_and_rejects_parent_only_note():
+    audit = script("check_evidence_quality")
+    citation = {"company": "五粮液", "period": "2022", "source_url": audit.WULIANGYE_REPORT,
+                "page": 12, "excerpt": "单位：元\n营业收入合计 73,968,640,704.54"}
+    row = {"response": {"status": "answered", "citations": [citation]}}
+    assert audit.revenue_supported(row)
+    citation.update(page=146, excerpt="营业收入和营业成本\n上期发生额6072.98元")
+    assert not audit.revenue_supported(row)
+
+
+def test_calculation_audit_replays_api_citations_against_tool_snapshots():
+    audit = script("check_evidence_quality")
+    parent = "营业收入100元；其他收入200元"
+    number = {"source": 1, "start": 4, "end": 7, "literal": "100"}
+    row = {"id": "example", "response": {"status": "answered",
+           "citations": [{"citation": 1, "chunk_id": "a", "excerpt": "营业收入100元"}],
+           "trace": {"tools": [{"evidence_snapshot": [{"chunk": {"id": "a", "parent_text": parent}}]}],
+                     "calculations": [{"left": number, "right": number}]}}}
+    assert all(c["passed"] for c in audit.check_calculation_spans([row]))
+    row["response"]["citations"][0]["excerpt"] = "其他收入200元"
+    assert not any(c["passed"] for c in audit.check_calculation_spans([row]))
+
+
 def test_latency_counts_transport_failure_and_business_refusal():
     benchmark = script("benchmark_latency").benchmark
     requests = []

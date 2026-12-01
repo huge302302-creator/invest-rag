@@ -317,6 +317,11 @@ def evolution_lines():
         human = e12["human_review"]
         lines += ["", f"人工抽检{human['completed']}/{human['required']}，抽样题号{human['sampled_ids']}，状态{human['status']}。"
                   "用户暂未核对，不把自动验收写成人工通过。抽检表为docs/e12_agent-manual-review.md。", "", *e12["limitations"]]
+        quality = load("e12-evidence-quality-verified.json")
+        if quality:
+            lines += ["", f"补充证据检查 {quality['status']}：五粮液2022收入金额、单位与页码，以及计算操作数的最终引文范围。",
+                      "严格模式M02未命中这项已知数值断言；9/12是自动任务检查口径，不能当成语义正确率。",
+                      "新轮次完整输出为reports/e12_agent_quality.json，历史11/12记录仍保留。"]
     return lines + [""]
 
 

@@ -6,6 +6,20 @@ from invest_rag.generation.agent_model import AgentChat
 
 
 class PlannerChat(AgentChat):
+    selection_instructions = AgentChat.selection_instructions + (
+        "逐一核对指标、报告主体、年度列及单位。一般公司年度财务指标优先合并口径，"
+        "不能用母公司附注、子公司或分部数值代替合并总额；问题明确要求这些口径时才可选用。"
+        "不能因标题含指标就选择空白本期列或只有上期数值的表格。"
+        "优先选择直接载有目标数值及单位的表格或明确叙述；排除只有关键词的背景段落。"
+        '没有支持证据时返回{"sources":[]}。只选必要证据，不必把所有候选都列出。')
+
+    def selection_documents(self, hits, quotes):
+        return [{"source": i, "quote": quote,
+                 "provenance": {"company": hit.chunk.company, "period": hit.chunk.period,
+                                "page": hit.chunk.page, "title": hit.chunk.title,
+                                "source_type": hit.chunk.source_type}}
+                for i, (hit, quote) in enumerate(zip(hits, quotes, strict=True), 1)]
+
     def plan(self, question, filters, tools, history, evidence, numbers, requirements, budget):
         return self.invoke([
             {"role": "system", "content": (

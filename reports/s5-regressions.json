@@ -47,6 +47,7 @@
     {
       "strict_e11": true,
       "passed": true,
+      "report": "e11_quality_strict.json",
       "selection_validation_failures": 0
     },
     {

@@ -1,8 +1,10 @@
 """S5固定来源、默认本地及严格反馈环验收，人工项单独保留。"""
 
+import argparse
 import json
 import subprocess
 import sys
+from pathlib import Path
 
 from check_agent_regressions import normalize
 
@@ -10,6 +12,9 @@ from invest_rag.core.config import ROOT
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--strict-report", type=Path, default=ROOT / "reports/e11_s5_strict.json")
+    args = parser.parse_args()
     reports = {name: name for name in ["evaluation.json", "experiments.json", "answers.json", "e6_guardrails.json", "e8_router.json", "e9_memory.json"]}
     reports.update({"blind_s4.json": "blind_s5.json", "e10_web.json": "e10_s5.json"})
     checks = []
@@ -19,8 +24,9 @@ def main():
         before = normalize(json.loads(raw))
         after = normalize(json.loads((ROOT / "reports" / after_name).read_text(encoding="utf-8")))
         checks.append({"baseline_report": before_name, "current_report": after_name, "passed": before == after})
-    e11 = json.loads((ROOT / "reports/e11_s5_strict.json").read_text(encoding="utf-8"))
+    e11 = json.loads(args.strict_report.read_text(encoding="utf-8"))
     checks.append({"strict_e11": True, "passed": e11["status"] == "passed" and all(e11["checks"].values()),
+                   "report": args.strict_report.name,
                    "selection_validation_failures": e11["selection_validation_failures"]})
     e12 = json.loads((ROOT / "reports/e12_agent.json").read_text(encoding="utf-8"))
     checks.append({"multi_e12_automatic": True, "passed": all(e12["checks"].values())})

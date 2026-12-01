@@ -134,7 +134,7 @@ class AgentWorkflow(RAGWorkflow):
         except Exception as exc:
             event.update(fallback=True, provider_error=type(exc).__name__)
             selected, mode = local, "extractive"
-        if any(h.chunk.source_type == "web" for h in hits):
+        if getattr(self, "include_unselected_web", True) and any(h.chunk.source_type == "web" for h in hits):
             chosen = {n for n, _ in selected}
             selected += [(n, q) for n, q in local if n not in chosen]
         checks = sufficiency(question, [q for _, q in selected], companies)

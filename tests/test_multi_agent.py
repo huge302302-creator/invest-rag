@@ -62,9 +62,80 @@ def test_two_local_tools_and_source_bound_calculation(service):
     service.settings = settings
     state = values(service, "甲公司和乙公司2024年营业收入相差多少？", {"company": ["甲公司", "乙公司"], "period": "2024"})
     result = MultiToolWorkflow(service, planner).graph.invoke(state, {"recursion_limit": 64})["result"]
-    assert result.status == "answered" and "2000000000 元" in result.answer
+    assert result.status == "answered" and "差额为 2,000,000,000 元" in result.answer
+    assert "乙公司 2024年 120 亿元 [2]" in result.answer
+    assert "e2n0" not in result.answer and "PDF第5页" in result.answer
     assert [r["tool"] for r in result.trace["tools"]] == ["report_search", "report_search", "calculator"]
     assert planner.reflections == 1 and result.trace["calculations"][0]["left"]["literal"] == "120"
+
+
+def test_web_alternative_page_survives_and_unselected_page_is_not_appended(service, monkeypatch):
+    from types import SimpleNamespace
+
+    from invest_rag.core.models import Hit
+
+    original = service.store.chunks[0]
+    texts = ["母公司附注：营业收入和营业成本，只有上期数值6072.98元。",
+             "2024年合并营业收入为100亿元。", "2024年营业收入市场背景分析。"]
+    hits = [Hit(replace(original, id=f"page{i}", page=i, parent_text=text, text=text,
+                        source_type="web"), 1, 1, 1, 1) for i, text in enumerate(texts, 1)]
+    monkeypatch.setattr(service, "web_retriever", SimpleNamespace(source=None, retrieve=lambda *a, **k: hits))
+
+    class SelectAlternative(FakePlanner):
+        def select(self, question, candidates, conversation, budget):
+            assert [h.chunk.page for h in candidates] == [1, 2, 3]
+            return [(2, candidates[1].chunk.parent_text)]
+
+    action = {"tool": "web_search", "arguments": {"company": "甲公司", "period": "2024",
+              "question": "甲公司2024年营业收入", "search_query": "甲公司 2024 年度报告"}}
+    planner = SelectAlternative([action])
+    result = MultiToolWorkflow(service, planner).graph.invoke(values(service, "甲公司2024年营业收入",
+                                                  {"company": "甲公司", "period": "2024"}))["result"]
+    assert result.status == "answered" and [s["citation"] for s in result.sources] == [2]
+    assert "100亿元" in result.answer and "6072.98" not in result.answer
+    assert len(result.trace["tools"][0]["evidence_snapshot"]) == 3
+
+
+def test_candidates_reserve_room_for_all_six_company_year_pairs(service, monkeypatch):
+    from types import SimpleNamespace
+
+    from invest_rag.core.models import Hit
+
+    def retrieve(question, filters, **kwargs):
+        return [Hit(replace(service.store.chunks[0], id=f"{filters['company']}{filters['period']}p{i}",
+                            company=filters["company"], period=filters["period"], page=i,
+                            source_type="web"), 1, 1, 1, 1) for i in range(1, 4)]
+
+    monkeypatch.setattr(service, "web_retriever", SimpleNamespace(source=None, retrieve=retrieve))
+    pairs = {(c, p) for c in ["甲公司", "乙公司"] for p in ["2022", "2023", "2024"]}
+    actions = [{"tool": "web_search", "arguments": {"company": c, "period": p,
+                "question": f"{c}{p}年营业收入", "search_query": f"{c} {p} 年度报告"}} for c, p in sorted(pairs)]
+    service.settings = replace(service.settings, agent_max_retrievals=8)
+    workflow = MultiToolWorkflow(service, FakePlanner(actions))
+    state = values(service, "对比甲公司和乙公司2022年2023年2024年的营业收入趋势",
+                   {"company": ["甲公司", "乙公司"], "period": ["2022", "2023", "2024"]})
+    prepared = workflow.prepare(state)
+    assert prepared["candidates_per_pair"] == 1
+    result = workflow.graph.invoke(state, {"recursion_limit": 64})["result"]
+    assert result.status == "answered" and len(result.sources) == 6
+    assert {(s["chunk"]["company"], s["chunk"]["period"]) for s in result.sources} == pairs
+
+
+def test_calculation_number_outside_final_quote_is_rejected(service):
+    class PartialQuote(FakePlanner):
+        def select(self, question, hits, conversation, budget):
+            return [(i, h.chunk.parent_text.split("；")[0]) for i, h in enumerate(hits, 1)]
+
+    original = service.store.chunks[0]
+    service.store.chunks[0] = replace(original, text="营业收入为100亿元；其他业务200亿元。",
+                                    parent_text="营业收入为100亿元；其他业务200亿元。")
+    # 不改变检索索引；该测试只验证已检索原文和最终选摘之间的边界。
+    planner = PartialQuote([search("甲公司"), {"tool": "calculator", "arguments": {
+        "operation": "subtract", "left": "e1n1", "right": "e1n0"}, "depends_on": ["t1"]}])
+    result = MultiToolWorkflow(service, planner).graph.invoke(values(service, "甲公司2024年营业收入差额",
+                                                  {"company": "甲公司", "period": "2024"}))["result"]
+    assert result.status == "insufficient_evidence" and result.trace["gate_reason"] == "calculation_span_not_quoted"
+    assert planner.reflections == 0
 
 
 @pytest.mark.parametrize("payload", [

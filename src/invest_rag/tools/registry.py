@@ -170,12 +170,16 @@ class ToolRegistry:
                                        coverage_threshold=settings.coverage_threshold + settings.web_threshold_margin)
                 if hit.chunk.source_type == "quote" and result["quote_receipt"] is not None or gate([hit], settings):
                     clean.append(hit)
-            # 先门控再按主体年度取首条，给多目标任务保留引用槽位。
+            # 门控后按原始页面去重；多个候选交给选摘器判断口径，而非过早固定首条。
             selected, seen = [], set()
+            counts: dict[tuple[str, str, str], int] = {}
+            limit = state.get("candidates_per_pair", 1)
             for hit in clean:
                 key = (hit.chunk.company, hit.chunk.period, hit.chunk.source_type)
-                if key not in seen:
-                    seen.add(key)
+                page = (*key, hit.chunk.source_url, hit.chunk.page)
+                if page not in seen and counts.get(key, 0) < limit:
+                    seen.add(page)
+                    counts[key] = counts.get(key, 0) + 1
                     selected.append(hit)
             result["hits"] = selected
             result["quarantined"] = quarantined

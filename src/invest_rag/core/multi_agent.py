@@ -11,6 +11,7 @@ from invest_rag.core.agent import AgentState, AgentWorkflow
 from invest_rag.core.budget import BudgetExceeded
 from invest_rag.generation.context import excerpt
 from invest_rag.generation.planner import PlannerChat
+from invest_rag.generation.presentation import render_multi_answer
 from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
 from invest_rag.tools.calculator import number_catalog
 from invest_rag.tools.registry import ToolRegistry
@@ -25,10 +26,12 @@ class MultiState(AgentState, total=False):
     quote_receipts: list[dict]
     no_new: int
     evidence_keys: list[str]
+    candidates_per_pair: int
 
 
 class MultiToolWorkflow(AgentWorkflow):
     model: Any
+    include_unselected_web = False
     def __init__(self, service, model=None, registry=None):
         self.service, self.model = service, model or PlannerChat()
         self.registry = registry or ToolRegistry(service, self.model, getattr(service, "tool_notify", None))
@@ -59,10 +62,15 @@ class MultiToolWorkflow(AgentWorkflow):
 
     def prepare(self, state):
         effective = self.service.retriever.infer_filters(state["question"], state["filters"])
+        companies = effective.get("company", [])
+        companies = [companies] if isinstance(companies, str) else companies
+        quote_slots = len(companies) if self.requirements(state["question"])["quote"] else 0
+        pairs = self.required_pairs(state["question"], effective)
         state["trace"].set(filters=effective, agent_mode="multi")
         state["trace"].step("prepare", tools=list(self.registry.schemas))
         return {"effective": effective, "hits": [], "supported": [], "tool_calls": [], "calculations": [],
-                "definitions": [], "quote_receipts": [], "no_new": 0, "evidence_keys": []}
+                "definitions": [], "quote_receipts": [], "no_new": 0, "evidence_keys": [],
+                "candidates_per_pair": max(1, min(3, (6 - quote_slots) // max(1, len(pairs))))}
 
     @staticmethod
     def requirements(question):
@@ -154,6 +162,10 @@ class MultiToolWorkflow(AgentWorkflow):
         try:
             result = self.registry.execute(action, state["arguments"], state)
             for hit in result["hits"]:
+                scope = (hit.chunk.company, hit.chunk.period, hit.chunk.source_type)
+                scoped_count = sum((h.chunk.company, h.chunk.period, h.chunk.source_type) == scope for h in state["hits"])
+                if scoped_count >= (1 if hit.chunk.source_type == "quote" else state["candidates_per_pair"]):
+                    continue
                 identity = f"{hit.chunk.company}:{hit.chunk.period}:{hit.chunk.source_url}:{hit.chunk.page}:{hit.chunk.source_type}"
                 key = hashlib.sha256(identity.encode()).hexdigest()
                 if key not in state["evidence_keys"] and len(state["hits"]) < 6:
@@ -209,12 +221,17 @@ class MultiToolWorkflow(AgentWorkflow):
                for item in state["calculations"] for side in ["left", "right"]):
             state["trace"].set(gate_reason="calculation_sources_incomplete")
             return {"result": self.refused(state, "计算操作数缺少最终原文引用，暂不能回答。", "insufficient_evidence")}
+        by_number = {s["citation"]: s for s in result.sources}
         for item in state["calculations"]:
-            result.answer += (f"\n\n计算结果（派生值，非报告原文）：{item['operation']}"
-                              f"({item['left']['literal']} [{item['left']['id']}], {item['right']['literal']} [{item['right']['id']}])"
-                              f" = {item['value']} {item['unit']}。")
-        if state["definitions"]:
-            result.answer += "\n\n" + "\n".join(state["definitions"])
+            for side in ["left", "right"]:
+                number = item[side]
+                source = by_number[number["source"]]
+                parent = source["chunk"]["parent_text"] or source["chunk"]["text"]
+                start = parent.find(source["excerpt"])
+                if not start <= number["start"] < number["end"] <= start + len(source["excerpt"]):
+                    state["trace"].set(gate_reason="calculation_span_not_quoted")
+                    return {"result": self.refused(state, "计算数值未出现在最终引文范围内，暂不能回答。", "insufficient_evidence")}
+        result.answer = render_multi_answer(result.sources, state["calculations"], state["definitions"])
         sources = [{"source": s["citation"], "quote": s["excerpt"],
                     "provenance": {k: s["chunk"][k] for k in ["company", "period", "title", "source_url", "page", "source_type", "fetched_at"]}}
                    for s in result.sources]
