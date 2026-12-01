@@ -4,10 +4,11 @@ import argparse
 import hashlib
 import json
 import sys
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
-from invest_rag.core.config import ROOT
+from invest_rag.core.config import ROOT, Settings
 from invest_rag.interfaces.cli import load_service
 
 
@@ -37,7 +38,10 @@ def evaluate(service, cases):
     for case in cases:
         answer = service.ask(case["question"], case.get("filters"), enable_llm=False)
         answered = answer.status == "answered"
+        pages = {s["chunk"]["page"] for s in answer.sources}
+        gold_pages = {p for group in case.get("gold_page_groups", []) for p in group}
         rows.append({**case, "status_matches_label": answered == case["answerable"],
+                     "gold_page_hit": bool(pages & gold_pages) if case["answerable"] and gold_pages else None,
                      "manual_answer_correct": None, "manual_unit_period_correct": None,
                      **answer.to_dict()})
     negative = [r for r in rows if not r["answerable"]]
@@ -46,15 +50,28 @@ def evaluate(service, cases):
             "status_accuracy": sum(r["status_matches_label"] for r in rows) / len(rows),
             "unsupported_answer_rate": sum(r["status"] == "answered" for r in negative) / len(negative),
             "false_refusal_rate": sum(r["status"] != "answered" for r in positive) / len(positive),
+            "positive_gold_page_hit_rate": sum(r["gold_page_hit"] is True for r in positive) / len(positive),
             "answer_correctness": None, "rows": rows}
+
+
+def external_settings(manifest, cases, digest):
+    if manifest.get("dataset_kind") != "public_external_holdout" or manifest.get("dataset_sha256") != digest:
+        raise ValueError("外部来源清单与冻结题集摘要不一致")
+    if manifest["positive"] != sum(r["answerable"] for r in cases) or manifest["questions"] != len(cases):
+        raise ValueError("外部题集标签计数与来源清单不一致")
+    paths = [(ROOT / manifest[key].replace("\\", "/")).resolve() for key in ("corpus_dir", "index_dir")]
+    if any(not path.is_relative_to(ROOT.resolve()) for path in paths):
+        raise ValueError("评测目录需要位于项目内")
+    return replace(Settings(), corpus_dir=paths[0], index_dir=paths[1])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--author", required=True, help="独立出题人或题集来源")
-    parser.add_argument("--independent", action="store_true", required=True,
-                        help="出题人未查阅现有题库，由操作者确认")
+    protocol = parser.add_mutually_exclusive_group(required=True)
+    protocol.add_argument("--independent", action="store_true", help="独立人工出题，由操作者确认")
+    protocol.add_argument("--external-manifest", type=Path, help="公开外部题集及独立评测索引来源清单")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/blind_v1.json")
     args = parser.parse_args()
     cases, digest = read_dataset(args.dataset)
@@ -62,13 +79,19 @@ def main():
         existing = json.loads(args.output.read_text(encoding="utf-8"))
         if existing.get("status") != "awaiting_independent_dataset":
             parser.error("该输出已包含盲测记录，请使用新的 --output，保留首次结果")
-    service = load_service()
+    manifest = json.loads(args.external_manifest.read_text(encoding="utf-8")) if args.external_manifest else None
+    settings = external_settings(manifest, cases, digest) if manifest else Settings()
+    service = load_service(settings)
+    if manifest and service.store.manifest["corpus_fingerprint"] != manifest["corpus_fingerprint"]:
+        parser.error("评测索引与冻结来源清单不一致")
     if service.health()["reranker"]["enabled"]:
         parser.error("blind_v1基线要求关闭精排，使用冻结的默认配置")
     report = {"status": "completed", "created_at": datetime.now(timezone.utc).isoformat(),
               "measurement_scope": "完整 RAGService.ask，本地摘录，状态标签与人工答案质量分别记录",
               "dataset_sha256": digest, "dataset_author": args.author,
-              "independence": "操作者声明出题人未查看现有题库；程序无法验证来源独立性",
+              "dataset_kind": "public_external_holdout" if manifest else "independent_human_blind",
+              "independence": manifest["independence"] if manifest else "操作者声明出题人未查看现有题库；程序无法验证来源独立性",
+              "provenance": manifest,
               "protocol": "仅记录首次结果，结果不用于回调门控阈值；答案正确率待人工核验",
               "backend": service.health(), **evaluate(service, cases)}
     args.output.parent.mkdir(parents=True, exist_ok=True)

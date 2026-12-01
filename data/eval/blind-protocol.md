@@ -1,5 +1,7 @@
 # 独立盲测提供说明
 
+用户已指定从GitHub寻找公开数据，当前采用CFQA公开外部留出评测。固定来源、抽样与独立索引见data/benchmarks/cfqa/README.md，运行evaluate_blind.py时使用--external-manifest。该模式记录公开题集与抽样者查看样例的情况。下面保留独立人工出题模式的格式，供后续补充使用。
+
 题集由未查看 `data/eval/` 现有问题的独立出题人准备，共30题，同时包含可答和不可答问题。可查阅本项目覆盖的原始年报和来源清单，以便确定答案是否存在。题集完成后冻结，不根据系统输出改题、改标签或调整门控阈值。
 
 保存为UTF-8 JSONL，每行一题，字段为 `id`、`question`、布尔值 `answerable`，以及可选的 `filters`、`reference_answer`、`expected_sources`。`filters`可包含公司、报告期和文档类型。不可答标签应依据当前语料覆盖情况判断。

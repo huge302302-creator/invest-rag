@@ -15,3 +15,8 @@
 报告期与披露日期是两类字段：例如 2024 年报告在 2025 年披露。本版按报告期过滤，没有实现按信息披露时点回测；不能据此宣称“无未来信息泄露的量化回测系统”。所有材料是固定历史快照。
 
 评测问题、参考答案、工程代码和 UI 在本次项目中编写。30 条问题是开发自建集，未经过第三方或用户人工盲审；人工判分表保留为空。没有把外部大模型当作已经完成的评委。
+# CFQA外部评测来源
+
+CFQA测试题来源于[ygan/CFQA固定提交](https://github.com/ygan/CFQA/tree/61c9ec3c4335d0411a1735cd228af8b3ead114fc)，原许可为MIT，Copyright (c) 2025 ygan。许可和原始测试划分保存在data/external/cfqa，选取记录保留上游ID、题干、参考答案和页码。
+
+外部评测使用[海天味业2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF)，PDF全文191页，源文件SHA-256为b23d6decaa7ea3007ce920927c3bbc0c07246f2832abe49e221a715b97cc03c9。该报告用于独立评测索引，其来源与抽样协议见data/benchmarks/cfqa/manifest.json。

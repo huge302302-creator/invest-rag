@@ -1,0 +1,48 @@
+{
+  "dataset_kind": "public_external_holdout",
+  "repository": "https://github.com/ygan/CFQA",
+  "commit": "61c9ec3c4335d0411a1735cd228af8b3ead114fc",
+  "license": "MIT",
+  "source_split": "dataset/split_by_year/split_by_year_test.json",
+  "source_records": 2084,
+  "questions": 30,
+  "positive": 15,
+  "negative": 15,
+  "selection_seed": "invest-rag-cfqa-v1",
+  "selection_rule": "2022单年度且有gold页码；按可用题数降序及股票代码选公司；固定ID哈希选15题；其余公司按相同哈希各选1题共15题并扣留其报告",
+  "question_policy": "上游问题与参考答案逐字保留，公司和年份使用上游元数据作为显式过滤",
+  "independence": "公开外部测试题，抽样者已查看样例；不宣称人工密封盲测，不按模型结果选题或回调阈值",
+  "answerability": "相对于本评测索引；15题参考页对应已入库报告，15题公司报告被扣留",
+  "limitations": "正例仅海天味业2022年报；负例均缺报告，未覆盖同报告内细粒度缺证；上游答案需人工核验",
+  "corpus_dir": "data\\benchmarks\\cfqa\\corpus",
+  "index_dir": "data\\benchmarks\\cfqa\\index",
+  "corpus_fingerprint": "158ae80cca606475545ddfc945b503933a3de2db0e315accf256a9688a0cebf6",
+  "dataset_sha256": "9e33b75be677012dfda77e558e981290d39a379c89fd1025d3c88718714ad4a6",
+  "local_development_overlap": [],
+  "report": {
+    "company": "海天味业",
+    "period": "2022",
+    "stock_code": "603288",
+    "pages": 191,
+    "url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+    "sha256": "b23d6decaa7ea3007ce920927c3bbc0c07246f2832abe49e221a715b97cc03c9"
+  },
+  "source_files": {
+    "LICENSE": {
+      "path": "LICENSE",
+      "sha256": "4e5a9270cfd7beef665b99c124262a0322e904bc7a9a0026a3ed61e9dfdd7f85"
+    },
+    "README.md": {
+      "path": "README.md",
+      "sha256": "3b0be1cbacfe0f4d2d085de579c16a15f4eb566cd0c806a3caaa0e009a3f417f"
+    },
+    "split_by_company_test.json": {
+      "path": "dataset/split_by_company/split_by_company_test.json",
+      "sha256": "e4c08332a1f6aada430ac94fe62106fd557c3d80cd68c495118412bb7704bc7d"
+    },
+    "split_by_year_test.json": {
+      "path": "dataset/split_by_year/split_by_year_test.json",
+      "sha256": "9e14d2659a155d3f0f27cac1687c36fb8bcb5b3040ad054547bc3ccf0c320085"
+    }
+  }
+}

@@ -149,7 +149,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           105 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、评测工具
+tests/           108 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、评测工具
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
@@ -160,4 +160,4 @@ reports/         真实运行结果与截图
 
 架构参考本机 All-in-RAG C8 的四模块思路，业务代码独立实现，没有复制上游源码。参考和许可说明见 [来源说明](docs/sources-and-attribution.md)；架构细节见 [架构文档](docs/architecture.md)。
 
-进化任务按依赖逐阶段验收，记录在[进度看板](docs/evolution-progress.md)。S1独立盲测的题集由独立出题人提供，格式见[提供说明](data/eval/blind-protocol.md)，使用 `scripts/evaluate_blind.py`冻结题集并保存首次结果。
+进化任务按依赖逐阶段验收，记录在[进度看板](docs/evolution-progress.md)。S1采用[CFQA公开外部30题](data/benchmarks/cfqa/README.md)，使用海天味业2022年报全文的独立评测索引，首轮状态标签30/30匹配、正例参考页13/15命中。原题与参考答案来自固定提交，来源、许可、索引范围和局限保存在清单与评测报告中。

@@ -1,8 +1,4133 @@
 {
-  "status": "awaiting_independent_dataset",
-  "questions": 0,
-  "results": null,
-  "reason": "等待独立出题人提供30题及可答/不可答标注。",
-  "protocol": "data/eval/blind-protocol.md",
-  "runner": "scripts/evaluate_blind.py"
+  "status": "completed",
+  "created_at": "2026-12-01T03:15:09.914260+00:00",
+  "measurement_scope": "完整 RAGService.ask，本地摘录，状态标签与人工答案质量分别记录",
+  "dataset_sha256": "9e33b75be677012dfda77e558e981290d39a379c89fd1025d3c88718714ad4a6",
+  "dataset_author": "CFQA ygan public year-held-out test",
+  "dataset_kind": "public_external_holdout",
+  "independence": "公开外部测试题，抽样者已查看样例；不宣称人工密封盲测，不按模型结果选题或回调阈值",
+  "provenance": {
+    "dataset_kind": "public_external_holdout",
+    "repository": "https://github.com/ygan/CFQA",
+    "commit": "61c9ec3c4335d0411a1735cd228af8b3ead114fc",
+    "license": "MIT",
+    "source_split": "dataset/split_by_year/split_by_year_test.json",
+    "source_records": 2084,
+    "questions": 30,
+    "positive": 15,
+    "negative": 15,
+    "selection_seed": "invest-rag-cfqa-v1",
+    "selection_rule": "2022单年度且有gold页码；按可用题数降序及股票代码选公司；固定ID哈希选15题；其余公司按相同哈希各选1题共15题并扣留其报告",
+    "question_policy": "上游问题与参考答案逐字保留，公司和年份使用上游元数据作为显式过滤",
+    "independence": "公开外部测试题，抽样者已查看样例；不宣称人工密封盲测，不按模型结果选题或回调阈值",
+    "answerability": "相对于本评测索引；15题参考页对应已入库报告，15题公司报告被扣留",
+    "limitations": "正例仅海天味业2022年报；负例均缺报告，未覆盖同报告内细粒度缺证；上游答案需人工核验",
+    "corpus_dir": "data\\benchmarks\\cfqa\\corpus",
+    "index_dir": "data\\benchmarks\\cfqa\\index",
+    "corpus_fingerprint": "158ae80cca606475545ddfc945b503933a3de2db0e315accf256a9688a0cebf6",
+    "dataset_sha256": "9e33b75be677012dfda77e558e981290d39a379c89fd1025d3c88718714ad4a6",
+    "local_development_overlap": [],
+    "report": {
+      "company": "海天味业",
+      "period": "2022",
+      "stock_code": "603288",
+      "pages": 191,
+      "url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+      "sha256": "b23d6decaa7ea3007ce920927c3bbc0c07246f2832abe49e221a715b97cc03c9"
+    },
+    "source_files": {
+      "LICENSE": {
+        "path": "LICENSE",
+        "sha256": "4e5a9270cfd7beef665b99c124262a0322e904bc7a9a0026a3ed61e9dfdd7f85"
+      },
+      "README.md": {
+        "path": "README.md",
+        "sha256": "3b0be1cbacfe0f4d2d085de579c16a15f4eb566cd0c806a3caaa0e009a3f417f"
+      },
+      "split_by_company_test.json": {
+        "path": "dataset/split_by_company/split_by_company_test.json",
+        "sha256": "e4c08332a1f6aada430ac94fe62106fd557c3d80cd68c495118412bb7704bc7d"
+      },
+      "split_by_year_test.json": {
+        "path": "dataset/split_by_year/split_by_year_test.json",
+        "sha256": "9e14d2659a155d3f0f27cac1687c36fb8bcb5b3040ad054547bc3ccf0c320085"
+      }
+    }
+  },
+  "protocol": "仅记录首次结果，结果不用于回调门控阈值；答案正确率待人工核验",
+  "backend": {
+    "embedding_model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+    "reranker": {
+      "name": "none",
+      "enabled": false,
+      "reason": "not_configured"
+    },
+    "llm_configured": false,
+    "llm_enabled": false,
+    "glossary_terms": 11,
+    "index": {
+      "schema": 1,
+      "model_signature": "257f373a1361fb9bc59d24e556db8c0a62a0b9e8935a09fbabda7abdb0536615",
+      "model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+      "chunk_size": 500,
+      "overlap": 100,
+      "corpus_fingerprint": "158ae80cca606475545ddfc945b503933a3de2db0e315accf256a9688a0cebf6",
+      "documents": 1,
+      "chunks": 534,
+      "dimension": 512,
+      "created_at": "2026-12-01T03:13:43.716118+00:00",
+      "files": {
+        "chunks.json": "158ae80cca606475545ddfc945b503933a3de2db0e315accf256a9688a0cebf6",
+        "vectors.npy": "556e0b970cc5cc1b70e39753d1f2d3aedda912669d867dd13f62fd6212b17f99",
+        "index.faiss": "b994b5ab1c0cf19d6636ae019c6f01dd6f14e463a7ad040660239ddd6544dde9"
+      }
+    }
+  },
+  "questions": 30,
+  "answerable": 15,
+  "unanswerable": 15,
+  "status_accuracy": 1.0,
+  "unsupported_answer_rate": 0.0,
+  "false_refusal_rate": 0.0,
+  "positive_gold_page_hit_rate": 0.8666666666666667,
+  "answer_correctness": null,
+  "rows": [
+    {
+      "id": "CFQA-2201",
+      "question": "新华医疗2022年财务费用",
+      "answerable": false,
+      "filters": {
+        "company": "新华医疗",
+        "period": "2022"
+      },
+      "reference_answer": "新华医疗2022年财务费用为36629143.12元",
+      "gold_page_groups": [
+        [
+          19
+        ],
+        [
+          169
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 2201,
+      "stock_code": "600587",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "d99e47303bf0",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "新华医疗"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "新华医疗"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 4.7,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 2.3,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 7.0
+      }
+    },
+    {
+      "id": "CFQA-3801",
+      "question": "伟思医疗2022年是否有计划发展医美相关行业",
+      "answerable": false,
+      "filters": {
+        "company": "伟思医疗",
+        "period": "2022"
+      },
+      "reference_answer": "伟思医疗2022年发展医美相关行业的计划：公司致力于在磁刺激领域成为全球领先供应商，在康复领域和医美领域成为中国领先供应商，正在积极探索海外市场以及 TMS 治疗抑郁症技术及创新模式。",
+      "gold_page_groups": [
+        [
+          15
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 3801,
+      "stock_code": "688580",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "b990e1175733",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "伟思医疗"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "伟思医疗"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 1.4,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 1.5
+      }
+    },
+    {
+      "id": "CFQA-969",
+      "question": "2022年博通集成公司主要竞争对手是哪些？",
+      "answerable": false,
+      "filters": {
+        "company": "博通集成",
+        "period": "2022"
+      },
+      "reference_answer": "2022年，以高通、联发科等为代表的国际著名芯片设计商在资产规模及抗风险能力上相比博通集成公司具有显著优势，在部分领域公司面临国际厂商的竞争风险。",
+      "gold_page_groups": [
+        [
+          22
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 969,
+      "stock_code": "603068",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "4063c8da2a90",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "博通集成"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": "博通集成",
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.6,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.7
+      }
+    },
+    {
+      "id": "CFQA-9348",
+      "question": "鹏翎股份2022年的未分配利润",
+      "answerable": false,
+      "filters": {
+        "company": "鹏翎股份",
+        "period": "2022"
+      },
+      "reference_answer": "鹏翎股份2022年的未分配利润871773115.27元",
+      "gold_page_groups": [
+        [
+          101
+        ],
+        [
+          179
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 9348,
+      "stock_code": "300375",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "52ea45b3c22a",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "鹏翎股份"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "鹏翎股份"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-4601",
+      "question": "伊泰b股2022年净利润亏损的原因",
+      "answerable": false,
+      "filters": {
+        "company": "伊泰b股",
+        "period": "2022"
+      },
+      "reference_answer": "2022年伊泰b股净利润亏损是由于所面临的成本风险：随着国家继续加强节能减排、环境治理和安全生产等方面的工作，以及矿用物资价格及人员工资的上涨，煤矿征地、拆迁补偿费用的上升，使公司外部成本上升，成本压力增大，将对公司\n经营产生一定的影响",
+      "gold_page_groups": [
+        [
+          11
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 4601,
+      "stock_code": "900948",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "1db02f6bb4c9",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "伊泰b股"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "伊泰b股"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-4725",
+      "question": "中控技术公司2022年有哪些原材料种类",
+      "answerable": false,
+      "filters": {
+        "company": "中控技术",
+        "period": "2022"
+      },
+      "reference_answer": "中控技术公司2022年在生产过程中的原材料主要为机柜、贴片存储器、三防漆等种类",
+      "gold_page_groups": [
+        [
+          102
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 4725,
+      "stock_code": "688777",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "5c97f1a2d6cb",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "中控技术"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.6
+      }
+    },
+    {
+      "id": "CFQA-5033",
+      "question": "华润双鹤2022年上半年利润状况如何",
+      "answerable": false,
+      "filters": {
+        "company": "华润双鹤",
+        "period": "2022"
+      },
+      "reference_answer": "华润双鹤2022年归属于上市公司股 东的净利润:第一季度 +第二季度 =331971014.87 + 404665722.43=736636737.30元,归属于上市公司股 东的扣除非经常性 损益后的净利润 :第一季度 +第二季度  =317717474.58 +374188335.20=691905809.78元",
+      "gold_page_groups": [
+        [
+          9
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 5033,
+      "stock_code": "600062",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "448164a8b013",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "华润双鹤"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "华润双鹤"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-6676",
+      "question": "*ST广珠公司2022年限售股份的变动情况如何",
+      "answerable": false,
+      "filters": {
+        "company": "*ST广珠",
+        "period": "2022"
+      },
+      "reference_answer": "广东明珠公司2022年限售股份无变动情况。",
+      "gold_page_groups": [
+        [
+          118
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 6676,
+      "stock_code": "600382",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "5abd71b3b2a2",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "*ST广珠"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-8492",
+      "question": "森马服饰2022年固定资产房屋及建筑物本期减少的金额",
+      "answerable": false,
+      "filters": {
+        "company": "森马服饰",
+        "period": "2022"
+      },
+      "reference_answer": "森马服饰2022年固定资产房屋及建筑物本期减少的金额是56334070.45元",
+      "gold_page_groups": [
+        [
+          160
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 8492,
+      "stock_code": "002563",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "dc2891d87dac",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "COMPARE",
+          "reason": "compare:1c×1p",
+          "companies": [
+            "森马服饰"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "森马服饰"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "COMPARE",
+            "reason": "compare:1c×1p"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-6800",
+      "question": "五矿资本2022年委托理财途径的总体情况如何",
+      "answerable": false,
+      "filters": {
+        "company": "五矿资本",
+        "period": "2022"
+      },
+      "reference_answer": "五矿资本2022年委托理财途径包括信托产品、券商产品、其他类型。",
+      "gold_page_groups": [
+        [
+          70
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 6800,
+      "stock_code": "600390",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "3d86af2b2da8",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "五矿资本"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "五矿资本"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-3153",
+      "question": "皖仪科技2022年期初影响未分配利润的原因",
+      "answerable": false,
+      "filters": {
+        "company": "皖仪科技",
+        "period": "2022"
+      },
+      "reference_answer": "皖仪科技2022年期初影响未分配利润的原因：\n1、由于《企业会计准则》及其相关新规定进行追溯调整，影响期初未分配利润 0 元。\n2、由于会计政策变更，影响期初未分配利润 0 元。\n3、由于重大会计差错更正，影响期初未分配利润 0 元。\n4、由于同一控制导致的合并范围变更，影响期初未分配利润 0 元。\n5、其他调整合计影响期初未分配利润 0 元。",
+      "gold_page_groups": [
+        [
+          192
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 3153,
+      "stock_code": "688600",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "3a354ad5f0d8",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "皖仪科技"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "皖仪科技"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-3665",
+      "question": "凌志软件2022年将如何为投资者提供最大的利润回报？",
+      "answerable": false,
+      "filters": {
+        "company": "凌志软件",
+        "period": "2022"
+      },
+      "reference_answer": "凌志软件2022年为投资者提供最大的利润回报措施：在满足现金股利分配的条件下，基于回报投资者和分析企业价值考虑，公司可以结合实际经营情况，提出并实施股票股利分配方案。公司采用股票股利进行利润分配的，应当以给予股东合理现金分红回报和维持适当股本规模为前提，并应当考虑公司成长性、每股净资产摊薄等真实合理因素。公司现有现金分红政策保护了中小投资者的合法权益。此外开展投资者关系管理及保护的具体情况：根据《公司章程》《投资者关系管理制度》的规定，公司遵循公平、公正、公开原则，多渠道、多层次地与投资者进行沟通，有效落实投资者关系管理及保护相关事项。其他方式与投资者沟通交流情况说明：公司严格遵守和执行上市公司信息披露管理办法和公司《信息披露管理制度》的规定，按照法律、法规和公司章程的规定及时、公平地披露有关信息，保障对外信息披露工作的真实、准确、完整，保护公司、投资者、债权人和其他利益相关人的合法权益。公司不断完善投资者关系管理工作，积极接待股东来访及调研，通过电话、电子邮箱、公司网站、上证 E 互动、业绩说明会等方式与投资者进行沟通交流，回答投资者所关心的问题，同时也及时了解投资者对公司的关注重点、评价事项、改进建议等。",
+      "gold_page_groups": [
+        [
+          65
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 3665,
+      "stock_code": "688588",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "51a4bf346c62",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "凌志软件"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "凌志软件"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-6348",
+      "question": "读者传媒2022年的图书业务包括哪些内容",
+      "answerable": false,
+      "filters": {
+        "company": "读者传媒",
+        "period": "2022"
+      },
+      "reference_answer": "读者传媒2022年的图书业务主要指本版图书出版，即本公司组织编写、拥有专有出版权的图书出 版。图书业务均由各出版社自主运营，以市场调研实际结合受众需求及现有作者资源为前提，进 行选题策划与报批，出版选题经过严格审核，确保符合《出版管理条例》等国家相关法律法规之 规定。",
+      "gold_page_groups": [
+        [
+          13
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 6348,
+      "stock_code": "603999",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "fab86eef9276",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "读者传媒"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "读者传媒"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-1161",
+      "question": "2022年三江购物公司目前是否已经使用阿里操作系统？",
+      "answerable": false,
+      "filters": {
+        "company": "三江购物",
+        "period": "2022"
+      },
+      "reference_answer": "2022年三江购物公司已于2019年使用阿里操作系统。",
+      "gold_page_groups": [
+        [
+          9
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 1161,
+      "stock_code": "601116",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "d5aa90334d64",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "三江购物"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": "三江购物",
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.5,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.5
+      }
+    },
+    {
+      "id": "CFQA-1829",
+      "question": "昊海生科2022年在眼科、骨科、医美及外科领域取得了哪些行业优势",
+      "answerable": false,
+      "filters": {
+        "company": "昊海生科",
+        "period": "2022"
+      },
+      "reference_answer": "昊海生科2022年在眼科领域，本集团是国内第一大眼科粘弹剂厂商、国际知名人工晶状体及视光材料厂商。根据标点医药的报告，本集团生产的眼科粘弹剂产品在 2021 年的中国市场份额由 2020 年的 45.24%增至 50.83%，连续 15 年位居市场份额的首位。本集团是国际领先的人工晶状体厂商，已构建完整的人工晶状体产业链，拥有涵盖各主要材质、光学设计及附加功能品类的全系列人工晶状体产品组合。本集团旗下的依镜 PRL 产品，是国内市场可用于有晶体眼屈光晶体手术的两款核心产品之一，具有很好的成长前景。本集团旗下拥有“童享”、“迈儿康 myOK”、“亨泰 Hiline”三款差异化定位的角膜塑形镜产品，可以更好的帮助青少年实现近视防控与矫正。本集团下属子公司Contamac 是全球最大的独立视光材料生产商之一，为全球近 70 个国家和地区的客户提供人工晶状体及角膜塑形镜等视光产品的原材料。\n在医疗美容领域，本集团是国内知名玻尿酸生产商之一，自主研发掌握了单相交联、低温二次交联、线性无颗粒化交联以、有机交联等交联工艺，“海薇”、“姣兰”、“海魅”三款玻尿\n酸产品组合已得到市场的广泛认可，是国产注射用玻尿酸产品的领导品牌。本集团已形成覆盖玻尿酸真皮填充剂、表皮修复基因工程制剂、射频及激光设备四大品类的业务矩阵，并储备创新乳\n液涂抹型肉毒毒素产品，贯通医疗美容、生活美容以及家用美容三大应用场景，可满足终端客户针对表皮、真皮以及皮下组织的全方位医美消费需求。\n在创面护理领域，本集团是国内第二大外用人表皮生长因子生产商，生产的外用人表皮生长因子 “康合素”为国内唯一与人体天然 EGF 拥有完全相同的氨基酸数量、序列以及空间结构的\n表皮生长因子产品，亦是国际第一个获得注册的外用人表皮生长因子产品，在创面护理治疗领域疗效显著。根据标点医药的研究报告，本集团外用人表皮生长因子产品在 2021 年的中国市场份额扩大至 25.95%，稳居市场份额第 2 位。\n在骨科领域，本集团是国内第一大骨科关节腔粘弹补充剂生产商，拥有玻璃酸钠注射液和医用几丁糖（关节腔注射用）两类产品，是国内唯一拥有 2ml、2.5ml、3ml 全系列规格骨科玻璃酸\n钠注射液产品的生产企业，医用几丁糖（关节腔内注射用）产品为本集团独家品种，具有体内留存时间长、治疗效果持久等特点。根据标点医药的研究报告，2021 年，本集团骨科关节腔粘弹补\n充剂产品的中国市场份额为 45.49%，连续 8 年位居市场首位。本集团是国内第一大手术防粘连剂生产商以及主要的医用胶原蛋白海绵生产商之一。根据标点医药的研究报告，2021 年，本集团生产的手术防粘连产品的中国市场份额为 28.85% ，连续 15年稳居市场首位。",
+      "gold_page_groups": [
+        [
+          23
+        ]
+      ],
+      "label_reason": "report_withheld",
+      "upstream_id": 1829,
+      "stock_code": "688366",
+      "status_matches_label": true,
+      "gold_page_hit": null,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "insufficient_evidence",
+      "mode": "refusal",
+      "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+      "sources": [],
+      "trace": {
+        "trace_id": "a1d404e2ce78",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "昊海生科"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "REFUSE",
+        "filters": {
+          "company": [
+            "昊海生科"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "no_candidates"
+        },
+        "retrieved": [],
+        "passed_gate": 0,
+        "gate_reason": "no_supported_evidence",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 0.4,
+            "candidates": 0,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 0,
+            "of": 0,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.0,
+            "quarantined": 0
+          },
+          {
+            "step": "refused",
+            "ms": 0.0,
+            "status": "insufficient_evidence"
+          }
+        ],
+        "latency_ms": 0.4
+      }
+    },
+    {
+      "id": "CFQA-2321",
+      "question": "海天味业2022年食品制造业的毛利率",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年食品制造业的毛利率为37.11%",
+      "gold_page_groups": [
+        [
+          16
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2321,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "0efd1c7a26ca4cd260322d41",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 16,
+            "section": "正文",
+            "start": 1094,
+            "end": 1556,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 减少2.60个百分点 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 减少2.61个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： "
+          },
+          "score": 0.03200204813108039,
+          "dense_score": 0.7611532211303711,
+          "bm25_score": 15.13375265458618,
+          "coverage": 1.0,
+          "dense_rank": 3,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域"
+        }
+      ],
+      "trace": {
+        "trace_id": "862592e40ed4",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "0efd1c7a26ca4cd260322d41",
+            "dense": 0.7612,
+            "bm25": 15.1338,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "dense": 0.7673,
+            "bm25": 11.2436,
+            "coverage": 0.3333,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "dense": 0.7501,
+            "bm25": 12.8285,
+            "coverage": 0.3333,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.0,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 101.6,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 2.0,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.7,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 105.3
+      }
+    },
+    {
+      "id": "CFQA-2277",
+      "question": "海天味业2022年东部区域的营业收入",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年东部区域的营业收入为4694852453.18元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2277,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 730,
+            "end": 1204,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.03278688524590164,
+          "dense_score": 0.7698747515678406,
+          "bm25_score": 26.36478392318979,
+          "coverage": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,"
+        }
+      ],
+      "trace": {
+        "trace_id": "a50e2f391116",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "dense": 0.7699,
+            "bm25": 26.3648,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "7b634824f842e871d156369f",
+            "dense": 0.7421,
+            "bm25": 12.1523,
+            "coverage": 0.5,
+            "fused_rank": 3,
+            "rerank_score": null
+          },
+          {
+            "id": "b7af3573c834799899c2cde4",
+            "dense": 0.7216,
+            "bm25": 20.0772,
+            "coverage": 0.75,
+            "fused_rank": 4,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.1
+          },
+          {
+            "step": "retrieval",
+            "ms": 62.9,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.3,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 64.6
+      }
+    },
+    {
+      "id": "CFQA-2289",
+      "question": "海天味业2022年线下渠道的营业成本",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年线下渠道的营业成本为14259293094.51元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2289,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "5 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 389,
+            "end": 830,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.032266458495966696,
+          "dense_score": 0.7569934129714966,
+          "bm25_score": 25.4241559295776,
+          "coverage": 1.0,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14"
+        }
+      ],
+      "trace": {
+        "trace_id": "27bbbc962784",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "dense": 0.757,
+            "bm25": 25.4242,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "efac98aad23a54f4879a8b8b",
+            "dense": 0.7611,
+            "bm25": 17.3623,
+            "coverage": 0.5,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "7b634824f842e871d156369f",
+            "dense": 0.7591,
+            "bm25": 11.8675,
+            "coverage": 0.5,
+            "fused_rank": 4,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 63.6,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.2,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 65.1
+      }
+    },
+    {
+      "id": "CFQA-2297",
+      "question": "海天味业2022年线下渠道的营业收入",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年线下渠道的营业收入为22805260667.7元.",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2297,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "5 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 389,
+            "end": 830,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.032266458495966696,
+          "dense_score": 0.7532552480697632,
+          "bm25_score": 25.871605338251914,
+          "coverage": 1.0,
+          "dense_rank": 3,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,"
+        }
+      ],
+      "trace": {
+        "trace_id": "b1f526e10016",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "dense": 0.7533,
+            "bm25": 25.8716,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "efac98aad23a54f4879a8b8b",
+            "dense": 0.7779,
+            "bm25": 21.0821,
+            "coverage": 0.75,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "7b634824f842e871d156369f",
+            "dense": 0.7541,
+            "bm25": 12.1523,
+            "coverage": 0.5,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.2,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 62.0,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.4,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 63.8
+      }
+    },
+    {
+      "id": "CFQA-2341",
+      "question": "海天味业2022年调味酱的营业成本",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年调味酱的营业成本为1620613207.54元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2341,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": ".29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 16,
+            "section": "正文",
+            "start": 393,
+            "end": 842,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 减少2.60个百分点 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 减少2.61个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： "
+          },
+          "score": 0.03200204813108039,
+          "dense_score": 0.7563909292221069,
+          "bm25_score": 16.62318660035443,
+          "coverage": 1.0,
+          "dense_rank": 2,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547."
+        }
+      ],
+      "trace": {
+        "trace_id": "0710c891a04d",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7564,
+            "bm25": 16.6232,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "11aae57bbaa1ce47be1127c3",
+            "dense": 0.719,
+            "bm25": 18.4304,
+            "coverage": 1.0,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "20e1d165f8a9533c0bfaad4a",
+            "dense": 0.7845,
+            "bm25": 11.3808,
+            "coverage": 0.3333,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 66.4,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.9,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 68.6
+      }
+    },
+    {
+      "id": "CFQA-2353",
+      "question": "海天味业2022年蚝油的营业成本",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年蚝油的营业成本为2930274011.71元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2353,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": ".29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 16,
+            "section": "正文",
+            "start": 393,
+            "end": 842,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 减少2.60个百分点 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 减少2.61个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： "
+          },
+          "score": 0.0315136476426799,
+          "dense_score": 0.7240891456604004,
+          "bm25_score": 15.513149108023324,
+          "coverage": 1.0,
+          "dense_rank": 5,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547."
+        }
+      ],
+      "trace": {
+        "trace_id": "85050a74676e",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7241,
+            "bm25": 15.5131,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "79ea9a464cf940ca6d56f5f1",
+            "dense": 0.7503,
+            "bm25": 12.3914,
+            "coverage": 0.6667,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "f4692b3355bca85a66b2db52",
+            "dense": 0.7353,
+            "bm25": 11.1338,
+            "coverage": 0.3333,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 67.0,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.3,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 68.6
+      }
+    },
+    {
+      "id": "CFQA-2281",
+      "question": "海天味业2022年东部区域的营业成本",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年东部区域的营业成本为2934450916.63元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2281,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 730,
+            "end": 1204,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.03278688524590164,
+          "dense_score": 0.7632274031639099,
+          "bm25_score": 26.012224415555337,
+          "coverage": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14"
+        }
+      ],
+      "trace": {
+        "trace_id": "71560c8fbcb6",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "dense": 0.7632,
+            "bm25": 26.0122,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7195,
+            "bm25": 23.7725,
+            "coverage": 1.0,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "b7af3573c834799899c2cde4",
+            "dense": 0.7271,
+            "bm25": 19.7308,
+            "coverage": 0.75,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 64.3,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.3,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 65.9
+      }
+    },
+    {
+      "id": "CFQA-2301",
+      "question": "海天味业2022年线上渠道的营业收入",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年线上渠道的营业收入为988641811.48元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2301,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "efac98aad23a54f4879a8b8b",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n ",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 1104,
+            "end": 1426,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.03278688524590164,
+          "dense_score": 0.7839576005935669,
+          "bm25_score": 25.491609505979408,
+          "coverage": 0.8,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,"
+        }
+      ],
+      "trace": {
+        "trace_id": "d1261da65714",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "efac98aad23a54f4879a8b8b",
+            "dense": 0.784,
+            "bm25": 25.4916,
+            "coverage": 0.8,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "dense": 0.7593,
+            "bm25": 20.1789,
+            "coverage": 0.8,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "7b634824f842e871d156369f",
+            "dense": 0.7572,
+            "bm25": 12.1523,
+            "coverage": 0.4,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 0.8,
+          "missing": [
+            "年线"
+          ],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 63.4,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.3,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 65.0
+      }
+    },
+    {
+      "id": "CFQA-2285",
+      "question": "海天味业2022年东部区域的毛利率",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年东部区域的毛利率为37.5%",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2285,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 730,
+            "end": 1204,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.03278688524590164,
+          "dense_score": 0.7691469788551331,
+          "bm25_score": 24.89513144221287,
+          "coverage": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31"
+        }
+      ],
+      "trace": {
+        "trace_id": "8bef7d6cd3b4",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f7509ccd15ec8b0136b6d581",
+            "dense": 0.7691,
+            "bm25": 24.8951,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "b7af3573c834799899c2cde4",
+            "dense": 0.7169,
+            "bm25": 16.9682,
+            "coverage": 0.6667,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7083,
+            "bm25": 21.013,
+            "coverage": 1.0,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 62.0,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.5,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 63.8
+      }
+    },
+    {
+      "id": "CFQA-2265",
+      "question": "海天味业2022年所得税影响额",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年所得税影响额为55222683.75元",
+      "gold_page_groups": [
+        [
+          8
+        ],
+        [
+          190
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2265,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": false,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n153 / 191 \n \n其他 733,270.69 1,191,604.76 733,270.69 \n合计 1,462,383.37 15,569,906.12 1,462,383.37 \n其他说明： \n不适用 \n \n76、 所得税费用 \n(1). 所得税费用表 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n当期所得税费用 1,113,245,508.54 1,305,453,265.39 \n递延所得税费用 43,325,630.32 -75,200,300.10 \n汇算清缴差异调整 4,468,296.37 -80,983,475.15 \n合计 1,161,039,435.23 1,149,269,490.14 \n \n(2). 会计利润与所得税费用调整过程 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 \n利润总额 7,364,206,015.29 \n按法定/适用税率计算的所得税费用 1,841,051,503.82 \n子公司适用不同税率的影响 -587,032,190.46 \n调整以前期间所得税的影响  \n非应税收入的影响  \n不可抵扣的成本、费用和损失的影响 1,810,931.21 \n使用前期未确认递延所得税资产的可抵扣亏损的影响  \n本期未确认递延所得税资产的可抵扣暂时性差异或可抵扣亏损的影响  \n汇算清缴差异的影响 4,468,296.37 \n研发费用加计扣除的影响 -109,964,233.45 \n转回以前年度确认递延所得税资产的可抵扣亏损 6,935,015.16 \n其他 3,770,112.58 \n所得税费用 1,161,039,435.23 \n其他说明： \n□适用 √不适用  \n \n77、 其他综合收益 \n□适用 √不适用\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "e937bd56809fc8920222a91f",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": " 1,149,269,490.14 \n \n(2). 会计利润与所得税费用调整过程 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 \n利润总额 7,364,206,015.29 \n按法定/适用税率计算的所得税费用 1,841,051,503.82 \n子公司适用不同税率的影响 -587,032,190.46 \n调整以前期间所得税的影响  \n非应税收入的影响  \n不可抵扣的成本、费用和损失的影响 1,810,931.21 \n使用前期未确认递延所得税资产的可抵扣亏损的影响  \n本期未确认递延所得税资产的可抵扣暂时性差异或可抵扣亏损的影响  \n汇算清缴差异的影响 4,468,296.37 \n研发费用加计扣除的影响 -109,964,233.45 \n转回以前年度确认递延所得税资产的可抵扣亏损 6,935,015.16 \n其他 3,770,112.58 \n所得税费用 1,161,039,435.23 \n其他说明： \n□适用 √不适用  \n \n77、 其他综合收益 \n□适用 √不适用  \n \n \n ",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 153,
+            "section": "正文",
+            "start": 386,
+            "end": 845,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n153 / 191 \n \n其他 733,270.69 1,191,604.76 733,270.69 \n合计 1,462,383.37 15,569,906.12 1,462,383.37 \n其他说明： \n不适用 \n \n76、 所得税费用 \n(1). 所得税费用表 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n当期所得税费用 1,113,245,508.54 1,305,453,265.39 \n递延所得税费用 43,325,630.32 -75,200,300.10 \n汇算清缴差异调整 4,468,296.37 -80,983,475.15 \n合计 1,161,039,435.23 1,149,269,490.14 \n \n(2). 会计利润与所得税费用调整过程 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 \n利润总额 7,364,206,015.29 \n按法定/适用税率计算的所得税费用 1,841,051,503.82 \n子公司适用不同税率的影响 -587,032,190.46 \n调整以前期间所得税的影响  \n非应税收入的影响  \n不可抵扣的成本、费用和损失的影响 1,810,931.21 \n使用前期未确认递延所得税资产的可抵扣亏损的影响  \n本期未确认递延所得税资产的可抵扣暂时性差异或可抵扣亏损的影响  \n汇算清缴差异的影响 4,468,296.37 \n研发费用加计扣除的影响 -109,964,233.45 \n转回以前年度确认递延所得税资产的可抵扣亏损 6,935,015.16 \n其他 3,770,112.58 \n所得税费用 1,161,039,435.23 \n其他说明： \n□适用 √不适用  \n \n77、 其他综合收益 \n□适用 √不适用  \n \n \n "
+          },
+          "score": 0.03252247488101534,
+          "dense_score": 0.780921995639801,
+          "bm25_score": 17.30640693016681,
+          "coverage": 1.0,
+          "dense_rank": 2,
+          "bm25_rank": 1,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n153 / 191 \n \n其他 733,270.69 1,191,604.76 733,270.69 \n合计 1,462,383.37 15,569,906.12 1,462,383.37 \n其他说明： \n不适用 \n \n76、 所得税费用 \n(1). 所得税费用表 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n当期所得税费用 1,113,245,508.54 1,305,453,265.39 \n递延所得税费用 43,325,630.32 -75,200,300.10 \n汇算清缴差异调整 4,468,296.37 -80,983,475.15 \n合计 1,161,039,435.23 1,149,269,490.14 \n \n(2). 会计利润与所得税费用调整过程 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 \n利润总额 7,364,206,015.29 \n按法定/适用税率计算的所得税费用 1,841,051,503.82 \n子公司适用不同税率的影响 -587,032,190.46 \n调整以前期间所得税的影响  \n非应税收入的影响  \n不可抵扣的成本、费用和损失的影响 1,810,931.21 \n使用前期未确认递延所得税资产的可抵扣亏损的影响  \n本期未确认递延所得税资产的可抵扣暂时性差异或可抵扣亏损的影响  \n汇算清缴差异的影响 4,468,296.37 \n研发费用加计扣除的影响 -109,964,233.45 \n转回以前年度确认递延所得税资产的可抵扣亏损 6,935,015.16 \n其他 3,770,112.58 \n所得税费用 1,161,039,435.23 \n其他说明： \n□适用 √不适用  \n \n77、 其他综合收益 \n□适用 √不适用"
+        }
+      ],
+      "trace": {
+        "trace_id": "3a5a959a5e65",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "e937bd56809fc8920222a91f",
+            "dense": 0.7809,
+            "bm25": 17.3064,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "ef2932899e0190dc3bcb9622",
+            "dense": 0.7997,
+            "bm25": 13.9561,
+            "coverage": 1.0,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "b35b6cd8a92fb700484952e7",
+            "dense": 0.7702,
+            "bm25": 14.389,
+            "coverage": 0.6667,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 67.8,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.1,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 0.1,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 68.1
+      }
+    },
+    {
+      "id": "CFQA-2273",
+      "question": "海天味业2022年权益性投资工具的公允价值",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年权益性投资工具的公允价值当期变动为0元，  对当期利润的影响金额为0元",
+      "gold_page_groups": [
+        [
+          9
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2273,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": false,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n贷款及应付款项的利息支出 12,379,926.82 4,582,073.30 \n租赁负债的利息支出 2,115,691.79 4,082,874.60 \n存款及应收款项的利息收入 -750,174,305.03 -605,483,973.63 \n净汇兑收益 / (亏损) -3,767,094.66 5,456,405.46 \n银行手续费支出 7,266,710.02 7,145,253.84 \n合计 -732,179,071.06 -584,217,366.43 \n其他说明： \n不适用 \n \n67、 其他收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n与资产相关的政府补助 53,655,208.45 28,538,624.55 \n与收益相关的政府补助 90,528,493.97 114,983,970.72 \n合计 144,183,702.42 143,522,595.27 \n其他说明： \n \n补助项目 2022年 与资产/收益相关 \n企业转型升级引导资金 45,940,000.00 收益相关 \n2022年高新技术企业研发费用后补助资金 4,456,281.00 收益相关 \n企业产业引导资金 3,180,000.00 收益相关 \n递延收益摊销 65,230,403.48 收益 / 资产相关 \n其他 25,377,017.94 收益 / 资产相关 \n合计 144,183,702.42   \n \n68、 投资收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n权益法核算的长期股权投资收益   \n处置长期股权投资产生的投资收益   \n交易性金融资产在持有期间的投资收益   \n其他权益工具投资在持有期间取得的股利收入   \n债权投资在持有期间取得的利息收入   \n其他债权投资在持有期间取得的利息收入   \n处置交易性金融资产取得的投资收益 13,111,715.72 39,427,027.52 \n处置其他权益工具投资取得的投资收益\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "c02d08f8f1bb6ba831fe17b8",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "法核算的长期股权投资收益   \n处置长期股权投资产生的投资收益   \n交易性金融资产在持有期间的投资收益   \n其他权益工具投资在持有期间取得的股利收入   \n债权投资在持有期间取得的利息收入   \n其他债权投资在持有期间取得的利息收入   \n处置交易性金融资产取得的投资收益 13,111,715.72 39,427,027.52 \n处置其他权益工具投资取得的投资收益   ",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 150,
+            "section": "正文",
+            "start": 797,
+            "end": 985,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n150 / 191 \n \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n贷款及应付款项的利息支出 12,379,926.82 4,582,073.30 \n租赁负债的利息支出 2,115,691.79 4,082,874.60 \n存款及应收款项的利息收入 -750,174,305.03 -605,483,973.63 \n净汇兑收益 / (亏损) -3,767,094.66 5,456,405.46 \n银行手续费支出 7,266,710.02 7,145,253.84 \n合计 -732,179,071.06 -584,217,366.43 \n其他说明： \n不适用 \n \n67、 其他收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n与资产相关的政府补助 53,655,208.45 28,538,624.55 \n与收益相关的政府补助 90,528,493.97 114,983,970.72 \n合计 144,183,702.42 143,522,595.27 \n其他说明： \n \n补助项目 2022年 与资产/收益相关 \n企业转型升级引导资金 45,940,000.00 收益相关 \n2022年高新技术企业研发费用后补助资金 4,456,281.00 收益相关 \n企业产业引导资金 3,180,000.00 收益相关 \n递延收益摊销 65,230,403.48 收益 / 资产相关 \n其他 25,377,017.94 收益 / 资产相关 \n合计 144,183,702.42   \n \n68、 投资收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n权益法核算的长期股权投资收益   \n处置长期股权投资产生的投资收益   \n交易性金融资产在持有期间的投资收益   \n其他权益工具投资在持有期间取得的股利收入   \n债权投资在持有期间取得的利息收入   \n其他债权投资在持有期间取得的利息收入   \n处置交易性金融资产取得的投资收益 13,111,715.72 39,427,027.52 \n处置其他权益工具投资取得的投资收益   "
+          },
+          "score": 0.032018442622950824,
+          "dense_score": 0.7598097324371338,
+          "bm25_score": 22.2740787548218,
+          "coverage": 0.6666666666666666,
+          "dense_rank": 1,
+          "bm25_rank": 4,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n贷款及应付款项的利息支出 12,379,926.82 4,582,073.30 \n租赁负债的利息支出 2,115,691.79 4,082,874.60 \n存款及应收款项的利息收入 -750,174,305.03 -605,483,973.63 \n净汇兑收益 / (亏损) -3,767,094.66 5,456,405.46 \n银行手续费支出 7,266,710.02 7,145,253.84 \n合计 -732,179,071.06 -584,217,366.43 \n其他说明： \n不适用 \n \n67、 其他收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n与资产相关的政府补助 53,655,208.45 28,538,624.55 \n与收益相关的政府补助 90,528,493.97 114,983,970.72 \n合计 144,183,702.42 143,522,595.27 \n其他说明： \n \n补助项目 2022年 与资产/收益相关 \n企业转型升级引导资金 45,940,000.00 收益相关 \n2022年高新技术企业研发费用后补助资金 4,456,281.00 收益相关 \n企业产业引导资金 3,180,000.00 收益相关 \n递延收益摊销 65,230,403.48 收益 / 资产相关 \n其他 25,377,017.94 收益 / 资产相关 \n合计 144,183,702.42   \n \n68、 投资收益 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n权益法核算的长期股权投资收益   \n处置长期股权投资产生的投资收益   \n交易性金融资产在持有期间的投资收益   \n其他权益工具投资在持有期间取得的股利收入   \n债权投资在持有期间取得的利息收入   \n其他债权投资在持有期间取得的利息收入   \n处置交易性金融资产取得的投资收益 13,111,715.72 39,427,027.52 \n处置其他权益工具投资取得的投资收益"
+        }
+      ],
+      "trace": {
+        "trace_id": "cdb1ea90ad2e",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "c02d08f8f1bb6ba831fe17b8",
+            "dense": 0.7598,
+            "bm25": 22.2741,
+            "coverage": 0.6667,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "08c3264bc8a04ed9bfaa00ac",
+            "dense": 0.7309,
+            "bm25": 27.0774,
+            "coverage": 1.0,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "3c3fbb3c66d948c95f6449e1",
+            "dense": 0.7317,
+            "bm25": 22.3537,
+            "coverage": 0.6667,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 0.667,
+          "missing": [
+            "价值",
+            "公允"
+          ],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 64.2,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.1,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.0,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 65.4
+      }
+    },
+    {
+      "id": "CFQA-2325",
+      "question": "海天味业2022年酱油的营业收入",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年酱油的营业收入为13861182323.73元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ],
+        [
+          148
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2325,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "6ca68cf3e42bb6412ec21d90",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： ",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 16,
+            "section": "正文",
+            "start": 1456,
+            "end": 1658,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 减少2.60个百分点 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 减少2.61个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： "
+          },
+          "score": 0.03125763125763126,
+          "dense_score": 0.7289170622825623,
+          "bm25_score": 15.380571106437696,
+          "coverage": 1.0,
+          "dense_rank": 5,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少"
+        }
+      ],
+      "trace": {
+        "trace_id": "9dab9a9032ee",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "6ca68cf3e42bb6412ec21d90",
+            "dense": 0.7289,
+            "bm25": 15.3806,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "ef22e235ae5d825ac0108a90",
+            "dense": 0.7405,
+            "bm25": 13.429,
+            "coverage": 0.6667,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7308,
+            "bm25": 12.6008,
+            "coverage": 0.6667,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 66.8,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.7,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 68.8
+      }
+    },
+    {
+      "id": "CFQA-2337",
+      "question": "海天味业2022年调味酱的营业收入",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年调味酱的营业收入为2584008717.63元",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2337,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": ".29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 16,
+            "section": "正文",
+            "start": 393,
+            "end": 842,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少3.03个百分点 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 减少2.60个百分点 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 减少2.61个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 减少2.39个百分点 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 减少8.50个百分点 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分行业、分产品、分地区、分销售模式情况的说明 \n（1）分行业 \n报告期内，公司食品制造业实现营业收入237.94亿，同比增长0.84%。 毛利率同比下降 2.67\n个百分点，主要是报告期内材料采购成本上升所致。 \n（2）分产品 \n报告期内，公司围绕消费需求，加快推进科技成果创新转化、营销转型等工作，产品力及销\n售力得到持续提升，巩固了存量品类的领先地位，也推动了新品类、细分品类的提速发展。公司\n酱油、调味酱、蚝油、其他品类分别实现营收138.61亿、25.84亿、44.17亿、29.32亿。 \n（3）分地区： "
+          },
+          "score": 0.03149801587301587,
+          "dense_score": 0.7485067844390869,
+          "bm25_score": 16.97218495136252,
+          "coverage": 1.0,
+          "dense_rank": 4,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "佛山市海天调味食品股份有限公司 2022 年年度报告 \n16 / 191 \n \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位:元  币种:人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n食品制造业 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 减少2.67个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 减少2.62个百分点 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 减少2.24个百分点 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 减少0.96个百分点 \n其他 2,932,176,836.96 2,135,132,161.07 27.18 32.61 39.20 减少3.45个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 \n毛利\n率（%） \n营业收入比\n上年增减（%） \n营业成本比\n上年增减 （%） \n毛利率比上年增减\n（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 减少2.30个百分点 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 减少2.74个百分点 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 减少"
+        }
+      ],
+      "trace": {
+        "trace_id": "6757841e5fb1",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "f8aa85f96d0b3e1f6df61f62",
+            "dense": 0.7485,
+            "bm25": 16.9722,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "6ca68cf3e42bb6412ec21d90",
+            "dense": 0.7349,
+            "bm25": 16.7082,
+            "coverage": 1.0,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "0889e5e9a8c4c41ff340a1a8",
+            "dense": 0.7239,
+            "bm25": 18.0532,
+            "coverage": 1.0,
+            "fused_rank": 4,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 67.2,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.4,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 68.9
+      }
+    },
+    {
+      "id": "CFQA-2261",
+      "question": "海天味业2022年少数股东权益影响额",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年少数股东权益影响额为4487022.45元",
+      "gold_page_groups": [
+        [
+          8
+        ],
+        [
+          190
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2261,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n73.38  171,883,976.42 2,411,459,060.49 \n季度数据与已披露定期报告数据差异说明 \n□适用  √不适用  \n \n十、 非经常性损益项目和金额 \n√适用 □不适用  \n单位:元  币种:人民币 \n非经常性损益项目 2022年金额 附注（如适用） 2021年金额 2020年金额 \n非流动资产处置损益 1,190,223.85       1,185,218.28 -4,856,278.40 \n计入当期损益的政府补助，但与公司正常经营\n业务密切相关，符合国家政策规定、按照一定\n标准定额或定量持续享受的政府补助除外 \n144,183,702.42       143,522,595.27 122,379,388.50 \n除同公司正常经营业务相关的有效套期保值\n业务外， 持有交易性金融资产、 衍生金融资产、\n交易性金融负债、衍生金融负债产生的公允价\n值变动损益，以及处置交易性金融资产、衍生\n金融资产、交易性金融负债、衍生金融负债和\n其他债权投资取得的投资收益 \n134,371,757.35       167,631,810.36 174,713,056.45 \n除上述各项之外的其他营业外收入和支出 11,925,091.07       320,719.29 -1,446,950.20 \n减：所得税影响额 55,222,683.75       70,624,913.41 63,891,062.28 \n少数股东权益影响额（税后） 4,487,022.45       1,130,474.63 1,247,474.90 \n合计 231,961,068.49       240,904,955.16 225,650,679.17 \n \n对公司根据《公开发行证券的公司信息披露解释性公告第1 号——非经常性损益》定义界定\n的非经常性损益项目，以及把《公开发行证券的公司信息披露解释性公告第1 号——非经常性损\n益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。 \n□适用 √不适用  \n十一、 采用公允价值计量的项目 \n√适用 □不适用\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "ef2932899e0190dc3bcb9622",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "规定、按照一定\n标准定额或定量持续享受的政府补助除外 \n144,183,702.42       143,522,595.27 122,379,388.50 \n除同公司正常经营业务相关的有效套期保值\n业务外， 持有交易性金融资产、 衍生金融资产、\n交易性金融负债、衍生金融负债产生的公允价\n值变动损益，以及处置交易性金融资产、衍生\n金融资产、交易性金融负债、衍生金融负债和\n其他债权投资取得的投资收益 \n134,371,757.35       167,631,810.36 174,713,056.45 \n除上述各项之外的其他营业外收入和支出 11,925,091.07       320,719.29 -1,446,950.20 \n减：所得税影响额 55,222,683.75       70,624,913.41 63,891,062.28 \n少数股东权益影响额（税后） 4,487,022.45       1,130,474.63 1,247,474.90 \n合计 231,961,068.49       240,904,955.16 225,650,679.17 \n \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 8,
+            "section": "正文",
+            "start": 727,
+            "end": 1221,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n8 / 191 \n \n九、 2022年分季度主要财务数据 \n单位：元  币种：人民币 \n \n第一季度 \n（1-3月份） \n第二季度 \n（4-6月份） \n第三季度 \n（7-9月份） \n第四季度 \n（10-12月份） \n营业收入 7,209,680,841.70 6,322,472,000.97  5,562,145,426.53 6,515,353,274.09 \n归属于上市公司股东的净利润 1,829,044,728.66 1,564,275,354.61  1,273,777,239.48 1,530,619,621.03 \n归属于上市公司股东的扣除非\n经常性损益后的净利润 \n1,791,395,849.71 1,501,609,984.34  1,204,047,995.29 1,468,702,045.95 \n经营活动产生的现金流量净额 -1,082,217,188.57 2,329,188,473.38  171,883,976.42 2,411,459,060.49 \n季度数据与已披露定期报告数据差异说明 \n□适用  √不适用  \n \n十、 非经常性损益项目和金额 \n√适用 □不适用  \n单位:元  币种:人民币 \n非经常性损益项目 2022年金额 附注（如适用） 2021年金额 2020年金额 \n非流动资产处置损益 1,190,223.85       1,185,218.28 -4,856,278.40 \n计入当期损益的政府补助，但与公司正常经营\n业务密切相关，符合国家政策规定、按照一定\n标准定额或定量持续享受的政府补助除外 \n144,183,702.42       143,522,595.27 122,379,388.50 \n除同公司正常经营业务相关的有效套期保值\n业务外， 持有交易性金融资产、 衍生金融资产、\n交易性金融负债、衍生金融负债产生的公允价\n值变动损益，以及处置交易性金融资产、衍生\n金融资产、交易性金融负债、衍生金融负债和\n其他债权投资取得的投资收益 \n134,371,757.35       167,631,810.36 174,713,056.45 \n除上述各项之外的其他营业外收入和支出 11,925,091.07       320,719.29 -1,446,950.20 \n减：所得税影响额 55,222,683.75       70,624,913.41 63,891,062.28 \n少数股东权益影响额（税后） 4,487,022.45       1,130,474.63 1,247,474.90 \n合计 231,961,068.49       240,904,955.16 225,650,679.17 \n \n对公司根据《公开发行证券的公司信息披露解释性公告第1 号——非经常性损益》定义界定\n的非经常性损益项目，以及把《公开发行证券的公司信息披露解释性公告第1 号——非经常性损\n益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。 \n□适用 √不适用  \n十一、 采用公允价值计量的项目 \n√适用 □不适用  "
+          },
+          "score": 0.032266458495966696,
+          "dense_score": 0.7824801802635193,
+          "bm25_score": 17.838130380891727,
+          "coverage": 1.0,
+          "dense_rank": 1,
+          "bm25_rank": 3,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": "73.38  171,883,976.42 2,411,459,060.49 \n季度数据与已披露定期报告数据差异说明 \n□适用  √不适用  \n \n十、 非经常性损益项目和金额 \n√适用 □不适用  \n单位:元  币种:人民币 \n非经常性损益项目 2022年金额 附注（如适用） 2021年金额 2020年金额 \n非流动资产处置损益 1,190,223.85       1,185,218.28 -4,856,278.40 \n计入当期损益的政府补助，但与公司正常经营\n业务密切相关，符合国家政策规定、按照一定\n标准定额或定量持续享受的政府补助除外 \n144,183,702.42       143,522,595.27 122,379,388.50 \n除同公司正常经营业务相关的有效套期保值\n业务外， 持有交易性金融资产、 衍生金融资产、\n交易性金融负债、衍生金融负债产生的公允价\n值变动损益，以及处置交易性金融资产、衍生\n金融资产、交易性金融负债、衍生金融负债和\n其他债权投资取得的投资收益 \n134,371,757.35       167,631,810.36 174,713,056.45 \n除上述各项之外的其他营业外收入和支出 11,925,091.07       320,719.29 -1,446,950.20 \n减：所得税影响额 55,222,683.75       70,624,913.41 63,891,062.28 \n少数股东权益影响额（税后） 4,487,022.45       1,130,474.63 1,247,474.90 \n合计 231,961,068.49       240,904,955.16 225,650,679.17 \n \n对公司根据《公开发行证券的公司信息披露解释性公告第1 号——非经常性损益》定义界定\n的非经常性损益项目，以及把《公开发行证券的公司信息披露解释性公告第1 号——非经常性损\n益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。 \n□适用 √不适用  \n十一、 采用公允价值计量的项目 \n√适用 □不适用"
+        }
+      ],
+      "trace": {
+        "trace_id": "a85b12f066a5",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "ef2932899e0190dc3bcb9622",
+            "dense": 0.7825,
+            "bm25": 17.8381,
+            "coverage": 1.0,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "c63d275967cc91a773c8b33b",
+            "dense": 0.7507,
+            "bm25": 14.7845,
+            "coverage": 0.5,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "85fd1bc24e706782221ea568",
+            "dense": 0.7444,
+            "bm25": 16.7848,
+            "coverage": 1.0,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 1.0,
+          "missing": [],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 72.3,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.1,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 73.7
+      }
+    },
+    {
+      "id": "CFQA-2309",
+      "question": "海天味业2022年线上渠道的毛利率",
+      "answerable": true,
+      "filters": {
+        "company": "海天味业",
+        "period": "2022"
+      },
+      "reference_answer": "海天味业2022年线上渠道的毛利率为28.81%",
+      "gold_page_groups": [
+        [
+          16
+        ],
+        [
+          24
+        ]
+      ],
+      "label_reason": "report_available_with_upstream_gold_pages",
+      "upstream_id": 2309,
+      "stock_code": "603288",
+      "status_matches_label": true,
+      "gold_page_hit": true,
+      "manual_answer_correct": null,
+      "manual_unit_period_correct": null,
+      "answer": "根据已入库报告，以下原文可供核对（保留原报告单位与口径）：\n\n[1] 海天味业 · 2022 · 正文\n.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+      "status": "answered",
+      "mode": "extractive",
+      "reason": "检索证据通过相关性门控",
+      "sources": [
+        {
+          "chunk": {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "doc_id": "user_50d3e2e0c03e90059866",
+            "title": "海天味业2022年年度报告全文",
+            "text": "5 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n",
+            "company": "海天味业",
+            "period": "2022",
+            "doc_type": "年报",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF",
+            "source_file": "user_50d3e2e0c03e90059866.pdf",
+            "page": 24,
+            "section": "正文",
+            "start": 389,
+            "end": 830,
+            "parent_text": "                                             佛山市海天调味食品股份有限公司 2022 年年度报告 \n24 / 191 \n \n食品行业经营性信息分析 \n1 报告期内主营业务构成情况 \n√适用 □不适用  \n单位：元  币种：人民币 \n报告期内主营业务按产品分项分 \n产品分项 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n酱油 13,861,182,323.73 8,277,124,315.29 40.29 -2.30 2.19 -2.62 \n调味酱 2,584,008,717.63 1,620,613,207.54 37.28 -3.07 0.51 -2.24 \n蚝油 4,416,534,600.86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n \n2 报告期内线上销售渠道的盈利情况 \n√适用 □不适用  \n单位：万元  币种：人民币 \n销售渠道 \n本年度 上年度 \n营业收入 营业收入占比（%） 毛利率 （%） 营业收入 营业收入占比（%） 毛利率 （%） \n线上销售 98,864.18 4.16 28.81 70,423.10 2.98 37.31 \n \n "
+          },
+          "score": 0.03252247488101534,
+          "dense_score": 0.7812627553939819,
+          "bm25_score": 18.810160375250184,
+          "coverage": 0.75,
+          "dense_rank": 1,
+          "bm25_rank": 2,
+          "fused_rank": 1,
+          "rerank_score": null,
+          "citation": 1,
+          "excerpt": ".86 2,930,274,011.71 33.65 -2.54 -1.11 -0.96 \n小计 20,861,725,642.22 12,828,011,534.54 38.51 -2.45 1.21 -2.22 \n报告期内主营业务按销售模式分 \n销售模式 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n线下渠道 22,805,260,667.70 14,259,293,094.51 37.47 -0.38 3.57 -2.39 \n线上渠道 988,641,811.48 703,850,601.10 28.81 40.39 59.42 -8.50 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n报告期内主营业务按地区分部分 \n地区分部 营业收入 营业成本 \n毛利率\n（%） \n营业收入比上\n年增减（%） \n营业成本比上\n年增减（%） \n毛利率比上年\n增减（%） \n东部区域 4,694,852,453.18 2,934,450,916.63 37.50 -2.55 1.18 -2.30 \n南部区域 4,599,430,917.62 2,862,643,569.67 37.76 2.89 7.63 -2.74 \n中部区域 5,270,030,390.15 3,310,775,470.00 37.18 -0.73 4.31 -3.03 \n北部区域 6,223,005,547.99 3,940,927,038.64 36.67 2.76 7.16 -2.60 \n西部区域 3,006,583,170.24 1,914,346,700.67 36.33 2.14 6.51 -2.61 \n小计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67 \n合计 23,793,902,479.18 14,963,143,695.61 37.11 0.84 5.31 -2.67"
+        }
+      ],
+      "trace": {
+        "trace_id": "746281758aec",
+        "retrieval_strategy": "hybrid",
+        "fusion": "rrf",
+        "diversify": true,
+        "gate": true,
+        "route": {
+          "strategy": "FILTER",
+          "reason": "explicit_filter",
+          "companies": [
+            "海天味业"
+          ],
+          "periods": [
+            "2022"
+          ],
+          "glossary": []
+        },
+        "strategy": "FILTER",
+        "filters": {
+          "company": [
+            "海天味业"
+          ],
+          "period": [
+            "2022"
+          ]
+        },
+        "rerank": {
+          "enabled": false,
+          "reason": "not_configured"
+        },
+        "retrieved": [
+          {
+            "id": "3d54f93a828f05a3ffd6274a",
+            "dense": 0.7813,
+            "bm25": 18.8102,
+            "coverage": 0.75,
+            "fused_rank": 1,
+            "rerank_score": null
+          },
+          {
+            "id": "efac98aad23a54f4879a8b8b",
+            "dense": 0.7784,
+            "bm25": 23.3993,
+            "coverage": 0.75,
+            "fused_rank": 2,
+            "rerank_score": null
+          },
+          {
+            "id": "0efd1c7a26ca4cd260322d41",
+            "dense": 0.758,
+            "bm25": 16.3165,
+            "coverage": 0.75,
+            "fused_rank": 3,
+            "rerank_score": null
+          }
+        ],
+        "passed_gate": 1,
+        "sufficiency": {
+          "sufficient": true,
+          "coverage": 0.75,
+          "missing": [
+            "年线"
+          ],
+          "anchor_missing": false
+        },
+        "gate_reason": "passed",
+        "steps": [
+          {
+            "step": "route",
+            "ms": 0.1,
+            "strategy": "FILTER",
+            "reason": "explicit_filter"
+          },
+          {
+            "step": "input_guardrails",
+            "ms": 0.0
+          },
+          {
+            "step": "retrieval",
+            "ms": 64.6,
+            "candidates": 3,
+            "rerank": false
+          },
+          {
+            "step": "gate",
+            "ms": 0.0,
+            "passed": 1,
+            "of": 3,
+            "enabled": true
+          },
+          {
+            "step": "document_guardrails",
+            "ms": 0.2,
+            "quarantined": 0
+          },
+          {
+            "step": "coverage_check",
+            "ms": 0.0,
+            "companies": [
+              "海天味业"
+            ],
+            "periods": [
+              "2022"
+            ]
+          },
+          {
+            "step": "generation",
+            "ms": 1.4,
+            "mode": "extractive",
+            "sufficient": true,
+            "conversation": false
+          }
+        ],
+        "latency_ms": 66.3
+      }
+    }
+  ]
 }

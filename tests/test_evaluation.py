@@ -108,3 +108,50 @@ def test_rerank_decision_requires_comparable_complete_runs():
     treatment["requests"] = 99
     with pytest.raises(ValueError, match="100"):
         decide(e7, baseline, treatment)
+
+
+def test_cfqa_sampling_preserves_external_text_and_is_order_independent():
+    prepare = script("prepare_cfqa")
+    rows = json.loads((prepare.EXTERNAL / "split_by_year_test.json").read_text(encoding="utf-8"))
+    selected = prepare.sample(rows)
+    assert selected == prepare.sample(list(reversed(rows)))
+    assert len(selected) == 30 and sum(r["answerable"] for r in selected) == 15
+    upstream = {r["id"]: r for r in rows}
+    for case in selected:
+        original = upstream[case["upstream_id"]]
+        assert case["question"] == original["问题"]
+        assert case["reference_answer"] == original["答案"]
+        assert case["answerable"] == (case["filters"]["company"] == "海天味业")
+    assert len({r["stock_code"] for r in selected if not r["answerable"]}) == 15
+
+
+def test_external_protocol_rejects_wrong_frozen_hash_and_paths():
+    external = script("evaluate_blind").external_settings
+    cases = [{"answerable": True}, {"answerable": False}]
+    manifest = {"dataset_kind": "public_external_holdout", "dataset_sha256": "frozen", "positive": 1,
+                "questions": 2, "corpus_dir": "data/benchmarks/cfqa/corpus", "index_dir": "data/benchmarks/cfqa/index"}
+    assert external(manifest, cases, "frozen").corpus_dir.name == "corpus"
+    with pytest.raises(ValueError, match="摘要"):
+        external(manifest, cases, "changed")
+    manifest["corpus_dir"] = "../../outside"
+    with pytest.raises(ValueError, match="项目内"):
+        external(manifest, cases, "frozen")
+
+
+def test_external_gold_page_metric_uses_returned_citations():
+    from types import SimpleNamespace
+
+    from invest_rag.core.models import Answer
+
+    evaluate = script("evaluate_blind").evaluate
+    cases = [{"id": "positive", "question": "有证据", "answerable": True, "gold_page_groups": [[16], [24]]},
+             {"id": "negative", "question": "无报告", "answerable": False}]
+
+    def ask(question, filters, enable_llm):
+        if question == "有证据":
+            return Answer(question, "原文", "answered", "extractive", "通过", [{"chunk": {"page": 24}}])
+        return Answer(question, "缺证", "insufficient_evidence", "refusal", "缺报告")
+
+    result = evaluate(SimpleNamespace(ask=ask), cases)
+    assert result["positive_gold_page_hit_rate"] == 1
+    assert result["status_accuracy"] == 1 and result["answer_correctness"] is None

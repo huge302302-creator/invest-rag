@@ -233,6 +233,13 @@ def baseline_lines():
                   f"无证据题回答率 {pct(blind['unsupported_answer_rate'])}，"
                   f"可答题误拒答率 {pct(blind['false_refusal_rate'])}。",
                   "状态标签指标不等于答案正确率，原始回答与人工核验空项保留在reports/blind_v1.json。"]
+        if blind.get("dataset_kind") == "public_external_holdout":
+            provenance = blind["provenance"]
+            lines += [f"来源 {provenance['repository']}，固定提交 `{provenance['commit']}`，许可 {provenance['license']}。",
+                      f"评测使用独立索引，包含{provenance['report']['company']}{provenance['report']['period']}年报全文"
+                      f"{provenance['report']['pages']}页。正例{provenance['positive']}题，缺报告负例{provenance['negative']}题。",
+                      f"有证据正例的返回引用命中任一上游参考页比例 {pct(blind['positive_gold_page_hit_rate'])}。",
+                      provenance["independence"], provenance["limitations"]]
     else:
         lines += ["待独立出题人提供30道题和可答/不可答标注，尚无盲测结果。"
                   "程序生成的问题不可计为他人独立盲测；当前状态详见reports/blind_v1.json。",
