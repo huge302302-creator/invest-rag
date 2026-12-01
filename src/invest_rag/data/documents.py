@@ -5,10 +5,13 @@ import re
 from pathlib import Path
 
 import yaml
-from pypdf import PdfReader
+from langchain_core.documents import Document
+from langchain_text_splitters import TextSplitter
 
 from invest_rag.core.models import Chunk
 from invest_rag.data.manifest import REQUIRED, digest, validate_metadata
+
+from .loaders import load_pdf_pages
 
 
 def read_document(path: Path):
@@ -26,7 +29,7 @@ def read_document(path: Path):
         pages = [(meta.get("page"), body)]
     elif path.suffix.lower() == ".pdf":
         meta = json.loads(path.with_suffix(".pdf.json").read_text(encoding="utf-8"))
-        pages = [(i + 1, p.extract_text() or "") for i, p in enumerate(PdfReader(path).pages)]
+        pages = load_pdf_pages(path)
         if sum(len(t.strip()) for _, t in pages) < 80:
             raise ValueError(f"PDF 无有效文本层，不支持扫描件：{path.name}")
     else:
@@ -57,8 +60,26 @@ def split_text(text: str, size: int, overlap: int):
             pos = max(pos + 1, end - overlap)
 
 
+class SourceTextSplitter(TextSplitter):
+    """使用已验证的标题与自然边界规则，显式携带偏移而非事后查找。"""
+
+    def split_text(self, text):
+        return [text[start:end] for start, end, _ in split_text(text, self._chunk_size, self._chunk_overlap)]
+
+    def split_documents(self, documents):
+        result = []
+        for document in documents:
+            for start, end, section in split_text(document.page_content, self._chunk_size, self._chunk_overlap):
+                result.append(Document(
+                    page_content=document.page_content[start:end],
+                    metadata={**document.metadata, "start": start, "end": end, "section": section},
+                ))
+        return result
+
+
 def load_chunks(directory: Path, size=500, overlap=100) -> list[Chunk]:
     chunks, document_ids = [], set()
+    splitter = SourceTextSplitter(chunk_size=size, chunk_overlap=overlap, strip_whitespace=False)
     paths = sorted(p for p in directory.rglob("*") if p.suffix.lower() in {".md", ".txt", ".pdf"})
     for path in paths:
         meta, pages = read_document(path)
@@ -66,8 +87,9 @@ def load_chunks(directory: Path, size=500, overlap=100) -> list[Chunk]:
             raise ValueError(f"重复 doc_id：{meta['doc_id']}")
         document_ids.add(meta["doc_id"])
         for page, text in pages:
-            for start, end, section in split_text(text, size, overlap):
-                content = text[start:end]
+            for document in splitter.split_documents([Document(page_content=text)]):
+                start, end, section = (document.metadata[k] for k in ("start", "end", "section"))
+                content = document.page_content
                 chunk_id = digest(f"{meta['doc_id']}:{page}:{start}:{end}:{content}")[:24]
                 chunks.append(
                     Chunk(
