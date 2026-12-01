@@ -11,13 +11,23 @@ from invest_rag.interfaces.schemas import AnswerResponse
 from invest_rag.retrieval.rerank import resolve_reranker
 
 
-def load_service(settings=None):
-    settings = settings or replace(Settings(),
+def runtime_settings():
+    return replace(Settings(),
         web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true",
         agent_enabled=os.getenv("RAG_ENABLE_AGENT_LOOP", "false").lower() == "true",
+        agent_mode=os.getenv("RAG_AGENT_MODE", "strict"),
         agent_max_retrievals=int(os.getenv("RAG_AGENT_MAX_RETRIEVALS", "2")),
         agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
-        agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120")))
+        agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120")),
+        multi_max_tools=int(os.getenv("RAG_MULTI_MAX_TOOLS", "8")),
+        multi_warn_tools=int(os.getenv("RAG_MULTI_WARN_TOOLS", "6")),
+        multi_max_retrievals=int(os.getenv("RAG_MULTI_MAX_RETRIEVALS", "8")),
+        multi_max_tokens=int(os.getenv("RAG_MULTI_MAX_TOKENS", "131072")),
+        multi_max_seconds=float(os.getenv("RAG_MULTI_MAX_SECONDS", "240")))
+
+
+def load_service(settings=None):
+    settings = settings or runtime_settings()
     encoder = BGEEncoder(settings.model, settings.cache_dir)
     return RAGService(IndexStore.load(settings, encoder), encoder, settings, resolve_reranker(settings))
 
@@ -46,6 +56,7 @@ def main():
     ask.add_argument("--llm", action="store_true", help="显式启用 API 证据压缩，可能产生 API 费用")
     ask.add_argument("--web", action="store_true", help="固定规则检索巨潮年报全文，联网内容先过护栏")
     ask.add_argument("--agent", action="store_true", help="显式启用S4一次网页补检与LLM选摘，可能产生API费用")
+    ask.add_argument("--agent-mode", choices=["strict", "multi"], default="strict", help="strict保留S4固定路径，multi由模型规划五种工具")
     fetch = sub.add_parser("fetch-announcements", help="限频获取巨潮年度报告并导入，随后显式build")
     fetch.add_argument("--company", required=True)
     fetch.add_argument("--period", required=True)
@@ -57,7 +68,7 @@ def main():
 
         uvicorn.run("invest_rag.interfaces.api:app", host="127.0.0.1", port=args.port)
         return
-    settings = Settings()
+    settings = runtime_settings()
     if args.command == "fetch-announcements":
         from invest_rag.data.cninfo import CNInfoSource
         from invest_rag.data.ingest import ingest_file
@@ -97,7 +108,7 @@ def main():
         encoder = BGEEncoder(settings.model, settings.cache_dir)
         print(json.dumps(IndexStore.build(settings, encoder).manifest, ensure_ascii=False, indent=2))
     else:
-        service = load_service(replace(settings, web_enabled=args.web and not args.agent, agent_enabled=args.agent,
+        service = load_service(replace(settings, web_enabled=args.web and not args.agent, agent_enabled=args.agent, agent_mode=args.agent_mode,
             agent_max_retrievals=int(os.getenv("RAG_AGENT_MAX_RETRIEVALS", "2")),
             agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
             agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120"))))

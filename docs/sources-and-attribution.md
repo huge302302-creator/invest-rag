@@ -22,3 +22,5 @@ CFQA测试题来源于[ygan/CFQA固定提交](https://github.com/ygan/CFQA/tree/
 外部评测使用[海天味业2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF)，PDF全文191页，源文件SHA-256为b23d6decaa7ea3007ce920927c3bbc0c07246f2832abe49e221a715b97cc03c9。该报告用于独立评测索引，其来源与抽样协议见data/benchmarks/cfqa/manifest.json。
 
 S3公告搜索请求参数以[巨潮官网全文搜索前端源码](https://static.cninfo.com.cn/new/js/app/disclosure/fulltextsearch/search_new.js)为依据。实际命中[贵州茅台2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF)与[比亚迪2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF)。抓取时间、文件校验值与逐题引用见reports/e10_web.json和data/online本地快照；全文未加入Git，版权归原权利人。
+
+S5行情来自[腾讯财经贵州茅台页面](https://gu.qq.com/sh600519/gp)所使用的qt.gtimg.cn接口。字段位置参照该页面的[前端适配代码](https://st.gtimg.com/quotes/hs-fund/bundle.13362df9.js)与[时刻处理代码](https://wzq.gtimg.com/resources/web-quota-page/SuperData_v20260825.js)。解析公司、证券代码、价格和提供方时刻，结果标为quote/非报告快照，保留原响应摘要与UTC抓取时间。

@@ -93,8 +93,8 @@ $env:PYTHONUTF8 = '1'
 ```dotenv
 RAG_ENABLE_LLM=true
 RAG_LLM_API_KEY=你自己的密钥
-RAG_LLM_BASE_URL=https://api.moonshot.cn/v1
-RAG_LLM_MODEL=你账户实际可用的模型名
+RAG_LLM_BASE_URL=https://api.deepseek.com
+RAG_LLM_MODEL=deepseek-flash
 ```
 
 重启服务后生效；命令行通过 `--llm` 显式启用。接口兼容 OpenAI Chat Completions，可配置 Moonshot 等端点。不会假设注册赠送额度或替你充值。
@@ -129,6 +129,8 @@ RAG_RERANKER_MODEL=
 .\.venv\Scripts\python.exe scripts/evaluate_agent_loop.py # E11真实模型，已有结果须另指定--output
 .\.venv\Scripts\python.exe scripts/check_agent_regressions.py # S4关闭反馈环时与S3对照
 .\.venv\Scripts\python.exe scripts/check_agent_readiness.py # S5三次连续提交门槛，未满足时退出2
+.\.venv\Scripts\python.exe scripts/evaluate_multi_agent.py # E12真实同题对照，已有报告须另指定--output
+.\.venv\Scripts\python.exe scripts/check_multi_regressions.py # 默认路径、固定来源E10与严格E11回归
 ```
 
 GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff、mypy、pytest 与覆盖率；评测脚本依赖本机模型与索引，只在本地运行。
@@ -156,14 +158,14 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           152 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界、反馈环预算
+tests/           171 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界、反馈环预算、工具沙箱与反思
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
 
 ## 实现范围
 
-本项目实现计划书的单机 RAG 阶段，并完成架构升级的 P0–P4。没有接入实时行情、交易、多智能体辩论、用户账户、OCR 或企业部署。默认仅监听本机 `127.0.0.1`。路由与指代是确定性规则而非模型；注入检测是词面规则，自造回归集不是盲测。它可作为之后 FinAgent 的文档和检索模块基础。
+本项目已实现单机RAG、联网来源、单工具反馈环和多工具规划，S5人工抽检待完成。行情工具提供带时刻的公开快照；交易、多智能体辩论、用户账户、OCR与企业部署尚未接入。默认仅监听本机 `127.0.0.1`。基础路由与指代使用确定性规则，显式multi模式由模型选择工具；词面护栏与开发集成绩不能作为任意场景的保证。
 
 架构参考本机 All-in-RAG C8 的四模块思路，业务代码独立实现，没有复制上游源码。参考和许可说明见 [来源说明](docs/sources-and-attribution.md)；架构细节见 [架构文档](docs/architecture.md)。
 
@@ -174,3 +176,5 @@ S2已完成LangChain接入、预过滤FAISS、RRF融合、ChatModel回退和Lang
 S3新增可选的巨潮年度报告联网检索、来源时间与类型、全文注入隔离，以及fetch-announcements→build导入流程。命令行ask加--web或服务端设置RAG_ENABLE_WEB=true开启。E10缺报告正例覆盖从0/4提升至2/4，10条注入样例全部隔离，默认本地评测不变。范围、复现与限制见[联网来源说明](docs/web-sources.md)。
 
 S4通过--agent显式启用一次网页反馈检索、模型选择原文及三类预算控制，默认关闭。DeepSeek真实模型验收的缺报告正例覆盖从2/4提升至4/4，6题自动任务成功，14次选摘零校验失败，同题10次分支一致。状态图、预算表及费用估计见[反馈环说明](docs/agent-loop.md)。
+
+S5通过--agent --agent-mode multi启用五个工具的模型规划、依赖约束、原文数字计算、反思和工具独立超时；--agent-mode strict保留S4。E12同题自动成功率从严格模式9/12到多工具11/12，来源校验零失败。3/12人工抽检暂未核对，详情见[多工具说明](docs/agent-tools.md)与[抽检表](docs/e12_agent-manual-review.md)。

@@ -1,0 +1,22 @@
+{
+  "s5_ready": true,
+  "required_consecutive_commits": 3,
+  "valid_records_in_latest_three": 3,
+  "checks": [
+    {
+      "commit": "29bc446eca8fc71b43f06cc790214723dc0cda9d",
+      "valid": true,
+      "reasons": []
+    },
+    {
+      "commit": "0f938c1de15e5026cf16dd3a96719e1ebd6617ae",
+      "valid": true,
+      "reasons": []
+    },
+    {
+      "commit": "74c7580a7e50fa85f4339aa366c7e0b35417f1b1",
+      "valid": true,
+      "reasons": []
+    }
+  ]
+}

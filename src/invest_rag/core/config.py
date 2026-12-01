@@ -1,5 +1,5 @@
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -29,12 +29,30 @@ class Settings:
     agent_max_retrievals: int = 2
     agent_max_tokens: int = 16384
     agent_max_seconds: float = 120
+    agent_mode: str = "strict"
+    multi_max_tools: int = 8
+    multi_warn_tools: int = 6
+    multi_max_retrievals: int = 8
+    multi_max_tokens: int = 131072
+    multi_max_seconds: float = 240
 
     def __post_init__(self):
         if not 1 <= self.agent_max_retrievals <= 16 or not 1 <= self.agent_max_tokens <= 200000:
             raise ValueError("Agent检索次数须为1至16，token预算须为1至200000")
         if not 0 < self.agent_max_seconds <= 600:
             raise ValueError("Agent时间预算须大于0且不超过600秒")
+        if self.agent_mode not in {"strict", "multi"} or not 1 <= self.multi_max_tools <= 12:
+            raise ValueError("模式须为strict/multi，多工具调用上限须为1至12")
+        if not 1 <= self.multi_warn_tools <= self.multi_max_tools:
+            raise ValueError("工具告警阈值不能超过工具调用上限")
+        if not 1 <= self.multi_max_retrievals <= 16 or not 1 <= self.multi_max_tokens <= 200000 or not 0 < self.multi_max_seconds <= 600:
+            raise ValueError("多工具预算超出支持范围")
+
+    def agent_profile(self):
+        if self.agent_mode == "strict":
+            return self
+        return replace(self, agent_max_retrievals=self.multi_max_retrievals,
+                       agent_max_tokens=self.multi_max_tokens, agent_max_seconds=self.multi_max_seconds)
 
     @property
     def model(self) -> str:

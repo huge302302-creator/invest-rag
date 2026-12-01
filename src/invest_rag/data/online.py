@@ -16,16 +16,17 @@ def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
 
-def validate_url(url):
+def validate_url(url, allowed_hosts=ALLOWED_HOSTS):
     parsed = urlsplit(url)
-    if (parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS
+    if (parsed.scheme != "https" or parsed.hostname not in allowed_hosts
             or parsed.username or parsed.password or parsed.port not in {None, 443}):
         raise ValueError("来源URL不在HTTPS官方域名白名单内")
     return f"https://{parsed.hostname}"
 
 
 class PublicSourceClient:
-    def __init__(self, client=None, interval=1.0, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, client=None, interval=1.0, clock=time.monotonic, sleep=time.sleep, allowed_hosts=ALLOWED_HOSTS):
+        self.allowed_hosts = frozenset(allowed_hosts)
         self.client = client or httpx.Client(timeout=httpx.Timeout(20, connect=8), follow_redirects=False,
                                             headers={"User-Agent": USER_AGENT})
         self.interval = max(1.0, interval)
@@ -38,7 +39,7 @@ class PublicSourceClient:
         self.client.close()
 
     def _read(self, url, limit, interval, method="GET", data=None):
-        origin = validate_url(url)
+        origin = validate_url(url, self.allowed_hosts)
         if origin in self.last_request:
             delay = interval - (self.clock() - self.last_request[origin])
             if delay > 0:
@@ -80,7 +81,7 @@ class PublicSourceClient:
 
     def request(self, url, limit, method="GET", data=None):
         for _ in range(4):
-            origin = validate_url(url)
+            origin = validate_url(url, self.allowed_hosts)
             policy = self._policy(origin)
             if not policy.can_fetch(USER_AGENT, url):
                 raise ValueError("robots禁止访问该路径")

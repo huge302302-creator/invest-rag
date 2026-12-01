@@ -1,0 +1,245 @@
+"""S5模型选择工具；代码约束范围、预算、停止、原文校验与反思后的再次验证。"""
+
+import hashlib
+import json
+import re
+from typing import Any
+
+from langgraph.graph import END, START, StateGraph
+
+from invest_rag.core.agent import AgentState, AgentWorkflow
+from invest_rag.core.budget import BudgetExceeded
+from invest_rag.generation.context import excerpt
+from invest_rag.generation.planner import PlannerChat
+from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
+from invest_rag.tools.calculator import number_catalog
+from invest_rag.tools.registry import ToolRegistry
+
+
+class MultiState(AgentState, total=False):
+    action: object
+    arguments: object
+    tool_calls: list[dict]
+    calculations: list[dict]
+    definitions: list[str]
+    quote_receipts: list[dict]
+    no_new: int
+    evidence_keys: list[str]
+
+
+class MultiToolWorkflow(AgentWorkflow):
+    model: Any
+    def __init__(self, service, model=None, registry=None):
+        self.service, self.model = service, model or PlannerChat()
+        self.registry = registry or ToolRegistry(service, self.model, getattr(service, "tool_notify", None))
+        graph = StateGraph(MultiState)
+        for name, method in [("route", self.route), ("input_guardrails", self.input_guardrails),
+                ("glossary_answer", self.glossary_answer), ("prepare", self.prepare), ("planning", self.planning),
+                ("tool_execution", self.tool_execution), ("generation", self.agent_generation),
+                ("reflection", self.reflection), ("finish", self.finish)]:
+            graph.add_node(name, self.bounded(method))
+        graph.add_edge(START, "route")
+        graph.add_edge("route", "input_guardrails")
+        graph.add_conditional_edges("input_guardrails", self.after_input,
+            {"stop": "finish", "direct": "glossary_answer", "retrieve": "prepare"})
+        graph.add_edge("glossary_answer", "finish")
+        graph.add_conditional_edges("prepare", self.after_evidence, {"stop": "finish", "continue": "planning"})
+        graph.add_conditional_edges("planning", self.after_planning,
+            {"stop": "finish", "tool": "tool_execution", "generate": "generation"})
+        graph.add_conditional_edges("tool_execution", self.after_tool,
+            {"stop": "finish", "plan": "planning", "generate": "generation"})
+        graph.add_conditional_edges("generation", lambda s: "reflect" if s.get("result") and s["result"].status == "answered" else "stop",
+                                    {"reflect": "reflection", "stop": "finish"})
+        graph.add_edge("reflection", "finish")
+        graph.add_edge("finish", END)
+        self.graph = graph.compile()
+
+    def close(self):
+        self.registry.close()
+
+    def prepare(self, state):
+        effective = self.service.retriever.infer_filters(state["question"], state["filters"])
+        state["trace"].set(filters=effective, agent_mode="multi")
+        state["trace"].step("prepare", tools=list(self.registry.schemas))
+        return {"effective": effective, "hits": [], "supported": [], "tool_calls": [], "calculations": [],
+                "definitions": [], "quote_receipts": [], "no_new": 0, "evidence_keys": []}
+
+    @staticmethod
+    def requirements(question):
+        return {"calculation": any(t in question for t in ["差额", "差值", "相差", "减去", "合计", "总和", "比例", "增幅", "增长率", "多少倍"]),
+                "quote": any(t in question for t in ["当前股价", "最新股价", "行情", "当前价格", "现在股价"]),
+                "glossary": any(t in question for t in ["解释", "什么是", "定义"])}
+
+    @staticmethod
+    def required_pairs(question, effective):
+        companies, periods = effective.get("company", []), effective.get("period", [])
+        companies = [companies] if isinstance(companies, str) else companies
+        periods = [periods] if isinstance(periods, str) else periods
+        positions = []
+        for company in companies:
+            aliases = [company] + (["茅台"] if company == "贵州茅台" else [])
+            matches = [m for alias in aliases for m in re.finditer(re.escape(alias), question)]
+            if matches:
+                match = min(matches, key=lambda m: (m.start(), -len(m[0])))
+                positions.append((match.start(), match.end(), company))
+        positions.sort()
+        bound: set[tuple[str, str]] = set()
+        for index, (_, end, company) in enumerate(positions):
+            until = positions[index + 1][0] if index + 1 < len(positions) else len(question)
+            bound.update((company, year) for year in re.findall(r"20\d{2}", question[end:until]) if year in periods)
+        if {c for c, _ in bound} == set(companies) and {p for _, p in bound} == set(periods):
+            return bound
+        return {(c, p) for c in companies for p in periods}
+
+    def sufficient(self, state):
+        required = self.requirements(state["question"])
+        if required["calculation"] and not state["calculations"]:
+            return False
+        if required["quote"] and not state["quote_receipts"]:
+            return False
+        if required["glossary"] and not state["definitions"]:
+            return False
+        hits = state["hits"]
+        if not hits:
+            return False
+        if not self.required_pairs(state["question"], state["effective"]) <= {
+                (h.chunk.company, h.chunk.period) for h in hits if h.chunk.source_type != "quote"}:
+            return False
+        for key in ["company", "period"]:
+            values = state["effective"].get(key, [])
+            values = [values] if isinstance(values, str) else values
+            if any(value not in {getattr(h.chunk, key) for h in hits} for value in values):
+                return False
+        companies = sorted(set(self.service.retriever.companies) | {h.chunk.company for h in hits})
+        return sufficiency(state["question"], [excerpt(state["question"], h, companies) for h in hits], companies)["sufficient"]
+
+    def planning(self, state):
+        if len(state["tool_calls"]) >= self.service.settings.multi_max_tools:
+            raise BudgetExceeded("tool_count")
+        numbers = number_catalog(state["hits"])
+        # 目录只向模型暴露有限候选；原始ID仍绑定全文中的精确位置。
+        shown = []
+        for source in range(1, len(state["hits"]) + 1):
+            scoped = [n for n in numbers if n["source"] == source]
+            scoped.sort(key=lambda n: (-sum(term in n["context"] for term in ["研发投入", "营业收入", "净利润"]), n["start"]))
+            shown.extend(scoped[:8])
+        evidence = [{"source": i, "company": h.chunk.company, "period": h.chunk.period,
+                     "type": h.chunk.source_type, "preview": excerpt(state["question"], h, [h.chunk.company])[:240]}
+                    for i, h in enumerate(state["hits"], 1)]
+        payload = self.model.plan(state["question"], state["effective"], self.registry.describe(state),
+                    [{k: r[k] for k in ["id", "tool", "arguments", "status", "new_evidence", "outcome", "error_reason"] if k in r} for r in state["tool_calls"]],
+                    evidence, shown, self.requirements(state["question"]), state["budget"])
+        try:
+            action, arguments = self.registry.validate(payload, state)
+        except ValueError:
+            state["model_events"].append({"purpose": "planning", "validation_failed": True})
+            raise
+        state["trace"].step("planning", tool=action.tool, depends_on=action.depends_on)
+        if action.tool == "finish" and not self.sufficient(state):
+            state["trace"].set(gate_reason="planner_stopped_without_evidence")
+            return {"result": self.refused(state, "规划器已停止，但证据尚不足以覆盖问题。", "insufficient_evidence")}
+        return {"action": action, "arguments": arguments}
+
+    @staticmethod
+    def after_planning(state):
+        if state.get("result") is not None:
+            return "stop"
+        return "generate" if state["action"].tool == "finish" else "tool"
+
+    def tool_execution(self, state):
+        action = state["action"]
+        before = set(state["evidence_keys"])
+        record = {"id": f"t{len(state['tool_calls']) + 1}", "tool": action.tool,
+                  "arguments": action.arguments, "depends_on": action.depends_on, "status": "ok", "new_evidence": 0}
+        try:
+            result = self.registry.execute(action, state["arguments"], state)
+            for hit in result["hits"]:
+                identity = f"{hit.chunk.company}:{hit.chunk.period}:{hit.chunk.source_url}:{hit.chunk.page}:{hit.chunk.source_type}"
+                key = hashlib.sha256(identity.encode()).hexdigest()
+                if key not in state["evidence_keys"] and len(state["hits"]) < 6:
+                    state["hits"].append(hit)
+                    state["evidence_keys"].append(key)
+            for field, target in [("calculation", "calculations"), ("glossary", "definitions"), ("quote_receipt", "quote_receipts")]:
+                if result[field] is not None:
+                    receipt_identity = ({k: result[field][k] for k in ["code", "company", "provider_time", "price"]}
+                                if field == "quote_receipt" else result[field])
+                    key = hashlib.sha256(json.dumps(receipt_identity, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+                    if key not in state["evidence_keys"]:
+                        state[target].append(result[field])
+                        state["evidence_keys"].append(key)
+            record.update(source_ids=[h.chunk.id for h in result["hits"]], quarantined=result["quarantined"])
+            record["evidence_snapshot"] = [h.to_dict() for h in result["hits"]]
+            record["result_sha256"] = hashlib.sha256(json.dumps(record["evidence_snapshot"], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+        except BudgetExceeded:
+            raise
+        except Exception as exc:
+            record.update(status="failed", error=type(exc).__name__)
+            if isinstance(exc, ValueError):
+                record["error_reason"] = str(exc)[:180]
+        record["new_evidence"] = len(set(state["evidence_keys"]) - before)
+        record["outcome"] = "new_evidence" if record["new_evidence"] else "no_usable_evidence"
+        state["tool_calls"].append(record)
+        no_new = 0 if record["new_evidence"] else state["no_new"] + 1
+        state["trace"].step("tool_execution", **record)
+        if no_new >= 2 and not self.sufficient(state):
+            state["trace"].set(gate_reason="two_calls_without_new_evidence")
+            return {"result": self.refused(state, "连续两次工具调用没有新增可用证据，已停止。", "insufficient_evidence"), "no_new": no_new}
+        return {"hits": state["hits"], "supported": state["hits"], "no_new": no_new,
+                "tool_calls": state["tool_calls"], "calculations": state["calculations"],
+                "definitions": state["definitions"], "quote_receipts": state["quote_receipts"], "evidence_keys": state["evidence_keys"]}
+
+    def after_tool(self, state):
+        if state.get("result") is not None:
+            return "stop"
+        return "generate" if self.sufficient(state) else "plan"
+
+    def reflection(self, state):
+        result = state["result"]
+        if not self.required_pairs(state["question"], state["effective"]) <= {
+                (s["chunk"]["company"], s["chunk"]["period"]) for s in result.sources if s["chunk"]["source_type"] != "quote"}:
+            state["trace"].set(gate_reason="selected_pairs_incomplete")
+            return {"result": self.refused(state, "最终引用未覆盖要求的公司与年度配对，暂不能回答。", "insufficient_evidence")}
+        for key in ["company", "period"]:
+            required = state["effective"].get(key, [])
+            required = [required] if isinstance(required, str) else required
+            if any(value not in {s["chunk"][key] for s in result.sources} for value in required):
+                state["trace"].set(gate_reason="selected_sources_incomplete")
+                return {"result": self.refused(state, "最终选摘未覆盖全部主体或年度，暂不能回答。", "insufficient_evidence")}
+        if any(item[side]["source"] not in {s["citation"] for s in result.sources}
+               for item in state["calculations"] for side in ["left", "right"]):
+            state["trace"].set(gate_reason="calculation_sources_incomplete")
+            return {"result": self.refused(state, "计算操作数缺少最终原文引用，暂不能回答。", "insufficient_evidence")}
+        for item in state["calculations"]:
+            result.answer += (f"\n\n计算结果（派生值，非报告原文）：{item['operation']}"
+                              f"({item['left']['literal']} [{item['left']['id']}], {item['right']['literal']} [{item['right']['id']}])"
+                              f" = {item['value']} {item['unit']}。")
+        if state["definitions"]:
+            result.answer += "\n\n" + "\n".join(state["definitions"])
+        sources = [{"source": s["citation"], "quote": s["excerpt"],
+                    "provenance": {k: s["chunk"][k] for k in ["company", "period", "title", "source_url", "page", "source_type", "fetched_at"]}}
+                   for s in result.sources]
+        payload = self.model.reflect(state["question"], result.answer, sources, state["calculations"], state["budget"])
+        try:
+            if (not isinstance(payload, dict) or set(payload) != {"approved", "sources"}
+                    or type(payload["approved"]) is not bool or not isinstance(payload["sources"], list)
+                    or any(type(n) is not int for n in payload["sources"])):
+                raise ValueError("反思结构无效")
+            expected = {s["source"] for s in sources}
+            if set(payload["sources"]) != expected:
+                raise ValueError("反思未覆盖实际引用")
+            validate_selections({"evidence": sources}, state["hits"])
+        except ValueError:
+            state["model_events"].append({"purpose": "reflection", "validation_failed": True})
+            raise
+        state["trace"].step("reflection", approved=payload["approved"], sources=payload["sources"])
+        if not payload["approved"]:
+            state["trace"].set(gate_reason="reflection_rejected")
+            return {"result": self.refused(state, "反思检查未确认引文支持结论，已停止回答。", "insufficient_evidence")}
+        return {"result": result}
+
+    def finish(self, state):
+        state["trace"].set(tools=state.get("tool_calls", []), calculations=state.get("calculations", []),
+                           quote_receipts=state.get("quote_receipts", []),
+                           cost_warning=len(state.get("tool_calls", [])) >= self.service.settings.multi_warn_tools,
+                           stop_reason=state["trace"].data.get("gate_reason"))
+        return super().finish(state)

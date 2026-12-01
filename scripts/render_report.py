@@ -28,7 +28,7 @@ def main():
         "- 双路各召回最多 20 条；Top-3；RRF k=60；MMR λ=0.8。",
         "- 默认门控：稠密相似度 ≥0.48，问题词面覆盖率 ≥0.45；两个条件同时满足。",
         "- 自建检索集 30 条：25 条事实、2 条显式过滤、3 条多文档对比。门控开发集 12 条，拒答回归集 13 条。",
-        "- 本报告未调用外部 LLM，使用证据摘录模式。重复运行复用嵌入/查询缓存，耗时不作为冷启动延迟结论。",
+        "- E1–E9使用本地证据摘录，不调用外部LLM；E11/E12单列真实DeepSeek调用。重复运行复用嵌入/查询缓存，耗时不作为冷启动延迟结论。",
         "",
         "## 指标含义",
         "",
@@ -92,7 +92,7 @@ def main():
         "",
         "在当前小型自建集上，混合检索优于纯向量的 Top-3 来源命中，MMR+去重减少重叠块；RRF 与加权融合打平，六种分块组合也打平，不编造无实际出现的优势。",
         "这是开发自建/回归数据，题目较直接、语料范围窄、报告之间有高度相似结构；开发期间已查看失败样例并修复，因此不是盲测或泛化能力证明。100% 只适用于这 30 条问题。",
-        "没有测量自由生成答案的幻觉率，没有真实在线 LLM 调用结果，也没有金融合规认证。下一步应增加独立公司、未见过的复杂问题和人工核对，再冻结新的独立测试集。",
+        "没有测量自由生成答案的幻觉率，也没有金融合规认证。真实LLM的候选选摘与规划结果另列E11/E12；仍需更多独立公司、复杂问题和人工核对。",
         "",
         "## 复现",
         "",
@@ -302,6 +302,21 @@ def evolution_lines():
     s4 = load("s4-regressions.json")
     if s4:
         lines += ["", f"S4默认路径回归 {s4['status']}，基线 `{s4['baseline_commit']}`。{s4['scope']}。"]
+    e12 = load("e12_agent.json")
+    lines += ["", "## E12 多工具Agent", ""]
+    if e12:
+        lines += [f"状态 {e12['status']}。{e12['scope']}。",
+                  f"严格S4同题成功率{pct(e12['strict_task_success_rate'])}，多工具成功率{pct(e12['multi_task_success_rate'])}。",
+                  f"来源校验失败{e12['validation_failures']}/{e12['validation_events']}，无证据题回答率{pct(e12['unsupported_answer_rate'])}。",
+                  "模型空选摘直接拒答，未计为伪造引文。",
+                  f"平均图节点步骤{e12['average_steps']:.2f}，模型调用{e12['cost']['llm_calls']}次，"
+                  f"平均{e12['cost']['mean_tokens']:.2f} tokens/问，峰值成本上界估计{e12['cost']['mean_usd_peak_upper_estimate']}美元/问，非实际账单。",
+                  "", "| 题号 | 严格S4通过 | 多工具通过 | 多工具状态 |", "| --- | --- | --- | --- |"]
+        for before, after in zip(e12["strict_cases"], e12["multi_cases"]):
+            lines.append(f"| {after['id']} | {before['success']} | {after['success']} | {after['response']['status']} |")
+        human = e12["human_review"]
+        lines += ["", f"人工抽检{human['completed']}/{human['required']}，抽样题号{human['sampled_ids']}，状态{human['status']}。"
+                  "用户暂未核对，不把自动验收写成人工通过。抽检表为docs/e12_agent-manual-review.md。", "", *e12["limitations"]]
     return lines + [""]
 
 

@@ -74,6 +74,9 @@ class AgentChat:
         if not isinstance(payload, dict) or set(payload) != {"sources"} or not isinstance(payload["sources"], list):
             raise ValueError("来源选择结构无效")
         numbers = payload["sources"]
+        if numbers == []:
+            # 模型明确表示无可用证据，不生成引文，也不把空选摘转成本地硬答。
+            return []
         if (not 1 <= len(numbers) <= 6 or any(type(n) is not int or not 1 <= n <= len(hits) for n in numbers)
                 or len(set(numbers)) != len(numbers)):
             raise ValueError("来源选择范围无效")

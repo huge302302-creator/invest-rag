@@ -56,7 +56,7 @@ class AgentWorkflow(RAGWorkflow):
             if method.__name__ == "finish":
                 return method(state)
             # 输入护栏必须执行，早前节点发生预算拒答时跳过其他工作。
-            if state.get("result") is not None and method.__name__ not in {"input_guardrails", "rewrite_query"}:
+            if state.get("result") is not None and method.__name__ not in {"input_guardrails", "rewrite_query", "reflection"}:
                 return {}
             try:
                 state["budget"].check()
@@ -119,6 +119,10 @@ class AgentWorkflow(RAGWorkflow):
         event = {"purpose": "evidence_selection", "validation_failed": False, "fallback": False}
         try:
             selected = self.model.select(question, hits, state["conversation"], budget)
+            if not selected:
+                state["model_events"].append({**event, "no_evidence_selected": True})
+                state["trace"].set(gate_reason="model_no_evidence")
+                return {"result": self.refused(state, "模型未选出支持问题的原文证据，已停止回答。", "insufficient_evidence")}
             # 即使替换了模型适配器，工作流仍执行同一个原文校验。
             selected = validate_selections({"evidence": [{"source": n, "quote": q} for n, q in selected]}, hits)
             mode = "llm_extractive"

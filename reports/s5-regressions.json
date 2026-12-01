@@ -1,0 +1,69 @@
+{
+  "baseline_commit": "29bc446",
+  "automatic_status": "passed",
+  "scope": "固定本地/E10来源条件逐字段对比；严格S4 E11与多工具E12真实运行检查；人工验收单列",
+  "human_review_status": "pending",
+  "checks": [
+    {
+      "baseline_report": "evaluation.json",
+      "current_report": "evaluation.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "experiments.json",
+      "current_report": "experiments.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "answers.json",
+      "current_report": "answers.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e6_guardrails.json",
+      "current_report": "e6_guardrails.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e8_router.json",
+      "current_report": "e8_router.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e9_memory.json",
+      "current_report": "e9_memory.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "blind_s4.json",
+      "current_report": "blind_s5.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e10_web.json",
+      "current_report": "e10_s5.json",
+      "passed": true
+    },
+    {
+      "strict_e11": true,
+      "passed": true,
+      "selection_validation_failures": 0
+    },
+    {
+      "multi_e12_automatic": true,
+      "passed": true
+    },
+    {
+      "protected_sources": [
+        "src/invest_rag/guardrails",
+        "src/invest_rag/retrieval/router.py",
+        "src/invest_rag/generation/gate.py",
+        "src/invest_rag/memory",
+        "src/invest_rag/interfaces/schemas.py",
+        "web/app.js"
+      ],
+      "passed": true,
+      "changed": []
+    }
+  ]
+}

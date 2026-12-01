@@ -120,6 +120,7 @@ class RAGService:
         import os
 
         reranker = self.retriever.reranker
+        profile = self.settings.agent_profile()
         return {
             "embedding_model": self.settings.model,
             "reranker": {"name": reranker.name, "enabled": reranker.enabled, **(
@@ -132,9 +133,11 @@ class RAGService:
             "web": {"enabled": self.web_retriever is not None,
                     "provider": "cninfo_annual_report_title_search",
                     "threshold_margin": self.settings.web_threshold_margin},
-            **({"agent": {"enabled": True, "max_web_tries": 1,
-                          "max_retrievals": self.settings.agent_max_retrievals,
-                          "max_tokens": self.settings.agent_max_tokens,
-                          "max_seconds": self.settings.agent_max_seconds,
+            **({"agent": {"enabled": True, "mode": self.settings.agent_mode,
+                          "max_web_tries": 1 if self.settings.agent_mode == "strict" else None,
+                          "max_tools": self.settings.multi_max_tools if self.settings.agent_mode == "multi" else None,
+                          "max_retrievals": profile.agent_max_retrievals,
+                          "max_tokens": profile.agent_max_tokens,
+                          "max_seconds": profile.agent_max_seconds,
                           "deadline_enforced_by": "terminable_process"}} if self.agent_runner is not None else {}),
         }

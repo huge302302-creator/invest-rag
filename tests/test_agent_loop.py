@@ -172,7 +172,7 @@ def test_budget_conservative_reservation_and_unknown_usage_are_explicit():
         budget.complete(record, {"input_tokens": 999999, "output_tokens": 1, "total_tokens": 1000000})
 
 
-@pytest.mark.parametrize("numbers", [[], [True], [-1], [99], [1, 1]])
+@pytest.mark.parametrize("numbers", [[True], [-1], [99], [1, 1]])
 def test_model_cannot_select_unavailable_or_duplicate_source_ids(numbers):
     class StubChat(AgentChat):
         def invoke(self, messages, budget, purpose, max_output):
@@ -181,6 +181,19 @@ def test_model_cannot_select_unavailable_or_duplicate_source_ids(numbers):
 
     with pytest.raises(ValueError):
         StubChat().select("营业收入", [web_hit()], "", RequestBudget(Settings()))
+
+
+def test_model_abstention_is_a_refusal_and_never_a_local_hard_answer(service):
+    class Abstain(FakeModel):
+        def select(self, *args):
+            return []
+
+    values = state(service, "甲公司2024年营业收入是多少？", {"company": "甲公司", "period": "2024"})
+    result = AgentWorkflow(service, Abstain()).graph.invoke(values)["result"]
+    assert result.status == "insufficient_evidence" and result.sources == []
+    assert result.trace["gate_reason"] == "model_no_evidence"
+    assert result.trace["agent"]["model_events"][0]["no_evidence_selected"] is True
+    assert result.trace["agent"]["model_events"][0]["validation_failed"] is False
 
 
 def test_wrong_issuer_code_is_rejected_before_report_search(tmp_path):

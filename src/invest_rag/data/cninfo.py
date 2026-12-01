@@ -37,14 +37,9 @@ class CNInfoSource:
         code = re.search(r"(?<!\d)\d{6}(?!\d)", search_query or "")
         if code:
             # 模型只提出检索词；证券代码必须经官方主体元数据核对。
-            lookup = self.client.post("https://www.cninfo.com.cn/new/information/topSearch/query",
-                                      {"keyWord": code.group(), "maxNum": "10"}).json()
-            matches = [item for item in lookup if item.get("code") == code.group()
-                       and re.sub(r"\s+", "", clean_markup(item.get("zwjc"))) == re.sub(r"\s+", "", company)]
-            if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9_]+", matches[0].get("orgId", "")):
-                raise ValueError("官方证券代码与原问题主体不匹配")
+            issuer = self.resolve_stock(code.group(), company)
             return self.client.post("https://www.cninfo.com.cn/new/hisAnnouncement/query", {
-                "stock": code.group() + "," + matches[0]["orgId"], "tabName": "fulltext",
+                "stock": code.group() + "," + issuer["orgId"], "tabName": "fulltext",
                 "pageSize": "30", "pageNum": "1", "column": "sse" if code.group().startswith("6") else "szse",
                 "category": "category_ndbg_szsh", "searchkey": f"{period}年年度报告",
                 "seDate": f"{int(period) + 1}-01-01~{int(period) + 2}-12-31",
@@ -52,6 +47,17 @@ class CNInfoSource:
         params = {"searchkey": search_query or f"{company}{period}年年度报告", "isfulltext": "false",
                   "sortName": "time", "sortType": "desc", "pageNum": 1, "pageSize": 10, "sdate": "", "edate": ""}
         return self.client.get(SEARCH_URL + "?" + urlencode(params), limit=2_000_000)
+
+    def resolve_stock(self, code, company):
+        if not re.fullmatch(r"[036]\d{5}", code):
+            raise ValueError("只支持沪深A股证券代码")
+        lookup = self.client.post("https://www.cninfo.com.cn/new/information/topSearch/query",
+                                  {"keyWord": code, "maxNum": "10"}).json()
+        matches = [item for item in lookup if item.get("code") == code
+                   and re.sub(r"\s+", "", clean_markup(item.get("zwjc"))) == re.sub(r"\s+", "", company)]
+        if len(matches) != 1 or not re.fullmatch(r"[A-Za-z0-9_]+", matches[0].get("orgId", "")):
+            raise ValueError("官方证券代码与原问题主体不匹配")
+        return matches[0]
 
     def reports(self, company, period, search_query=None):
         if not company or not re.fullmatch(r"20\d{2}", period):

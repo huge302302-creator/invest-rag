@@ -5,7 +5,7 @@ import multiprocessing
 import os
 import time
 from dataclasses import replace
-from typing import cast
+from typing import Any, cast
 
 from invest_rag.core.budget import RequestBudget
 from invest_rag.core.config import DISCLAIMER
@@ -18,10 +18,17 @@ def agent_worker(connection, settings):
     from invest_rag.interfaces.cli import load_service
 
     service = None
+    workflow: Any = None
     try:
         service = load_service(replace(settings, agent_enabled=False, web_enabled=True))
         service.settings = settings
-        workflow = AgentWorkflow(service)
+        if settings.agent_mode == "multi":
+            from invest_rag.core.multi_agent import MultiToolWorkflow
+
+            service.tool_notify = lambda event: connection.send({"tool_event": event})
+            workflow = MultiToolWorkflow(service)
+        else:
+            workflow = AgentWorkflow(service)
         while True:
             request = connection.recv()
             if request is None:
@@ -36,7 +43,7 @@ def agent_worker(connection, settings):
                             "web_tries": 0, "model_events": [],
                             "route": service.router.route(request["question"], request["filters"]),
                             "budget": RequestBudget(settings, started=request["started"])})
-            result = workflow.graph.invoke(initial, config={"recursion_limit": 32})["result"]
+            result = workflow.graph.invoke(initial, config={"recursion_limit": 64})["result"]
             connection.send(result)
     except (EOFError, BrokenPipeError):
         pass
@@ -46,6 +53,8 @@ def agent_worker(connection, settings):
         except (EOFError, BrokenPipeError, OSError):
             pass
     finally:
+        if workflow is not None and hasattr(workflow, "close"):
+            workflow.close()
         if service is not None:
             service.close()
         connection.close()
@@ -54,6 +63,7 @@ def agent_worker(connection, settings):
 class IsolatedAgentRunner:
     def __init__(self, service, worker_target=None):
         self.service = service
+        self.settings = service.settings.agent_profile()
         self.worker_target = worker_target or agent_worker
         self.process = None
         self.connection = None
@@ -75,15 +85,18 @@ class IsolatedAgentRunner:
             self.connection = None
 
     def ask(self, question, filters, strategy, fusion, diversify, enable_llm, memory, conversation):
-        settings = self.service.settings
+        settings = self.settings
         started = time.monotonic()
         trace = Trace()
+        observed_tools: list[dict] = []
         route = self.service.router.route(question, filters)
         trace.set(route=route.to_dict(), strategy=route.strategy, gate=True)
         if memory:
             trace.set(memory=memory)
 
         def refusal(status, reason, detail):
+            if settings.agent_mode == "multi":
+                trace.set(tools=observed_tools)
             trace.set(strategy="REFUSE", gate_reason=status, agent={"error": detail, "budget": {
                 "max_seconds": settings.agent_max_seconds, "max_tokens": settings.agent_max_tokens,
                 "actual_tokens": None, "worker_usage_known": False}})
@@ -113,11 +126,41 @@ class IsolatedAgentRunner:
             connection.send({"question": question, "filters": filters, "strategy": strategy, "fusion": fusion,
                 "diversify": diversify, "conversation": conversation, "memory": memory,
                 "started": started, "trace_id": trace.id})
-            remaining = settings.agent_max_seconds - (time.monotonic() - started)
-            if remaining <= 0 or not connection.poll(remaining):
-                self.close()
-                return refusal("budget_exceeded", "本次任务已达到时间预算上限，工作进程已终止。", "wall_time")
-            result = connection.recv()
+            deadline = started + settings.agent_max_seconds
+            active_tool = None
+            tool_deadline = deadline
+            while True:
+                remaining = min(deadline, tool_deadline) - time.monotonic()
+                if remaining <= 0 or not connection.poll(remaining):
+                    detail = "tool_timeout:" + active_tool["tool"] if active_tool is not None else "wall_time"
+                    self.close()
+                    return refusal("budget_exceeded", "本次任务已达到时间或工具预算上限，工作进程已终止。", detail)
+                result = connection.recv()
+                if isinstance(result, dict) and "tool_event" in result:
+                    from invest_rag.tools.registry import TOOL_TIMEOUTS
+
+                    event = result["tool_event"]
+                    if event.get("tool") not in TOOL_TIMEOUTS or settings.agent_mode != "multi":
+                        raise OSError("invalid_worker_protocol")
+                    if event.get("phase") == "start" and active_tool is None:
+                        active_tool = event
+                        observed_tools.append({"id": event.get("id"), "tool": event["tool"],
+                            "arguments": event.get("arguments", {}), "depends_on": event.get("depends_on", []),
+                            "status": "started_worker_result_unavailable", "timeout_seconds": TOOL_TIMEOUTS[event["tool"]]})
+                        tool_deadline = min(deadline, time.monotonic() + TOOL_TIMEOUTS[event["tool"]])
+                    elif (event.get("phase") == "end" and active_tool is not None
+                          and event.get("id") == active_tool["id"] and event.get("tool") == active_tool["tool"]):
+                        if time.monotonic() >= tool_deadline:
+                            self.close()
+                            return refusal("budget_exceeded", "工具已超过时间预算，结果已丢弃。", "tool_timeout:" + event["tool"])
+                        observed_tools[-1]["status"] = "returned_worker_result_unavailable"
+                        active_tool, tool_deadline = None, deadline
+                    else:
+                        raise OSError("invalid_worker_protocol")
+                    continue
+                if active_tool is not None:
+                    raise OSError("incomplete_tool_protocol")
+                break
             if not isinstance(result, Answer):
                 self.close()
                 return refusal("tool_failure", "工作进程未返回有效证据结果。", "worker_failure")
