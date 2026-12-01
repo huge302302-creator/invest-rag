@@ -1,5 +1,6 @@
 """确定性LangGraph编排，节点顺序及trace契约以S1为基线。"""
 
+from dataclasses import replace
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -40,6 +41,7 @@ class RAGWorkflow:
         graph.add_node("input_guardrails", self.input_guardrails)
         graph.add_node("glossary_answer", self.glossary_answer)
         graph.add_node("retrieval", self.retrieval)
+        graph.add_node("web_retrieval", self.web_retrieval)
         graph.add_node("gate", self.gate)
         graph.add_node("document_guardrails", self.document_guardrails)
         graph.add_node("coverage_check", self.coverage_check)
@@ -52,7 +54,9 @@ class RAGWorkflow:
             {"stop": END, "direct": "glossary_answer", "retrieve": "retrieval"},
         )
         graph.add_edge("glossary_answer", END)
-        graph.add_edge("retrieval", "gate")
+        graph.add_conditional_edges("retrieval", lambda _: "web" if service.web_retriever is not None else "local",
+                                    {"web": "web_retrieval", "local": "gate"})
+        graph.add_edge("web_retrieval", "gate")
         graph.add_edge("gate", "document_guardrails")
         graph.add_conditional_edges(
             "document_guardrails", self.after_evidence, {"stop": END, "continue": "coverage_check"}
@@ -155,7 +159,16 @@ class RAGWorkflow:
 
     def gate(self, state: WorkflowState):
         hits = state["hits"]
-        supported = gate(hits, self.service.settings) if state["use_gate"] else hits
+        supported = []
+        settings = self.service.settings
+        web_settings = replace(settings, dense_threshold=settings.dense_threshold + settings.web_threshold_margin,
+                               coverage_threshold=settings.coverage_threshold + settings.web_threshold_margin)
+        for hit in hits:
+            if hit.chunk.source_type == "web":
+                # 网页不允许通过开发用use_gate=False绕过更严格的阈值。
+                supported.extend(gate([hit], web_settings))
+            elif not state["use_gate"] or gate([hit], settings):
+                supported.append(hit)
         seen, deduped = set(), []
         for hit in supported:
             if hit.chunk.doc_id not in seen:
@@ -163,6 +176,15 @@ class RAGWorkflow:
                 deduped.append(hit)
         state["trace"].step("gate", passed=len(deduped), of=len(hits), enabled=state["use_gate"])
         return {"supported": deduped}
+
+    def web_retrieval(self, state: WorkflowState):
+        retriever = self.service.web_retriever
+        candidates = retriever.retrieve(state["question"], state["effective"])
+        state["trace"].set(web=retriever.last_trace)
+        state["trace"].step("web_retrieval", candidates=len(candidates),
+                            quarantined=len(retriever.last_trace["quarantined"]),
+                            errors=len(retriever.last_trace["errors"]))
+        return {"hits": state["hits"] + candidates}
 
     def document_guardrails(self, state: WorkflowState):
         trace = state["trace"]

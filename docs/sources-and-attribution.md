@@ -20,3 +20,5 @@
 CFQA测试题来源于[ygan/CFQA固定提交](https://github.com/ygan/CFQA/tree/61c9ec3c4335d0411a1735cd228af8b3ead114fc)，原许可为MIT，Copyright (c) 2025 ygan。许可和原始测试划分保存在data/external/cfqa，选取记录保留上游ID、题干、参考答案和页码。
 
 外部评测使用[海天味业2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-04-26/1216595423.PDF)，PDF全文191页，源文件SHA-256为b23d6decaa7ea3007ce920927c3bbc0c07246f2832abe49e221a715b97cc03c9。该报告用于独立评测索引，其来源与抽样协议见data/benchmarks/cfqa/manifest.json。
+
+S3公告搜索请求参数以[巨潮官网全文搜索前端源码](https://static.cninfo.com.cn/new/js/app/disclosure/fulltextsearch/search_new.js)为依据。实际命中[贵州茅台2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF)与[比亚迪2022年年度报告](https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF)。抓取时间、文件校验值与逐题引用见reports/e10_web.json和data/online本地快照；全文未加入Git，版权归原权利人。

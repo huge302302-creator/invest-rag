@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "db93c4d",
+  "status": "passed",
+  "scope": "默认关闭联网，E1–E6、E8–E9及CFQA完整答案引用与S2相等，去除观测量及新增字段report/null默认值",
+  "allowed_additions": [
+    "source_type=report与fetched_at=null兼容默认值",
+    "health的web关闭能力说明，启用或其他配置值不豁免"
+  ],
+  "checks": [
+    {
+      "baseline_report": "evaluation.json",
+      "current_report": "evaluation.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "experiments.json",
+      "current_report": "experiments.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "answers.json",
+      "current_report": "answers.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "e6_guardrails.json",
+      "current_report": "e6_guardrails.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "e8_router.json",
+      "current_report": "e8_router.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "e9_memory.json",
+      "current_report": "e9_memory.json",
+      "identical": true
+    },
+    {
+      "baseline_report": "blind_s2.json",
+      "current_report": "blind_s3.json",
+      "identical": true
+    }
+  ]
+}

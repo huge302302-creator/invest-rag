@@ -108,6 +108,7 @@ def main():
     ]
     lines += new_experiments_lines()
     lines += baseline_lines()
+    lines += evolution_lines()
     (ROOT / "docs/evaluation.md").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -196,7 +197,7 @@ def new_experiments_lines():
 
 
 def baseline_lines():
-    lines = ["", "## S1 最近一次复核", ""]
+    lines = ["", "## 最近一次工程复核", ""]
     review = load("review.json")
     if review:
         reviewed_at = datetime.fromisoformat(review["created_at"]).astimezone(timezone(timedelta(hours=8)))
@@ -225,7 +226,7 @@ def baseline_lines():
                   f"采用全部来源覆盖@3作为主指标，增益 {decision['gain_percentage_points']:.2f} 个百分点，"
                   f"HTTP P95 倍率 {decision['p95_ratio']:.2f}。{decision['reason']}", ""]
     blind = load("blind_v1.json")
-    lines += ["### 外部独立盲测", ""]
+    lines += ["### 公开外部留出评测", ""]
     if blind and blind.get("status") == "completed":
         lines += [f"题集来源 {blind['dataset_author']}，SHA-256 `{blind['dataset_sha256']}`，"
                   f"共{blind['questions']}题。",
@@ -252,6 +253,35 @@ def baseline_lines():
               ".\\.venv\\Scripts\\python.exe scripts/decide_rerank.py",
               ".\\.venv\\Scripts\\python.exe scripts/render_report.py", "```", ""]
     return lines
+
+
+def evolution_lines():
+    lines = ["", "## S2 框架迁移验收", ""]
+    s2 = load("s2-equivalence.json")
+    if s2:
+        lines += [f"基线提交 `{s2['baseline_commit']}`，状态 {s2['status']}。{s2['scope']}。",
+                  "受保护模块未修改，ask签名与正文AST保持相同。完整逐项摘要在reports/s2-equivalence.json。"]
+    e10 = load("e10_web.json")
+    lines += ["", "## E10 固定规则联网检索", ""]
+    if e10:
+        lines += [f"提供方 {e10['provider']}。口径 {e10['scope']}。",
+                  f"{e10['positive_count']}条本地缺报告正例的回答覆盖率从{pct(e10['before_coverage'])}到{pct(e10['after_coverage'])}，"
+                  f"无证据负例回答率{pct(e10['unsupported_answer_rate'])}，"
+                  f"网页夹带指令样例隔离{e10['injection_isolated']}/{e10['injection_count']}。",
+                  "", "| 题号 | 问题 | 联网后状态 | 来源与抓取时间 |", "| --- | --- | --- | --- |"]
+        for row in e10["cases"]:
+            citations = row["response"]["citations"]
+            sources = "；".join(f"[PDF p{c['page']}]({c['source_url']}) {c['fetched_at']}" for c in citations) or "无引用"
+            lines.append(f"| {row['id']} | {row['question']} | {row['after_status']} | {sources} |")
+        lines += ["", *e10["limitations"],
+                  "", "网页候选使用更严格的双阈值0.53/0.50。全文在编码前扫描，发现注入时整份丢弃。"
+                  "报告入库走原ingest/build，向量缓存复用不变内容。默认本地路径不联网。"]
+    else:
+        lines.append("未运行，暂无联网覆盖结果。")
+    s3 = load("s3-regressions.json")
+    if s3:
+        lines += ["", f"S3本地回归 {s3['status']}，基线 `{s3['baseline_commit']}`。{s3['scope']}。"]
+    return lines + [""]
 
 
 if __name__ == "__main__":

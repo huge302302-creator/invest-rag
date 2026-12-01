@@ -12,6 +12,12 @@ class RAGService:
         self.retriever = Retriever(store, encoder, settings, reranker)
         self.router = Router(self.retriever.companies)
         self.metrics = Metrics()
+        self.web_retriever = None
+        if settings.web_enabled:
+            from invest_rag.data.cninfo import CNInfoSource
+            from invest_rag.retrieval.web import WebSearchRetriever
+
+            self.web_retriever = WebSearchRetriever(CNInfoSource(settings.web_cache_dir), encoder, settings)
         self.workflow = RAGWorkflow(self)
 
     def ask(
@@ -110,4 +116,7 @@ class RAGService:
             "llm_enabled": os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
             "glossary_terms": len(DEFINITIONS),
             "index": self.store.manifest,
+            "web": {"enabled": self.web_retriever is not None,
+                    "provider": "cninfo_annual_report_title_search",
+                    "threshold_margin": self.settings.web_threshold_margin},
         }

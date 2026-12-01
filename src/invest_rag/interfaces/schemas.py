@@ -1,5 +1,7 @@
 """对外响应契约：answer / citations / strategy / gate_reason / trace_id（其余字段为补充，不替代这五项）。"""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -22,6 +24,8 @@ class Citation(BaseModel):
     bm25_score: float
     coverage: float
     rerank_score: float | None = None
+    source_type: Literal["report", "web", "quote"] = "report"
+    fetched_at: str | None = None
 
     model_config = {"populate_by_name": True}
 
@@ -64,6 +68,8 @@ class AnswerResponse(BaseModel):
                     bm25_score=source["bm25_score"],
                     coverage=source["coverage"],
                     rerank_score=source.get("rerank_score"),
+                    source_type=chunk.get("source_type", "report"),
+                    fetched_at=chunk.get("fetched_at"),
                 )
             )
         return cls(

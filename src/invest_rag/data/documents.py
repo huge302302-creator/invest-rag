@@ -102,6 +102,7 @@ def load_chunks(directory: Path, size=500, overlap=100) -> list[Chunk]:
                         end=end,
                         parent_text=text,
                         **{key: meta[key] for key in REQUIRED},
+                        **{key: meta[key] for key in ["source_type", "fetched_at"] if key in meta},
                     )
                 )
     if not chunks:

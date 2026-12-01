@@ -123,7 +123,9 @@ RAG_RERANKER_MODEL=
 .\.venv\Scripts\python.exe scripts/review_baseline.py       # 宿主机检查与报告
 .\.venv\Scripts\python.exe scripts/benchmark_latency.py     # 预热30次后，100次HTTP问答
 .\.venv\Scripts\python.exe scripts/check_regressions.py     # 与4abdf4d质量基线核对
-.\.venv\Scripts\python.exe scripts/check_migration.py       # S2与S1完整结果及受保护源码核对
+.\.venv\Scripts\python.exe scripts/check_migration.py       # S2阶段专用验收，冻结结果见s2-equivalence.json
+.\.venv\Scripts\python.exe scripts/evaluate_web.py --live  # E10巨潮全文检索，首次获取快照
+.\.venv\Scripts\python.exe scripts/check_web_regressions.py # S3默认本地路径与S2对照
 ```
 
 GitHub Actions（`.github/workflows/ci.yml`）在 Python 3.12/3.13 上跑 ruff、mypy、pytest 与覆盖率；评测脚本依赖本机模型与索引，只在本地运行。
@@ -151,7 +153,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           115 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配
+tests/           135 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
@@ -165,3 +167,5 @@ reports/         真实运行结果与截图
 进化任务按依赖逐阶段验收，记录在[进度看板](docs/evolution-progress.md)。S1采用[CFQA公开外部30题](data/benchmarks/cfqa/README.md)，使用海天味业2022年报全文的独立评测索引，首轮状态标签30/30匹配、正例参考页13/15命中。原题与参考答案来自固定提交，来源、许可、索引范围和局限保存在清单与评测报告中。
 
 S2已完成LangChain接入、预过滤FAISS、RRF融合、ChatModel回退和LangGraph编排迁移。E1–E9及CFQA的答案、来源与trace步骤对照S1保持相等，见[迁移记录](docs/migration-langchain.md)。
+
+S3新增可选的巨潮年度报告联网检索、来源时间与类型、全文注入隔离，以及fetch-announcements→build导入流程。命令行ask加--web或服务端设置RAG_ENABLE_WEB=true开启。E10缺报告正例覆盖从0/4提升至2/4，10条注入样例全部隔离，默认本地评测不变。范围、复现与限制见[联网来源说明](docs/web-sources.md)。

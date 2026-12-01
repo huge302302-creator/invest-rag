@@ -17,9 +17,16 @@ class Chunk:
     start: int = 0
     end: int = 0
     parent_text: str = ""
+    source_type: str = "report"
+    fetched_at: str | None = None
 
     def to_dict(self):
-        return asdict(self)
+        result = asdict(self)
+        # 旧本地语料的序列化与指纹保持兼容。
+        if self.source_type == "report" and self.fetched_at is None:
+            result.pop("source_type")
+            result.pop("fetched_at")
+        return result
 
 
 @dataclass

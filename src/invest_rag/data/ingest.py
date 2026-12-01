@@ -8,11 +8,12 @@ from pathlib import Path
 import yaml
 
 from .documents import read_document
-from .manifest import digest
+from .manifest import digest, validate_metadata
 
 
 def ingest_file(
-    source: Path, directory: Path, company: str, period: str, doc_type: str, source_url: str, title=None
+    source: Path, directory: Path, company: str, period: str, doc_type: str, source_url: str, title=None,
+    source_type="report", fetched_at=None,
 ):
     if source.suffix.lower() not in {".md", ".txt", ".pdf"}:
         raise ValueError("仅支持 Markdown、TXT 和带文本层的 PDF")
@@ -36,6 +37,9 @@ def ingest_file(
         doc_type=doc_type,
         source_url=source_url,
     )
+    if source_type != "report" or fetched_at is not None:
+        metadata.update(source_type=source_type, fetched_at=fetched_at)
+    validate_metadata(metadata, source.name)
     if source.suffix.lower() == ".pdf":
         shutil.copyfile(source, target)
         sidecar = target.with_suffix(".pdf.json")

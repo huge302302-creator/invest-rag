@@ -1,13 +1,13 @@
 # InvestRAG 进化进度
 
-按用户提供的《InvestRAG进化任务书》v1.0执行，跳过日历编排，保留阶段前置条件及不退化验收。最初基线为4abdf4d，S1冻结提交为a80200e。当前分支为feat/langgraph。
+按用户提供的《InvestRAG进化任务书》v1.0执行，跳过日历编排，保留阶段前置条件及不退化验收。最初基线为4abdf4d，S1冻结提交为a80200e，S2冻结提交为db93c4d。当前分支为feat/web-sources。
 
 | 阶段 | 状态 | 验收情况 |
 | --- | --- | --- |
 | S1 本地加固 | 已完成 | E7、两组各100次HTTP基准、108项测试、不退化检查与CFQA公开外部30题首轮记录已完成 |
 | S2 工作流化 | 已完成 | 115项测试，E1–E9与CFQA完整输出对照一致，受保护模块未改 |
-| S3 联网数据 | 前置验收已具备 | 开始核验官方来源、robots与联网接口 |
-| S4 单工具反馈环 | 待前置验收 | 依赖S3新增覆盖及护栏验证 |
+| S3 联网数据 | 已完成（巨潮年度报告范围） | E10缺报告覆盖0/4→2/4，负例0/2硬答，10/10注入隔离，本地评测不变 |
+| S4 单工具反馈环 | 待配置真实模型 | 项目未配置LLM密钥与模型，E11尚未运行 |
 | S5 多工具Agent | 待前置验收 | 依赖S4及连续三次E11验收 |
 | S6 产品化 | 可选 | 根据多人使用需求决定 |
 
@@ -39,3 +39,11 @@ HTTP基准分别启动专属本机进程，显式关闭在线LLM。以30条开�
 S2任务中的元数据预过滤需要额外适配。核对LangChain Community官方FAISS实现后，可见similarity_search_with_score_by_vector先执行index.search，再遍历结果应用filter。迁移时应保留当前先筛出合格分块、再构建子索引的路径，封装为VectorStore接口，验证稀有主体不会被全库Top-k挤出。[官方FAISS源码](https://github.com/langchain-ai/langchain-community/blob/main/libs/community/langchain_community/vectorstores/faiss.py)
 
 接入器、文本切分器和融合器均以已有Chunk及Hit契约做适配。PDF页码、原文字符偏移、父页文本、RRF分数和去重标识已列入逐题对照。完整迁移记录与状态图见docs/migration-langchain.md，验收明细见reports/s2-equivalence.json。
+
+## S3 联网来源与验收
+
+实现限定官方域名、robots检查、每主机至少1秒限频、附件校验、可回放快照及全文预扫描。Citation增加来源类型与抓取时间。外部候选采用更严格的0.53/0.50双阈值，默认本地路径关闭联网，现有索引指纹保持兼容。
+
+E10的2个成功案例来自茅台2022、比亚迪2022年报；另外2个公司查询未返回可用公告。覆盖率仅表示返回了带原文引用的回答，答案正确性保留人工空项。旧E5继续针对固定本地语料，新增来源改变证据条件的题另计E10。真实全文导入与重复构建在隔离目录验证，未改变默认生产语料。
+
+范围、运行命令、意外与限制见docs/web-sources.md。原始结果在reports/e10_web.json、s3-regressions.json、s3-ingest.json。

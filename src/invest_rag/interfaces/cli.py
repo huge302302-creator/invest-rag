@@ -1,5 +1,7 @@
 import argparse
 import json
+import os
+from dataclasses import replace
 
 from invest_rag.core.config import Settings
 from invest_rag.core.pipeline import RAGService
@@ -10,7 +12,7 @@ from invest_rag.retrieval.rerank import resolve_reranker
 
 
 def load_service(settings=None):
-    settings = settings or Settings()
+    settings = settings or replace(Settings(), web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true")
     encoder = BGEEncoder(settings.model, settings.cache_dir)
     return RAGService(IndexStore.load(settings, encoder), encoder, settings, resolve_reranker(settings))
 
@@ -37,6 +39,10 @@ def main():
     ask.add_argument("--strategy", choices=["hybrid", "dense", "bm25"], default="hybrid")
     ask.add_argument("--json", action="store_true")
     ask.add_argument("--llm", action="store_true", help="显式启用 API 证据压缩，可能产生 API 费用")
+    ask.add_argument("--web", action="store_true", help="固定规则检索巨潮年报全文，联网内容先过护栏")
+    fetch = sub.add_parser("fetch-announcements", help="限频获取巨潮年度报告并导入，随后显式build")
+    fetch.add_argument("--company", required=True)
+    fetch.add_argument("--period", required=True)
     serve = sub.add_parser("serve", help="启动本地界面与 REST API")
     serve.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
@@ -46,7 +52,27 @@ def main():
         uvicorn.run("invest_rag.interfaces.api:app", host="127.0.0.1", port=args.port)
         return
     settings = Settings()
-    if args.command == "import":
+    if args.command == "fetch-announcements":
+        from invest_rag.data.cninfo import CNInfoSource
+        from invest_rag.data.ingest import ingest_file
+
+        source = CNInfoSource(settings.web_cache_dir)
+        try:
+            documents = source.reports(args.company, args.period)
+            for document in documents:
+                try:
+                    target = ingest_file(document["path"], settings.corpus_dir, args.company, args.period,
+                                         "年报", document["source_url"], document["title"],
+                                         fetched_at=document["fetched_at"])
+                    print(f"已导入：{target}")
+                except ValueError as exc:
+                    if "相同文档及元数据已存在" not in str(exc):
+                        raise
+                    print(str(exc))
+            print(f"找到{len(documents)}份可用年报。导入后运行 invest-rag build，增量向量缓存会复用已有内容。")
+        finally:
+            source.client.close()
+    elif args.command == "import":
         from pathlib import Path
 
         from invest_rag.data.ingest import ingest_file
@@ -65,7 +91,7 @@ def main():
         encoder = BGEEncoder(settings.model, settings.cache_dir)
         print(json.dumps(IndexStore.build(settings, encoder).manifest, ensure_ascii=False, indent=2))
     else:
-        service = load_service(settings)
+        service = load_service(replace(settings, web_enabled=args.web))
         filters = {k: v for k, v in {"company": args.company, "period": args.period}.items() if v}
         answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm)
         print(json.dumps(AnswerResponse.from_answer(answer).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)

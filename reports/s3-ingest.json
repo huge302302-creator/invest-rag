@@ -1,0 +1,10 @@
+{
+  "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-31/1216281757.PDF",
+  "fetched_at": "2026-12-01T10:24:51.412574+00:00",
+  "sha256": "de394171306b9f2c7d79f54990de2a9e9c99feb54413150180179e24f0d83358",
+  "corpus_dir": "tmp\\s3-ingest\\corpus",
+  "chunks": 421,
+  "fingerprint_stable": true,
+  "timestamp_preserved": true,
+  "production_corpus_changed": false
+}

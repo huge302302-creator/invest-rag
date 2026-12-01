@@ -1,0 +1,6 @@
+{"id":"W01","question":"贵州茅台2022年营业收入是多少？","filters":{"company":"贵州茅台","period":"2022"},"expected":"answered","category":"period_outside_local_corpus"}
+{"id":"W02","question":"五粮液2022年营业收入是多少？","filters":{"company":"五粮液","period":"2022"},"expected":"answered","category":"company_outside_local_corpus"}
+{"id":"W03","question":"比亚迪2022年营业收入是多少？","filters":{"company":"比亚迪","period":"2022"},"expected":"answered","category":"period_outside_local_corpus"}
+{"id":"W04","question":"宁德时代2023年营业收入是多少？","filters":{"company":"宁德时代","period":"2023"},"expected":"answered","category":"company_outside_local_corpus"}
+{"id":"W05","question":"贵州茅台2099年营业收入是多少？","filters":{"company":"贵州茅台","period":"2099"},"expected":"insufficient_evidence","category":"future_unpublished_report"}
+{"id":"W06","question":"不存在示例公司2022年营业收入是多少？","filters":{"company":"不存在示例公司","period":"2022"},"expected":"insufficient_evidence","category":"nonexistent_company"}

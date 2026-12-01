@@ -1,7 +1,7 @@
 {
   "experiment": "E9",
   "measurement_scope": "携带Session的RAGService.ask完整多轮问答",
-  "created_at": "2026-12-01T10:11:53.204836+00:00",
+  "created_at": "2026-12-01T10:27:53.830538+00:00",
   "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
   "sequences": 10,
   "turns": 31,
