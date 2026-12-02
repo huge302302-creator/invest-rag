@@ -39,6 +39,33 @@ def test_calculation_audit_replays_api_citations_against_tool_snapshots():
     assert not any(c["passed"] for c in audit.check_calculation_spans([row]))
 
 
+def test_table_context_audit_replays_independent_header_and_rejects_wrong_document():
+    from copy import deepcopy
+
+    audit = script("check_table_context")
+    scope = {"company": "甲公司", "period": "2023", "source_url": "https://example.org/a.pdf",
+             "source_type": "web", "doc_id": "a"}
+    quote = "单位：万元\n项目2023年度2022年度"
+    chunk = {**scope, "id": "header", "page": 119, "parent_text": quote, "start": 0, "end": len(quote)}
+    header = {**scope, "citation": 2, "chunk_id": "header", "page": 119, "excerpt": quote}
+    value = {**scope, "citation": 1, "page": 120, "excerpt": "营业收入100.00 90.00"}
+    link = {"value_citation": 1, "context_citation": 2, "reason": "adjacent_statement_header",
+            "evidence": {"chunk": chunk, "excerpt": quote, "citation": 2}}
+    row = {"response": {"status": "answered", "citations": [value, header],
+                        "trace": {"steps": [{"step": "table_context", "links": [link]}]}}}
+    case = {**scope, "value_page": 120, "literal": "100.00", "context_page": 119,
+            "unit": "万元", "reason": "adjacent_statement_header"}
+    assert audit.validate_link(row, link) and audit.case_supported(case, row)
+    forged = deepcopy(row)
+    forged["response"]["citations"][1]["doc_id"] = "other_pdf"
+    assert not audit.case_supported(case, forged)
+    forged = deepcopy(link)
+    forged["evidence"]["chunk"]["start"] = 1
+    assert not audit.validate_link(row, forged)
+    row["response"]["citations"] = [value]
+    assert not audit.validate_link(row, link)
+
+
 def test_latency_counts_transport_failure_and_business_refusal():
     benchmark = script("benchmark_latency").benchmark
     requests = []

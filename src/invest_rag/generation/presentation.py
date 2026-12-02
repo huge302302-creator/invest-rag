@@ -9,7 +9,7 @@ SYMBOLS = {"subtract": "−", "add": "+", "ratio": "÷", "percent_change": "相�
 SOURCE_LABELS = {"report": "本地报告", "local": "本地报告", "web": "联网报告", "quote": "行情快照"}
 
 
-def render_multi_answer(sources, calculations, definitions):
+def render_multi_answer(sources, calculations, definitions, context_links=()):
     by_number = {s["citation"]: s for s in sources}
     lines = ["以下为可核对的原文证据，保留报告中的单位与口径："]
     for source in sources:
@@ -20,6 +20,8 @@ def render_multi_answer(sources, calculations, definitions):
         if chunk.get("fetched_at"):
             lines.append(f"抓取时间：{chunk['fetched_at']}")
         lines.append(source["excerpt"])
+    for link in context_links:
+        lines.append(f"\n单位与表头依据：数值引文 [{link['value_citation']}] 对应补充引文 [{link['context_citation']}]。")
     for item in calculations:
         def operand(side):
             number = item[side]

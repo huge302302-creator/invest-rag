@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-02T07:30:56.706991+00:00",
+  "status": "passed",
+  "checks": {
+    "m02_reported_revenue_and_unit": true,
+    "calculation_operands_in_final_quotes": true
+  },
+  "evaluation_report": "e12_agent_table_context.json",
+  "evaluation_sha256": "fe57e4d77ce9b2f6fbc2a7c90409ca9782edf56e678793516f8f3bac7cbfd1b2",
+  "m02_reference": {
+    "source_url": "https://static.cninfo.com.cn/finalpage/2023-04-29/1216689063.PDF",
+    "variants": [
+      [
+        53,
+        "7,396,864.07",
+        "万元"
+      ],
+      [
+        12,
+        "73,968,640,704.54",
+        "单位：元"
+      ]
+    ]
+  },
+  "strict_m02_reference_supported": false,
+  "calculation_spans": [
+    {
+      "case": "M08",
+      "side": "left",
+      "source": 1,
+      "passed": true
+    },
+    {
+      "case": "M08",
+      "side": "right",
+      "source": 3,
+      "passed": true
+    }
+  ],
+  "limitations": "仅验证指定开发题的已知收入表述和计算引用范围；未覆盖全部财务语义，也未代替人工抽检。"
+}

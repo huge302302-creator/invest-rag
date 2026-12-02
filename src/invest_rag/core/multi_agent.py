@@ -13,6 +13,7 @@ from invest_rag.generation.context import excerpt
 from invest_rag.generation.planner import PlannerChat
 from invest_rag.generation.presentation import render_multi_answer
 from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
+from invest_rag.retrieval.table_context import resolve_table_context
 from invest_rag.tools.calculator import number_catalog
 from invest_rag.tools.registry import ToolRegistry
 
@@ -205,6 +206,42 @@ class MultiToolWorkflow(AgentWorkflow):
             return "stop"
         return "generate" if self.sufficient(state) else "plan"
 
+    def agent_generation(self, state):
+        output = super().agent_generation(state)
+        result = output.get("result")
+        if result is None or result.status != "answered":
+            return output
+        stores = [self.service.store]
+        web = self.service.web_retriever
+        if web is not None:
+            stores.extend(index.store for index in getattr(web, "indexes", {}).values())
+        hits = list(state["hits"])
+        links: list[dict] = []
+        extra_sources: list[dict] = []
+        for source in result.sources:
+            context = resolve_table_context(hits[source["citation"] - 1], source["excerpt"], state["question"], stores)
+            if context["missing"]:
+                state["trace"].set(gate_reason="missing_table_context", table_context_missing={
+                    "citation": source["citation"], "fields": context["missing"]})
+                return {"result": self.refused(state, "金额引文缺少可核验的单位依据，暂不能回答。", "insufficient_evidence")}
+            for header in context["headers"]:
+                found = next((s for s in [*result.sources, *extra_sources]
+                              if s["chunk"]["id"] == header["hit"].chunk.id), None)
+                if found is None:
+                    if len(result.sources) + len(extra_sources) >= 6:
+                        state["trace"].set(gate_reason="table_context_citation_limit")
+                        return {"result": self.refused(state, "单位与表头证据超出本次引用容量，暂不能完整回答。", "insufficient_evidence")}
+                    hits.append(header["hit"])
+                    found = {**header["hit"].to_dict(), "citation": len(hits), "excerpt": header["quote"]}
+                    extra_sources.append(found)
+                links.append({"value_citation": source["citation"], "context_citation": found["citation"],
+                              "reason": header["reason"], "evidence": found})
+        if links:
+            result.sources.extend(extra_sources)
+            validate_selections({"evidence": [{"source": s["citation"], "quote": s["excerpt"]} for s in result.sources]}, hits)
+            state["trace"].step("table_context", links=links)
+        return {**output, "hits": hits, "supported": hits}
+
     def reflection(self, state):
         result = state["result"]
         if not self.required_pairs(state["question"], state["effective"]) <= {
@@ -231,7 +268,8 @@ class MultiToolWorkflow(AgentWorkflow):
                 if not start <= number["start"] < number["end"] <= start + len(source["excerpt"]):
                     state["trace"].set(gate_reason="calculation_span_not_quoted")
                     return {"result": self.refused(state, "计算数值未出现在最终引文范围内，暂不能回答。", "insufficient_evidence")}
-        result.answer = render_multi_answer(result.sources, state["calculations"], state["definitions"])
+        context_links = [link for step in state["trace"].steps if step["step"] == "table_context" for link in step["links"]]
+        result.answer = render_multi_answer(result.sources, state["calculations"], state["definitions"], context_links)
         sources = [{"source": s["citation"], "quote": s["excerpt"],
                     "provenance": {k: s["chunk"][k] for k in ["company", "period", "title", "source_url", "page", "source_type", "fetched_at"]}}
                    for s in result.sources]

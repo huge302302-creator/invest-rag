@@ -1,0 +1,2 @@
+{"id":"TC01","e12_id":"M03","company":"比亚迪","period":"2022","source_url":"https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF","value_page":214,"literal":"424,060,635","context_page":143,"unit":"千元","reason":"financial_statement_unit_declaration"}
+{"id":"TC02","e12_id":"M04","company":"宁德时代","period":"2023","source_url":"https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF","value_page":120,"literal":"40,091,704.49","context_page":119,"unit":"万元","reason":"adjacent_statement_header"}

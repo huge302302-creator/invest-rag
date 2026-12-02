@@ -1,6 +1,6 @@
 # E12人工抽检
 
-当前对应reports/e12_agent_quality.json。M01本轮引用PDF第100页，旧轮次的第52页保留在历史抽检表。
+对应reports/e12_agent_table_context.json，旧轮次结果及抽检表另行保留。
 
 固定哈希抽取3/12题，满足至少20%。评分待用户审阅，未自动填为通过。
 

@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-02T07:30:56.497761+00:00",
+  "status": "passed",
+  "scope": "同一12题开发集中的两条金额/单位跨页断言；不计作独立题集或人工正确率",
+  "checks": {
+    "two_known_cross_page_cases_supported": true,
+    "all_context_links_replayable": true,
+    "e12_automatic_checks_passed": true
+  },
+  "rows": [
+    {
+      "id": "TC01",
+      "e12_id": "M03",
+      "company": "比亚迪",
+      "period": "2022",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2023-03-29/1216246589.PDF",
+      "value_page": 214,
+      "literal": "424,060,635",
+      "context_page": 143,
+      "unit": "千元",
+      "reason": "financial_statement_unit_declaration",
+      "baseline_supported": false,
+      "current_supported": true
+    },
+    {
+      "id": "TC02",
+      "e12_id": "M04",
+      "company": "宁德时代",
+      "period": "2023",
+      "source_url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF",
+      "value_page": 120,
+      "literal": "40,091,704.49",
+      "context_page": 119,
+      "unit": "万元",
+      "reason": "adjacent_statement_header",
+      "baseline_supported": false,
+      "current_supported": true
+    }
+  ],
+  "context_links_checked": 2,
+  "dataset_sha256": "46797b75e1f4e48b8bd15431eb89bb86e51cb2e99d1ea6496dedf74afee417bc",
+  "report": "e12_agent_table_context.json",
+  "report_sha256": "fe57e4d77ce9b2f6fbc2a7c90409ca9782edf56e678793516f8f3bac7cbfd1b2",
+  "baseline": "e12_agent_quality.json",
+  "baseline_sha256": "180f99d7fd6bd3aacec933d1d6329518b769c2496e093d683897fa1cafbe643f",
+  "human_correctness": null
+}

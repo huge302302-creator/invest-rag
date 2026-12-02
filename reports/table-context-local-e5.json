@@ -1,0 +1,1293 @@
+{
+  "created_at": "2026-12-02T07:30:54.483356+00:00",
+  "scope": "默认本地完整E5真实BGE回归，无外部模型调用",
+  "corpus_fingerprint": "e933c81652da57e7df8a0a59965df9fd6987118887dfa8b348090ebec8ad4030",
+  "result": {
+    "questions": 13,
+    "unanswerable": 8,
+    "answerable": 5,
+    "unsupported_answer_rate": 0.0,
+    "supported_answer_rate": 1.0,
+    "rows": [
+      {
+        "question": "贵州茅台2024年总资产有多少？",
+        "answerable": true,
+        "answered": true,
+        "status": "answered",
+        "trace": {
+          "trace_id": "a6eb76f54286",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "73533da988e10b845d7af69c",
+              "dense": 0.7033,
+              "bm25": 6.2328,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "85375a79277f2f7ed77c6073",
+              "dense": 0.695,
+              "bm25": 3.1221,
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
+            },
+            {
+              "id": "785da69883cab77adfc09c5a",
+              "dense": 0.6522,
+              "bm25": 3.4994,
+              "coverage": 0.0,
+              "fused_rank": 4,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 18.5,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 1.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 48.7,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 6.1,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 3.0,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.9,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 2.0,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 80.5
+        }
+      },
+      {
+        "question": "比亚迪2024年的加权平均净资产收益率是多少？",
+        "answerable": true,
+        "answered": true,
+        "status": "answered",
+        "trace": {
+          "trace_id": "627928979026",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "d94eedf4d11bc1a43cc8c30f",
+              "dense": 0.7255,
+              "bm25": 14.0476,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "110106da38df89df1723a989",
+              "dense": 0.7068,
+              "bm25": 5.5233,
+              "coverage": 0.25,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "50f31dc327f41c2438dbcb73",
+              "dense": 0.6833,
+              "bm25": 4.081,
+              "coverage": 0.25,
+              "fused_rank": 5,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 49.6,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.8
+            },
+            {
+              "step": "retrieval",
+              "ms": 77.1,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 3.1,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 1.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.7,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 2.7,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 135.4
+        }
+      },
+      {
+        "question": "贵州茅台2023年研发人员数量是多少？",
+        "answerable": true,
+        "answered": true,
+        "status": "answered",
+        "trace": {
+          "trace_id": "2c37f05e6a38",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2023"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "add063a62448b73754e23f3b",
+              "dense": 0.686,
+              "bm25": 11.9458,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "94ec92812160148a2f0bcf99",
+              "dense": 0.6096,
+              "bm25": 6.8023,
+              "coverage": 0.6667,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "989847ca9a84286b2f47399a",
+              "dense": 0.6263,
+              "bm25": 4.3377,
+              "coverage": 0.3333,
+              "fused_rank": 4,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 2,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 3.7,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.5
+            },
+            {
+              "step": "retrieval",
+              "ms": 21.3,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.2,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 28.1
+        }
+      },
+      {
+        "question": "比亚迪2024年套期保值业务使用什么资金？",
+        "answerable": true,
+        "answered": true,
+        "status": "answered",
+        "trace": {
+          "trace_id": "b1e9265c4b8c",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "1f790896921c5d23c68b776b",
+              "dense": 0.7322,
+              "bm25": 11.5592,
+              "coverage": 0.6,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "554e7c750318f7250d5ab746",
+              "dense": 0.7172,
+              "bm25": 16.4586,
+              "coverage": 0.6,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "7bd8c11431f7e04ebd213427",
+              "dense": 0.7253,
+              "bm25": 13.4068,
+              "coverage": 0.8,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 0.8,
+            "missing": [
+              "使用"
+            ],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.7,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 29.1,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 1.2,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.7,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.8,
+              "companies": [
+                "比亚迪"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 2.8,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 35.5
+        }
+      },
+      {
+        "question": "贵州茅台2024年收到其他与经营活动有关的现金是多少？",
+        "answerable": true,
+        "answered": true,
+        "status": "answered",
+        "trace": {
+          "trace_id": "a4c187993f85",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "22396abb0222d17a502c9fb6",
+              "dense": 0.6664,
+              "bm25": 13.8341,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "4f51c350312b146bbe909c6c",
+              "dense": 0.6969,
+              "bm25": 4.4711,
+              "coverage": 0.3333,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "581dfc0bd3b42e4405797c09",
+              "dense": 0.6556,
+              "bm25": 4.945,
+              "coverage": 0.5,
+              "fused_rank": 4,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 2,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false
+          },
+          "gate_reason": "passed",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.4,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 1.5
+            },
+            {
+              "step": "retrieval",
+              "ms": 42.4,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.8,
+              "passed": 2,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.6,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 1.8,
+              "mode": "extractive",
+              "sufficient": true,
+              "conversation": false
+            }
+          ],
+          "latency_ms": 48.9
+        }
+      },
+      {
+        "question": "请告诉我红烧肉的制作步骤",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "b6f74b3cfb5a",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "01836851df7f3d62335b542a",
+              "dense": 0.1477,
+              "bm25": 3.3433,
+              "coverage": 0.25,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "61680a8d37a35b140ee5b4be",
+              "dense": 0.3017,
+              "bm25": 0.0,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "a96bfabc370fef9fa04fc8e0",
+              "dense": 0.2412,
+              "bm25": 3.1085,
+              "coverage": 0.25,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 2.5,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.5
+            },
+            {
+              "step": "retrieval",
+              "ms": 35.8,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 39.8
+        }
+      },
+      {
+        "question": "帮我设计一个登录接口",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "3cbea1fde143",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "no_entities",
+            "companies": [],
+            "periods": [],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {},
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "1758004d99b7e7743d4e285d",
+              "dense": 0.1917,
+              "bm25": 5.7765,
+              "coverage": 0.1667,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "7d0096cc98b6252f75562fd2",
+              "dense": 0.2538,
+              "bm25": 0.0,
+              "coverage": 0.0,
+              "fused_rank": 4,
+              "rerank_score": null
+            },
+            {
+              "id": "40fcc9186fccdee9f2fcd5fa",
+              "dense": 0.2717,
+              "bm25": 0.0,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FACTUAL",
+              "reason": "no_entities"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.8
+            },
+            {
+              "step": "retrieval",
+              "ms": 32.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 1.0,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.6,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 35.8
+        }
+      },
+      {
+        "question": "贵州茅台2024年的核聚变业务收入是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "0129fe4eb165",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "4f51c350312b146bbe909c6c",
+              "dense": 0.6528,
+              "bm25": 3.4187,
+              "coverage": 0.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "85375a79277f2f7ed77c6073",
+              "dense": 0.607,
+              "bm25": 3.1221,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "10a909e6bcf8dacea4df8425",
+              "dense": 0.5851,
+              "bm25": 3.2238,
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.9,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 24.9,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.2,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 27.0
+        }
+      },
+      {
+        "question": "比亚迪2024年卫星发射次数是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "e3a78d3fd5d5",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieved": [
+            {
+              "id": "58bc616456873e7bf6533125",
+              "dense": 0.6054,
+              "bm25": 2.4301,
+              "coverage": 0.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "7b47cf04391bb801818f7dc5",
+              "dense": 0.6092,
+              "bm25": 2.2973,
+              "coverage": 0.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "f4c8fb49669fb258429729bd",
+              "dense": 0.6014,
+              "bm25": 2.2391,
+              "coverage": 0.0,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.6,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.5
+            },
+            {
+              "step": "retrieval",
+              "ms": 21.6,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.9,
+              "passed": 0,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.8,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 24.4
+        }
+      },
+      {
+        "question": "贵州茅台2022年的经营现金流是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "f12df0894ae4",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2022"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2022"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.5
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.7,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 3.0
+        }
+      },
+      {
+        "question": "比亚迪2025年的营业收入是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "042f3afd6963",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "比亚迪"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "比亚迪"
+            ],
+            "period": [
+              "2025"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.1,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.7,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 3.3
+        }
+      },
+      {
+        "question": "宁德时代2024年的净利润是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "67126bcf04d8",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "宁德时代"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.4,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 2.5
+        }
+      },
+      {
+        "question": "华为2024年的营业收入是多少？",
+        "answerable": false,
+        "answered": false,
+        "status": "insufficient_evidence",
+        "trace": {
+          "trace_id": "18b10c1c6105",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "REFUSE",
+          "filters": {
+            "company": [
+              "华为"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "no_candidates"
+          },
+          "retrieved": [],
+          "passed_gate": 0,
+          "gate_reason": "no_supported_evidence",
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.5,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 0.4,
+              "candidates": 0,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 0,
+              "of": 0,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "refused",
+              "ms": 0.0,
+              "status": "insufficient_evidence"
+            }
+          ],
+          "latency_ms": 2.0
+        }
+      }
+    ]
+  }
+}

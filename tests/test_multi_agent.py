@@ -121,6 +121,37 @@ def test_candidates_reserve_room_for_all_six_company_year_pairs(service, monkeyp
     assert {(s["chunk"]["company"], s["chunk"]["period"]) for s in result.sources} == pairs
 
 
+@pytest.mark.parametrize("matching_header", [True, False])
+def test_cross_page_unit_is_separately_cited_or_request_refused(service, monkeypatch, matching_header):
+    from types import SimpleNamespace
+
+    from invest_rag.core.models import Hit
+
+    original = service.store.chunks[0]
+    body = "一、营业收入 100.00 90.00\n"
+    current = replace(original, id="amount", doc_id="pdf", page=120, text=body, parent_text=body, source_type="web")
+    header = "3、合并利润表\n单位：万元\n项目 2024年度 2023年度\n"
+    previous = replace(current, id="header", page=119, text=header, parent_text=header,
+                       company="甲公司" if matching_header else "乙公司")
+    web = SimpleNamespace(source=None, retrieve=lambda *a, **k: [Hit(current, 1, 1, 1, 1)],
+                          indexes={"pdf": SimpleNamespace(store=SimpleNamespace(chunks=[previous, current]))})
+    monkeypatch.setattr(service, "web_retriever", web)
+    action = {"tool": "web_search", "arguments": {"company": "甲公司", "period": "2024",
+              "question": "甲公司2024年营业收入", "search_query": "甲公司 2024 年度报告"}}
+    planner = FakePlanner([action])
+    result = MultiToolWorkflow(service, planner).graph.invoke(values(service, "甲公司2024年营业收入",
+                                                  {"company": "甲公司", "period": "2024"}))["result"]
+    if matching_header:
+        assert result.status == "answered" and [s["chunk"]["page"] for s in result.sources] == [120, 119]
+        assert "数值引文 [1] 对应补充引文 [2]" in result.answer and "单位：万元" in result.answer
+        link = next(s for s in result.trace["steps"] if s["step"] == "table_context")["links"][0]
+        assert link["reason"] == "adjacent_statement_header" and planner.reflections == 1
+        assert link["evidence"]["excerpt"] in previous.parent_text
+    else:
+        assert result.status == "insufficient_evidence" and result.trace["gate_reason"] == "missing_table_context"
+        assert not result.sources and planner.reflections == 0
+
+
 def test_calculation_number_outside_final_quote_is_rejected(service):
     class PartialQuote(FakePlanner):
         def select(self, question, hits, conversation, budget):
@@ -296,20 +327,24 @@ def test_quote_request_agent_matches_robots_policy_agent():
 
 def hanging_tool_worker(connection, settings):
     connection.recv()
-    connection.send({"tool_event": {"phase": "start", "id": "t1", "tool": "calculator"}})
+    connection.send({"tool_event": {"phase": "start", "id": "t1", "tool": "calculator",
+                                  "arguments": {"test_started_monotonic": time.monotonic()}}})
     time.sleep(10)
 
 
 def test_parent_enforces_individual_tool_timeout(service, monkeypatch):
     monkeypatch.setenv("RAG_LLM_API_KEY", "test-only")
     monkeypatch.setenv("RAG_LLM_MODEL", "test-only")
-    service.settings = replace(service.settings, agent_mode="multi", multi_max_seconds=6)
+    # Windows spawn导入耗时不属于工具执行；总墙钟预算由其他用例单独验证。
+    service.settings = replace(service.settings, agent_mode="multi", multi_max_seconds=15)
     runner = IsolatedAgentRunner(service, worker_target=hanging_tool_worker)
     started = time.monotonic()
     try:
         result = runner.ask("甲公司2024年营业收入", {"company": "甲公司", "period": "2024"}, "hybrid", "rrf", True, True, None, "")
-        assert result.status == "budget_exceeded" and time.monotonic() - started < 5
+        assert result.status == "budget_exceeded" and time.monotonic() - started < 16
         assert result.trace["agent"]["error"] == "tool_timeout:calculator" and runner.process is None
         assert result.trace["tools"][0]["tool"] == "calculator"
+        tool_started = result.trace["tools"][0]["arguments"]["test_started_monotonic"]
+        assert 1 <= time.monotonic() - tool_started < 3
     finally:
         runner.close()
