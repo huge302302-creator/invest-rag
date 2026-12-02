@@ -30,6 +30,9 @@ class AgentChat:
     def selection_documents(self, hits, quotes):
         return [{"source": i, "quote": quote} for i, quote in enumerate(quotes, 1)]
 
+    def evidence_excerpt(self, question, hit, companies):
+        return excerpt(question, hit, companies)
+
     def invoke(self, messages, budget, purpose, max_output):
         record = budget.reserve(messages, max_output, purpose)
         chat = EvidenceChatModel(model_name=os.environ["RAG_LLM_MODEL"],
@@ -69,7 +72,7 @@ class AgentChat:
 
     def select(self, question, hits, conversation, budget):
         companies = sorted({h.chunk.company for h in hits})
-        quotes = [excerpt(question, hit, companies) for hit in hits]
+        quotes = [self.evidence_excerpt(question, hit, companies) for hit in hits]
         payload = self.invoke([
             {"role": "system", "content": self.selection_instructions},
             {"role": "user", "content": json.dumps({"question": question, "conversation": conversation,

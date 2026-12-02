@@ -1,0 +1,97 @@
+{
+  "baseline_commit": "3b43b55",
+  "automatic_status": "passed",
+  "scope": "E1–E6/E8/E9及CFQA实际复跑逐字段比较；旧会话源与ask保持不变，新分层/Redis模块由用户新需求授权加入",
+  "checks": [
+    {
+      "baseline_report": "evaluation.json",
+      "current_report": "evaluation.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "experiments.json",
+      "current_report": "experiments.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "answers.json",
+      "current_report": "answers.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e6_guardrails.json",
+      "current_report": "e6_guardrails.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e8_router.json",
+      "current_report": "e8_router.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "e9_memory.json",
+      "current_report": "e9_memory.json",
+      "passed": true
+    },
+    {
+      "baseline_report": "blind_s5.json",
+      "current_report": "blind_platform.json",
+      "passed": true
+    },
+    {
+      "protected_legacy_sources": [
+        "src/invest_rag/guardrails",
+        "src/invest_rag/retrieval/router.py",
+        "src/invest_rag/generation/gate.py",
+        "src/invest_rag/memory/session.py",
+        "src/invest_rag/memory/budget.py",
+        "src/invest_rag/memory/compact.py",
+        "src/invest_rag/memory/__init__.py",
+        "src/invest_rag/interfaces/schemas.py",
+        "web/app.js"
+      ],
+      "passed": true,
+      "changed": []
+    },
+    {
+      "ask_signature_and_body_unchanged": true,
+      "passed": true
+    },
+    {
+      "integration_report": "mcp-crag-verified.json",
+      "passed": true
+    },
+    {
+      "integration_report": "layered-memory.json",
+      "passed": true
+    },
+    {
+      "integration_report": "e13_corrective_verified.json",
+      "passed": true
+    },
+    {
+      "known_wuliangye_revenue_and_unit": true,
+      "passed": true
+    },
+    {
+      "known_catl_unit_and_year_header": true,
+      "passed": true
+    },
+    {
+      "calculation_literals_in_final_quotes": true,
+      "passed": true
+    },
+    {
+      "all_corrective_context_links_replayable": true,
+      "passed": true
+    }
+  ],
+  "redis_protocol_engine": "fakeredis TcpFakeServer (RESP simulator)",
+  "live_redis_verified": false,
+  "manual_correctness": null,
+  "limits": [
+    "真实Redis服务尚需单独运行验收；协议模拟结果单列",
+    "CRAG使用LLM三态评价，未训练原论文评价器",
+    "E10–E12沿用已冻结完整实测，本轮另测E13，不将旧记录说成本轮复跑"
+  ]
+}

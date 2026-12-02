@@ -22,11 +22,12 @@ def agent_worker(connection, settings):
     try:
         service = load_service(replace(settings, agent_enabled=False, web_enabled=True))
         service.settings = settings
-        if settings.agent_mode == "multi":
+        if settings.agent_mode in {"multi", "crag"}:
+            from invest_rag.core.corrective import CorrectiveWorkflow
             from invest_rag.core.multi_agent import MultiToolWorkflow
 
             service.tool_notify = lambda event: connection.send({"tool_event": event})
-            workflow = MultiToolWorkflow(service)
+            workflow = CorrectiveWorkflow(service) if settings.agent_mode == "crag" else MultiToolWorkflow(service)
         else:
             workflow = AgentWorkflow(service)
         while True:
@@ -140,7 +141,7 @@ class IsolatedAgentRunner:
                     from invest_rag.tools.registry import TOOL_TIMEOUTS
 
                     event = result["tool_event"]
-                    if event.get("tool") not in TOOL_TIMEOUTS or settings.agent_mode != "multi":
+                    if event.get("tool") not in TOOL_TIMEOUTS or settings.agent_mode not in {"multi", "crag"}:
                         raise OSError("invalid_worker_protocol")
                     if event.get("phase") == "start" and active_tool is None:
                         active_tool = event

@@ -136,7 +136,7 @@ class MultiToolWorkflow(AgentWorkflow):
                      "type": h.chunk.source_type, "preview": excerpt(state["question"], h, [h.chunk.company])[:240]}
                     for i, h in enumerate(state["hits"], 1)]
         payload = self.model.plan(state["question"], state["effective"], self.registry.describe(state),
-                    [{k: r[k] for k in ["id", "tool", "arguments", "status", "new_evidence", "outcome", "error_reason"] if k in r} for r in state["tool_calls"]],
+                    [{k: r[k] for k in ["id", "tool", "arguments", "status", "new_evidence", "outcome", "error_reason", "retrieval_quality"] if k in r} for r in state["tool_calls"]],
                     evidence, shown, self.requirements(state["question"]), state["budget"])
         try:
             action, arguments = self.registry.validate(payload, state)
@@ -162,6 +162,9 @@ class MultiToolWorkflow(AgentWorkflow):
                   "arguments": action.arguments, "depends_on": action.depends_on, "status": "ok", "new_evidence": 0}
         try:
             result = self.registry.execute(action, state["arguments"], state)
+            for field in ["retrieval_quality", "assessment_snapshot"]:
+                if field in result:
+                    record[field] = result[field]
             for hit in result["hits"]:
                 scope = (hit.chunk.company, hit.chunk.period, hit.chunk.source_type)
                 scoped_count = sum((h.chunk.company, h.chunk.period, h.chunk.source_type) == scope for h in state["hits"])

@@ -41,8 +41,8 @@ class Settings:
             raise ValueError("Agent检索次数须为1至16，token预算须为1至200000")
         if not 0 < self.agent_max_seconds <= 600:
             raise ValueError("Agent时间预算须大于0且不超过600秒")
-        if self.agent_mode not in {"strict", "multi"} or not 1 <= self.multi_max_tools <= 12:
-            raise ValueError("模式须为strict/multi，多工具调用上限须为1至12")
+        if self.agent_mode not in {"strict", "multi", "crag"} or not 1 <= self.multi_max_tools <= 12:
+            raise ValueError("模式须为strict/multi/crag，多工具调用上限须为1至12")
         if not 1 <= self.multi_warn_tools <= self.multi_max_tools:
             raise ValueError("工具告警阈值不能超过工具调用上限")
         if not 1 <= self.multi_max_retrievals <= 16 or not 1 <= self.multi_max_tokens <= 200000 or not 0 < self.multi_max_seconds <= 600:

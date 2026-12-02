@@ -4,27 +4,39 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from invest_rag.core.config import ROOT
 from invest_rag.interfaces.cli import load_service
 from invest_rag.interfaces.schemas import AnswerResponse
-from invest_rag.memory.session import SessionStore
+from invest_rag.memory.persistence import MemoryConflict, MemoryStoreError, make_session_store
 
 
 @asynccontextmanager
 async def lifespan(app):
-    app.state.service = load_service()
-    app.state.lock = threading.Lock()
-    app.state.sessions = SessionStore()
-    yield
-    app.state.service.close()
+    app.state.sessions = make_session_store()
+    try:
+        app.state.service = load_service()
+        app.state.lock = threading.Lock()
+        try:
+            yield
+        finally:
+            app.state.service.close()
+    finally:
+        if hasattr(app.state.sessions, "close"):
+            app.state.sessions.close()
 
 
 app = FastAPI(title="知衡 · 投资信息助手", version="0.1.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
+
+
+@app.exception_handler(MemoryStoreError)
+async def memory_error(request, exc):
+    return JSONResponse(status_code=409 if isinstance(exc, MemoryConflict) else 503,
+                        content={"detail": str(exc)})
 
 
 class Query(BaseModel):
@@ -59,6 +71,19 @@ def metrics(request: Request):
 @app.delete("/api/session/{session_id}")
 def reset_session(session_id: str, request: Request):
     return {"dropped": request.app.state.sessions.drop(session_id)}
+
+
+@app.get("/api/session/{session_id}/memory")
+def memory_state(session_id: str, request: Request):
+    store = request.app.state.sessions
+    if hasattr(store, "inspect"):
+        result = store.inspect(session_id)
+    else:
+        session = store.sessions.get(session_id)
+        result = {"backend": "legacy", "session_id": session_id, "stats": session.stats()} if session else None
+    if result is None:
+        raise HTTPException(status_code=404, detail="会话不存在或已过期")
+    return result
 
 
 @app.get("/api/corpus")

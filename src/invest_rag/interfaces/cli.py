@@ -56,7 +56,8 @@ def main():
     ask.add_argument("--llm", action="store_true", help="显式启用 API 证据压缩，可能产生 API 费用")
     ask.add_argument("--web", action="store_true", help="固定规则检索巨潮年报全文，联网内容先过护栏")
     ask.add_argument("--agent", action="store_true", help="显式启用S4一次网页补检与LLM选摘，可能产生API费用")
-    ask.add_argument("--agent-mode", choices=["strict", "multi"], default="strict", help="strict保留S4固定路径，multi由模型规划五种工具")
+    ask.add_argument("--agent-mode", choices=["strict", "multi", "crag"], default="strict", help="strict固定路径，multi工具规划，crag增加检索评价和纠正")
+    ask.add_argument("--session-id", help="可选会话ID；new创建新会话。跨进程持久化须选择Redis记忆后端")
     fetch = sub.add_parser("fetch-announcements", help="限频获取巨潮年度报告并导入，随后显式build")
     fetch.add_argument("--company", required=True)
     fetch.add_argument("--period", required=True)
@@ -113,11 +114,19 @@ def main():
             agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
             agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120"))))
         filters = {k: v for k, v in {"company": args.company, "period": args.period}.items() if v}
+        sessions, session = None, None
         try:
-            answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm or args.agent)
-            print(json.dumps(AnswerResponse.from_answer(answer).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)
+            if args.session_id:
+                from invest_rag.memory.persistence import make_session_store
+
+                sessions = make_session_store()
+                session = sessions.get(None if args.session_id == "new" else args.session_id)
+            answer = service.ask(args.question, filters, strategy=args.strategy, enable_llm=args.llm or args.agent, session=session)
+            print(json.dumps(AnswerResponse.from_answer(answer, session.id if session else None).model_dump(), ensure_ascii=False, indent=2) if args.json else answer.answer)
         finally:
             service.close()
+            if sessions is not None and hasattr(sessions, "close"):
+                sessions.close()
 
 
 if __name__ == "__main__":

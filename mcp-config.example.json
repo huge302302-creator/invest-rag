@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "investrag": {
+      "command": "C:\\forwork\\ai\\invest-rag\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "invest_rag.interfaces.mcp_server"],
+      "env": {
+        "RAG_ENABLE_AGENT_LOOP": "true",
+        "RAG_ENABLE_LLM": "true",
+        "RAG_AGENT_MODE": "crag",
+        "RAG_MEMORY_BACKEND": "redis"
+      }
+    }
+  }
+}

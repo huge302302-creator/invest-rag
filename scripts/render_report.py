@@ -193,6 +193,26 @@ def new_experiments_lines():
         ]
     else:
         lines.append("未运行：`reports/e9_memory.json` 不存在。")
+    corrective = load("e13_corrective_verified.json")
+    if corrective:
+        lines += ["", "## E13 CRAG适配与完整Agent接口", "",
+                  f"状态 {corrective['status']}，任务自动通过率{pct(corrective['task_success_rate'])}，原始来源校验失败{corrective['validation_failures']}。",
+                  corrective["scope"],
+                  f"三态评价实际计数{corrective['retrieval_grade_counts']}；ambiguous分支另由针对测试覆盖。",
+                  f"模型调用{corrective['cost']['llm_calls']}次，输入{corrective['cost']['input_tokens']}、输出{corrective['cost']['output_tokens']} tokens。",
+                  "首轮7/8记录保留在e13_corrective_first.json；修复纠正后无证据的终止路径后完整复测通过。"]
+        mcp = load("mcp-crag-verified.json")
+        memory = load("layered-memory.json")
+        platform = load("platform-regressions.json")
+        if mcp:
+            lines += [f"MCP官方Client通过真实stdio子进程调用DeepSeek、Planner、CRAG及带记忆追问，状态{mcp['status']}。"]
+        if memory:
+            lines += [f"记忆验收{memory['status']}，引擎为{memory['engine']}，真实Redis服务验收标记{memory['live_redis_verified']}。",
+                      "模拟验收不冒充真实Redis服务验证；真实服务需另运行evaluate_layered_memory.py --live-redis。"]
+        if platform:
+            lines += [f"本轮架构回归{platform['automatic_status']}，默认本地E1–E6/E8/E9及CFQA实际复跑并与冻结基线一致。",
+                      "已额外核对五粮液收入金额及单位、宁德时代跨页表头和计算原文范围，人工语义正确性仍待核对。"]
+        lines += ["完整组件表、架构图、Redis及MCP配置见docs/agent-platform.md。"]
     return lines + [""]
 
 

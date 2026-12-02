@@ -1,6 +1,6 @@
 # 实测评测报告
 
-运行时间：2026-12-01 22:04:33（Asia/Shanghai）。原始时间戳、模型签名及语料指纹保存在 `reports/evaluation.json`。
+运行时间：2026-12-02 16:05:42（Asia/Shanghai）。原始时间戳、模型签名及语料指纹保存在 `reports/evaluation.json`。
 
 ## 实验条件
 
@@ -127,7 +127,7 @@ E1–E5 在目录重构后重跑，去掉 trace_id / 耗时等观测量后与基
 | FILTER | 5 | 5 | 100.0% |
 | REFUSE | 3 | 3 | 100.0% |
 
-DIRECT 成本收益（5 条概念题，离线补测若走检索的开销）：每题避免约 3,690 字符证据进入后续环节，DIRECT 平均 2.3 ms vs 检索平均 8.9 ms。token 数取决于分词器，此处只报告字符数与耗时，不做换算。
+DIRECT 成本收益（5 条概念题，离线补测若走检索的开销）：每题避免约 3,690 字符证据进入后续环节，DIRECT 平均 9.3 ms vs 检索平均 35.7 ms。token 数取决于分词器，此处只报告字符数与耗时，不做换算。
 
 开发期间该集曾有 3 条“路由对但被拒”：`限定比亚迪` 被年份前缀启发式当成公司名、`哪个更多 / 相比…变化` 被算进覆盖率压低门控分，均为旧逻辑缺陷，修复后归零。
 
@@ -143,14 +143,28 @@ DIRECT 成本收益（5 条概念题，离线补测若走检索的开销）：�
 
 开发期间首轮为 25/31：缺口是“只换报告期、不带指标”的追问没有继承上一轮意图，以及未入库主体的追问被换成已入库公司回答；两处修复后到当前值。压缩触发样本少，不足以对“摘要丢信息”下结论；`context_block()` 保留窗口内原文轮次作为兜底。
 
+## E13 CRAG适配与完整Agent接口
+
+状态 passed_pending_manual，任务自动通过率100.0%，原始来源校验失败0。
+8条金融开发回归，LLM三态评价+连续原文窗精炼+受限纠正+最终反思；非原论文T5复现或盲测
+三态评价实际计数{'correct': 6, 'ambiguous': 0, 'incorrect': 2}；ambiguous分支另由针对测试覆盖。
+模型调用26次，输入36848、输出677 tokens。
+首轮7/8记录保留在e13_corrective_first.json；修复纠正后无证据的终止路径后完整复测通过。
+MCP官方Client通过真实stdio子进程调用DeepSeek、Planner、CRAG及带记忆追问，状态passed。
+记忆验收passed，引擎为fakeredis TcpFakeServer (RESP simulator)，真实Redis服务验收标记False。
+模拟验收不冒充真实Redis服务验证；真实服务需另运行evaluate_layered_memory.py --live-redis。
+本轮架构回归passed，默认本地E1–E6/E8/E9及CFQA实际复跑并与冻结基线一致。
+已额外核对五粮液收入金额及单位、宁德时代跨页表头和计算原文范围，人工语义正确性仍待核对。
+完整组件表、架构图、Redis及MCP配置见docs/agent-platform.md。
+
 
 ## 最近一次工程复核
 
-复核时间 2026-12-02 15:29:48（Asia/Shanghai），Python 3.12.14，总状态 passed。
+复核时间 2026-12-02 16:11:50（Asia/Shanghai），Python 3.12.14，总状态 passed。
 
 | 检查 | 退出码 | 通过测试数 |
 | --- | --- | --- |
-| pytest | 0 | 195 |
+| pytest | 0 | 214 |
 | ruff | 0 | — |
 | mypy | 0 | — |
 

@@ -28,10 +28,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "pytest-cov>=6,<7", "ruff>=0.11,<1", "mypy>=1.14,<2"]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<7", "ruff>=0.11,<1", "mypy>=1.14,<2", "fakeredis>=2.41,<3", "mcp>=2.3,<3"]
+platform = ["mcp>=2.3,<3", "redis>=8.2,<9"]
 
 [project.scripts]
 invest-rag = "invest_rag.interfaces.cli:main"
+invest-rag-mcp = "invest_rag.interfaces.mcp_server:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

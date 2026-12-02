@@ -104,7 +104,7 @@
       }
     ],
     "trace": {
-      "trace_id": "2bd684b40e14",
+      "trace_id": "f9739f27a92e",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -170,35 +170,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.6,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.5
         },
         {
           "step": "retrieval",
-          "ms": 6.6,
+          "ms": 11.5,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 1.2,
           "passed": 3,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.5,
+          "ms": 0.8,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 1.4,
+          "ms": 2.1,
           "companies": [
             "贵州茅台"
           ],
@@ -208,13 +208,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.6,
+          "ms": 3.9,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 12.6
+      "latency_ms": 21.6
     }
   },
   {
@@ -292,7 +292,7 @@
       }
     ],
     "trace": {
-      "trace_id": "465c24552a38",
+      "trace_id": "0d98f042b5dd",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -358,35 +358,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.8,
+          "ms": 18.5,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.6,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 1.5,
           "companies": [
             "贵州茅台"
           ],
@@ -396,13 +396,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 2.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.9
+      "latency_ms": 25.4
     }
   },
   {
@@ -450,7 +450,7 @@
       }
     ],
     "trace": {
-      "trace_id": "834f9a70ea1a",
+      "trace_id": "9259e3bdb063",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -516,35 +516,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.8,
+          "ms": 1.4,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.8
         },
         {
           "step": "retrieval",
-          "ms": 6.7,
+          "ms": 10.7,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -554,13 +554,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.3,
+          "ms": 1.5,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.6
+      "latency_ms": 16.2
     }
   },
   {
@@ -608,7 +608,7 @@
       }
     ],
     "trace": {
-      "trace_id": "5d4c6708f69c",
+      "trace_id": "fe9aad588ec6",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -674,35 +674,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 3.5,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 1.3
         },
         {
           "step": "retrieval",
-          "ms": 5.3,
+          "ms": 11.5,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 1.0,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.6,
           "companies": [
             "贵州茅台"
           ],
@@ -712,13 +712,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.7,
+          "ms": 1.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 7.6
+      "latency_ms": 20.3
     }
   },
   {
@@ -826,7 +826,7 @@
       }
     ],
     "trace": {
-      "trace_id": "fe059e7f3517",
+      "trace_id": "fe0f2158740f",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -892,35 +892,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 1.0,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 9.2,
+          "ms": 20.0,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 1.1,
           "passed": 3,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.6,
+          "ms": 1.2,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.7,
           "companies": [
             "贵州茅台"
           ],
@@ -930,13 +930,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.9,
+          "ms": 6.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 14.9
+      "latency_ms": 30.7
     }
   },
   {
@@ -984,7 +984,7 @@
       }
     ],
     "trace": {
-      "trace_id": "936bff7facfb",
+      "trace_id": "85370425ce21",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1050,7 +1050,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.5,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -1060,25 +1060,25 @@
         },
         {
           "step": "retrieval",
-          "ms": 10.8,
+          "ms": 19.8,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.9,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 1.1,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 1.7,
           "companies": [
             "贵州茅台"
           ],
@@ -1088,13 +1088,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.4,
+          "ms": 1.1,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.2
+      "latency_ms": 26.1
     }
   },
   {
@@ -1142,7 +1142,7 @@
       }
     ],
     "trace": {
-      "trace_id": "1c9bd9796f8c",
+      "trace_id": "31b85c2476b8",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1208,35 +1208,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.5,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.7
         },
         {
           "step": "retrieval",
-          "ms": 8.5,
+          "ms": 18.2,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 1.0,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -1246,13 +1246,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.6,
+          "ms": 0.5,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.3
+      "latency_ms": 22.9
     }
   },
   {
@@ -1300,7 +1300,7 @@
       }
     ],
     "trace": {
-      "trace_id": "9d4dc63e5fca",
+      "trace_id": "fe2b208ce4d0",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1366,35 +1366,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.8,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.4
+          "ms": 0.6
         },
         {
           "step": "retrieval",
-          "ms": 8.3,
+          "ms": 19.6,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.9,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.6,
           "companies": [
             "贵州茅台"
           ],
@@ -1404,13 +1404,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.3,
+          "ms": 0.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.9
+      "latency_ms": 23.9
     }
   },
   {
@@ -1488,7 +1488,7 @@
       }
     ],
     "trace": {
-      "trace_id": "383f02c78935",
+      "trace_id": "bf1da885b402",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1554,35 +1554,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.8,
+          "ms": 1.4,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.6
+          "ms": 0.5
         },
         {
           "step": "retrieval",
-          "ms": 10.6,
+          "ms": 16.2,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 0.9,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 1.8,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 1.3,
           "companies": [
             "贵州茅台"
           ],
@@ -1592,13 +1592,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 2.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 14.4
+      "latency_ms": 24.9
     }
   },
   {
@@ -1647,7 +1647,7 @@
       }
     ],
     "trace": {
-      "trace_id": "3ca28e088e6c",
+      "trace_id": "077a8bda08a0",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1713,35 +1713,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 7.9,
+          "ms": 16.4,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.6,
+          "ms": 0.9,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -1751,13 +1751,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.2,
+          "ms": 1.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.4
+      "latency_ms": 21.5
     }
   },
   {
@@ -1835,7 +1835,7 @@
       }
     ],
     "trace": {
-      "trace_id": "f4d11087c2fc",
+      "trace_id": "d2258d3f01a3",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -1901,35 +1901,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.7,
+          "ms": 2.3,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.8
         },
         {
           "step": "retrieval",
-          "ms": 9.7,
+          "ms": 17.0,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 1.1,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.7,
+          "ms": 1.0,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.5,
+          "ms": 0.6,
           "companies": [
             "贵州茅台"
           ],
@@ -1939,13 +1939,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.9,
+          "ms": 2.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 14.2
+      "latency_ms": 25.6
     }
   },
   {
@@ -1993,7 +1993,7 @@
       }
     ],
     "trace": {
-      "trace_id": "bdcf501f6fdd",
+      "trace_id": "177e93f7f946",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2059,17 +2059,17 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.5,
+          "ms": 0.9,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.5
         },
         {
           "step": "retrieval",
-          "ms": 6.7,
+          "ms": 13.9,
           "candidates": 3,
           "rerank": false
         },
@@ -2082,12 +2082,12 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.5,
+          "ms": 0.6,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -2097,13 +2097,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.4,
+          "ms": 2.0,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.7
+      "latency_ms": 19.4
     }
   },
   {
@@ -2151,7 +2151,7 @@
       }
     ],
     "trace": {
-      "trace_id": "3331c837c575",
+      "trace_id": "4bd4d6c2fc4b",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2217,35 +2217,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.7,
+          "ms": 1.4,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 1.7
         },
         {
           "step": "retrieval",
-          "ms": 10.3,
+          "ms": 14.8,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 1.2,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.8,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.8,
+          "ms": 0.6,
           "companies": [
             "贵州茅台"
           ],
@@ -2255,13 +2255,13 @@
         },
         {
           "step": "generation",
-          "ms": 3.4,
+          "ms": 2.4,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 16.3
+      "latency_ms": 22.9
     }
   },
   {
@@ -2309,7 +2309,7 @@
       }
     ],
     "trace": {
-      "trace_id": "0d7a8dd2995f",
+      "trace_id": "e6a7ed0cbc76",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2375,7 +2375,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -2385,13 +2385,13 @@
         },
         {
           "step": "retrieval",
-          "ms": 7.6,
+          "ms": 14.4,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.9,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
@@ -2413,13 +2413,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.6,
+          "ms": 1.5,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.4
+      "latency_ms": 19.1
     }
   },
   {
@@ -2467,7 +2467,7 @@
       }
     ],
     "trace": {
-      "trace_id": "10c8c339813b",
+      "trace_id": "345d3bab23b9",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2533,35 +2533,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.8
         },
         {
           "step": "retrieval",
-          "ms": 7.4,
+          "ms": 16.1,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 1.1,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 1.0,
           "companies": [
             "贵州茅台"
           ],
@@ -2571,13 +2571,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.5,
+          "ms": 0.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.6
+      "latency_ms": 21.6
     }
   },
   {
@@ -2625,7 +2625,7 @@
       }
     ],
     "trace": {
-      "trace_id": "bb9d9b3f0ad0",
+      "trace_id": "86b970476b16",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2691,7 +2691,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -2701,25 +2701,25 @@
         },
         {
           "step": "retrieval",
-          "ms": 9.1,
+          "ms": 16.3,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.7,
+          "ms": 1.3,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.6,
+          "ms": 0.8,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.5,
+          "ms": 0.8,
           "companies": [
             "比亚迪"
           ],
@@ -2729,13 +2729,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.0,
+          "ms": 1.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.2
+      "latency_ms": 22.2
     }
   },
   {
@@ -2783,7 +2783,7 @@
       }
     ],
     "trace": {
-      "trace_id": "3fa84b4f7e9f",
+      "trace_id": "8a34ab5a99cc",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -2849,35 +2849,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.5,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.8,
+          "ms": 16.9,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "比亚迪"
           ],
@@ -2887,13 +2887,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.7,
+          "ms": 3.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.0
+      "latency_ms": 23.4
     }
   },
   {
@@ -2941,7 +2941,7 @@
       }
     ],
     "trace": {
-      "trace_id": "b1debf2f26b3",
+      "trace_id": "9fde9fbe2030",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3007,35 +3007,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 9.3,
+          "ms": 15.2,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.6,
+          "ms": 1.1,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 0.6,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 0.5,
           "companies": [
             "比亚迪"
           ],
@@ -3045,13 +3045,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.0,
+          "ms": 3.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 12.5
+      "latency_ms": 22.0
     }
   },
   {
@@ -3099,7 +3099,7 @@
       }
     ],
     "trace": {
-      "trace_id": "585d0879d7c9",
+      "trace_id": "cbc5405ec038",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3167,35 +3167,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.7,
+          "ms": 16.2,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.4,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.4,
           "companies": [
             "比亚迪"
           ],
@@ -3205,13 +3205,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.3,
+          "ms": 0.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 11.2
+      "latency_ms": 19.9
     }
   },
   {
@@ -3289,7 +3289,7 @@
       }
     ],
     "trace": {
-      "trace_id": "ae32dbe28093",
+      "trace_id": "a980eb2b5275",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3355,35 +3355,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 1.3,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 2.0
         },
         {
           "step": "retrieval",
-          "ms": 9.5,
+          "ms": 18.7,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.7,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "比亚迪"
           ],
@@ -3393,13 +3393,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 3.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.2
+      "latency_ms": 26.9
     }
   },
   {
@@ -3477,7 +3477,7 @@
       }
     ],
     "trace": {
-      "trace_id": "156b0645f1c8",
+      "trace_id": "bf0fce5224d0",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3543,35 +3543,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.8,
+          "ms": 1.1,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 9.8,
+          "ms": 16.5,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 1.3,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.7,
           "companies": [
             "比亚迪"
           ],
@@ -3581,13 +3581,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.6,
+          "ms": 2.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.6
+      "latency_ms": 23.5
     }
   },
   {
@@ -3666,7 +3666,7 @@
       }
     ],
     "trace": {
-      "trace_id": "078fa4fc830e",
+      "trace_id": "99c4b6e4cb99",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3732,7 +3732,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 1.1,
+          "ms": 1.2,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
@@ -3742,25 +3742,25 @@
         },
         {
           "step": "retrieval",
-          "ms": 8.4,
+          "ms": 15.1,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.6,
+          "ms": 1.5,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.6,
+          "ms": 1.0,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.4,
+          "ms": 0.6,
           "companies": [
             "比亚迪"
           ],
@@ -3770,13 +3770,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.4,
+          "ms": 2.9,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 12.9
+      "latency_ms": 22.7
     }
   },
   {
@@ -3885,7 +3885,7 @@
       }
     ],
     "trace": {
-      "trace_id": "50246f237e23",
+      "trace_id": "3f55e4ccae36",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -3951,17 +3951,17 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.6,
+          "ms": 15.2,
           "candidates": 3,
           "rerank": false
         },
@@ -3974,7 +3974,7 @@
         },
         {
           "step": "document_guardrails",
-          "ms": 0.5,
+          "ms": 0.8,
           "quarantined": 0
         },
         {
@@ -3989,13 +3989,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.5,
+          "ms": 2.2,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 12.6
+      "latency_ms": 20.8
     }
   },
   {
@@ -4073,7 +4073,7 @@
       }
     ],
     "trace": {
-      "trace_id": "7b2ca327a6ce",
+      "trace_id": "e2e4329393ff",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4139,35 +4139,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.2,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.5
+          "ms": 1.5
         },
         {
           "step": "retrieval",
-          "ms": 10.1,
+          "ms": 17.6,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.9,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.7,
           "companies": [
             "比亚迪"
           ],
@@ -4177,13 +4177,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.1,
+          "ms": 3.6,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.6
+      "latency_ms": 26.3
     }
   },
   {
@@ -4231,7 +4231,7 @@
       }
     ],
     "trace": {
-      "trace_id": "5dfa0840f30e",
+      "trace_id": "12f40474587f",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4297,35 +4297,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.6,
+          "ms": 1.0,
           "strategy": "FACTUAL",
           "reason": "single_target"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 6.9,
+          "ms": 17.3,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.8,
           "passed": 1,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.2,
+          "ms": 0.5,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "比亚迪"
           ],
@@ -4335,13 +4335,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.4,
+          "ms": 1.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 9.9
+      "latency_ms": 22.2
     }
   },
   {
@@ -4419,7 +4419,7 @@
       }
     ],
     "trace": {
-      "trace_id": "f03d67f75bcf",
+      "trace_id": "95ad83f35702",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4481,35 +4481,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.7,
+          "ms": 1.2,
           "strategy": "FILTER",
           "reason": "explicit_filter"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.5
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 9.3,
+          "ms": 19.0,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.8,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.4,
+          "ms": 0.7,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.3,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -4519,13 +4519,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.7,
+          "ms": 2.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.4
+      "latency_ms": 25.4
     }
   },
   {
@@ -4603,7 +4603,7 @@
       }
     ],
     "trace": {
-      "trace_id": "23cf883a4317",
+      "trace_id": "7068a307f4a0",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4671,29 +4671,29 @@
         },
         {
           "step": "input_guardrails",
-          "ms": 0.3
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.9,
+          "ms": 18.3,
           "candidates": 3,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.5,
+          "ms": 0.9,
           "passed": 2,
           "of": 3,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.7,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "比亚迪"
           ],
@@ -4703,13 +4703,13 @@
         },
         {
           "step": "generation",
-          "ms": 2.0,
+          "ms": 4.3,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 13.4
+      "latency_ms": 26.3
     }
   },
   {
@@ -4788,7 +4788,7 @@
       }
     ],
     "trace": {
-      "trace_id": "ef87170c6beb",
+      "trace_id": "384bc5dc01ab",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -4848,7 +4848,7 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.9,
+          "ms": 1.0,
           "strategy": "COMPARE",
           "reason": "compare:1c×2p"
         },
@@ -4858,25 +4858,25 @@
         },
         {
           "step": "retrieval",
-          "ms": 6.8,
+          "ms": 13.0,
           "candidates": 2,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.9,
           "passed": 2,
           "of": 2,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.6,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "贵州茅台"
           ],
@@ -4887,13 +4887,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.2,
+          "ms": 2.8,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.2
+      "latency_ms": 19.2
     }
   },
   {
@@ -4972,7 +4972,7 @@
       }
     ],
     "trace": {
-      "trace_id": "61f00080e3e6",
+      "trace_id": "29084f2ae22b",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -5032,35 +5032,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.5,
+          "ms": 1.1,
           "strategy": "COMPARE",
           "reason": "compare:2c×1p"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 8.2,
+          "ms": 13.9,
           "candidates": 2,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.9,
           "passed": 2,
           "of": 2,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.7,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.6,
           "companies": [
             "贵州茅台",
             "比亚迪"
@@ -5071,13 +5071,13 @@
         },
         {
           "step": "generation",
-          "ms": 0.7,
+          "ms": 1.7,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 10.5
+      "latency_ms": 19.3
     }
   },
   {
@@ -5156,7 +5156,7 @@
       }
     ],
     "trace": {
-      "trace_id": "c8ef26eb3f44",
+      "trace_id": "5a8b8bc28b25",
       "retrieval_strategy": "hybrid",
       "fusion": "rrf",
       "diversify": true,
@@ -5216,35 +5216,35 @@
       "steps": [
         {
           "step": "route",
-          "ms": 0.5,
+          "ms": 1.0,
           "strategy": "COMPARE",
           "reason": "compare:2c×1p"
         },
         {
           "step": "input_guardrails",
-          "ms": 0.2
+          "ms": 0.4
         },
         {
           "step": "retrieval",
-          "ms": 5.9,
+          "ms": 12.3,
           "candidates": 2,
           "rerank": false
         },
         {
           "step": "gate",
-          "ms": 0.4,
+          "ms": 0.9,
           "passed": 2,
           "of": 2,
           "enabled": true
         },
         {
           "step": "document_guardrails",
-          "ms": 0.3,
+          "ms": 0.7,
           "quarantined": 0
         },
         {
           "step": "coverage_check",
-          "ms": 0.2,
+          "ms": 0.5,
           "companies": [
             "贵州茅台",
             "比亚迪"
@@ -5255,13 +5255,13 @@
         },
         {
           "step": "generation",
-          "ms": 1.2,
+          "ms": 2.4,
           "mode": "extractive",
           "sufficient": true,
           "conversation": false
         }
       ],
-      "latency_ms": 8.7
+      "latency_ms": 18.2
     }
   }
 ]

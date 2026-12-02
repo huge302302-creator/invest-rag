@@ -1,5 +1,9 @@
 # 知衡 · 投资信息 RAG 助手
 
+[LangGraph / LangChain / Planner / MCP / Redis分层记忆 / RAG评测 / CRAG反思架构与运行说明](docs/agent-platform.md)
+
+完整架构代码已接入：MCP官方SDK工具接口、Redis JSON+TTL持久化、有界三层记忆，以及--agent-mode crag的检索三态评价、纠正与最终反思。真实MCP→CRAG→追问链路已验证；真实Redis服务尚待启动验收，当前Redis验证明确使用TCP协议模拟器。默认本地兼容模式继续保留。
+
 [GitHub Agent + RAG 项目对标、实测问题与下一版验收标准](docs/agent-rag-comparison.md)
 
 根据《投资助手 RAG 系统 · 项目计划书 v1.0》实现的本地项目，v0.2 按[架构升级计划书](docs/architecture-roadmap.md)升级为 8 层架构：新增三处护栏（输入越界/注入、检索内容注入隔离、引文充分性）、五路问题分流、多轮会话记忆、trace_id 全链路追踪，以及可选的 Cross-Encoder 精排位置。支持中文财报检索、公司/报告期/文档类型过滤、原文证据问答、页码引用、低相关性拒答，以及 E1–E9 对比实验。
@@ -158,7 +162,7 @@ src/invest_rag/
 web/             中文响应式本地界面
 data/            语料、来源清单和评测集（retrieval/guardrails/gate_calibration/injection/router/memory）
 scripts/         下载、摘录准备、E1-E9 评测、报告渲染与界面检查
-tests/           195 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界、反馈环预算、工具沙箱与反思
+tests/           214 个测试：隔离、索引一致性、护栏、精排替身、路由、记忆、可观测、API、框架适配、联网边界、反馈环预算、工具沙箱与反思
 docs/            架构、评测、路线图执行记录和面试说明
 reports/         真实运行结果与截图
 ```
