@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import time
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -41,7 +42,14 @@ class AgentChat:
         options: dict[str, Any] = {}
         if urlsplit(chat.base_url).hostname == "api.deepseek.com":
             options = {"extra_body": {"thinking": {"type": "disabled"}}, "response_format": {"type": "json_object"}}
-        message = chat.invoke(messages, max_tokens=max_output, timeout=min(25, budget.remaining()), **options)
+        started = time.perf_counter()
+        try:
+            message = chat.invoke(messages, max_tokens=max_output, timeout=min(25, budget.remaining()), **options)
+        except Exception as exc:
+            record["error_type"] = type(exc).__name__
+            raise
+        finally:
+            record["latency_ms"] = round((time.perf_counter() - started) * 1000, 1)
         budget.complete(record, message.response_metadata.get("usage"))
         record["served_model"] = message.response_metadata.get("model")
         record["response_text"] = str(message.content)[:12000]

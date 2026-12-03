@@ -78,14 +78,22 @@ class SourceTextSplitter(TextSplitter):
 
 
 def load_chunks(directory: Path, size=500, overlap=100) -> list[Chunk]:
-    chunks, document_ids = [], set()
+    chunks = []
+    document_paths: dict[str, Path] = {}
     splitter = SourceTextSplitter(chunk_size=size, chunk_overlap=overlap, strip_whitespace=False)
     paths = sorted(p for p in directory.rglob("*") if p.suffix.lower() in {".md", ".txt", ".pdf"})
     for path in paths:
         meta, pages = read_document(path)
-        if meta["doc_id"] in document_ids:
-            raise ValueError(f"重复 doc_id：{meta['doc_id']}")
-        document_ids.add(meta["doc_id"])
+        doc_id = meta["doc_id"]
+        previous = document_paths.get(doc_id)
+        if previous is not None:
+            # 旧版导入器曾允许完全相同的文本同时以 .md 和 .txt 落盘。
+            if (re.fullmatch(r"user_[0-9a-f]{20}", doc_id) and previous.stem == path.stem == doc_id
+                    and {previous.suffix.lower(), path.suffix.lower()} == {".md", ".txt"}
+                    and read_document(previous) == (meta, pages)):
+                continue
+            raise ValueError(f"重复 doc_id：{doc_id}")
+        document_paths[doc_id] = path
         for page, text in pages:
             for document in splitter.split_documents([Document(page_content=text)]):
                 start, end, section = (document.metadata[k] for k in ("start", "end", "section"))

@@ -45,6 +45,22 @@ def content_terms(query, companies=()):
     return set(tokens(query)) - COMPARE_FILLER
 
 
+def table_labels(text):
+    """数值行的完整行名可区分同页或不同页的相近会计科目。"""
+    labels = re.findall(r"(?m)^[ \t]*(?:[加减][:：]\s*)?([\u4e00-\u9fff]{2,32})[ \t]+(?=[-+]?\d)", text)
+    return {normalize(label) for label in labels}
+
+
+def requested_row(query, companies):
+    # “某产品的营业收入”限定产品行，“某年营业收入”则直接指定科目行。
+    phrase = normalize(query)
+    for name in sorted(companies, key=len, reverse=True):
+        phrase = phrase.replace(normalize(name), "")
+    phrase = re.sub(r"20\d{2}(?:q[1-4]|h[12])?年?", "", phrase)
+    phrase = re.sub(r"^(请问|查询|查一下)|(?:是多少|为多少|有多少|多少)[？?]?$", "", phrase)
+    return phrase.strip("的，,？? 。").split("的")[0]
+
+
 def coverage(query, text, companies=()):
     terms = content_terms(query, companies)
     target = normalize(text)
@@ -52,7 +68,18 @@ def coverage(query, text, companies=()):
 
 
 def mentioned_companies(query, companies):
-    return [c for c in companies if c in query or (c == "贵州茅台" and "茅台" in query)]
+    found = [c for c in companies if c in query or (c == "贵州茅台" and "茅台" in query)]
+    # 识别显式组织名，即使公司尚未入库，也要把它保留为检索约束。
+    parts = re.split(r"请告诉我|告诉我|请问|查一下|查询|对比|比较|关于|根据|限定|只看|以及|[和与及、，。？\s]", query)
+    for part in parts:
+        match = re.match(r"([A-Za-z\u4e00-\u9fff]{1,24}?(?:股份有限公司|有限公司|集团|公司|企业))", part)
+        if not match:
+            continue
+        name = match[1]
+        if (name not in {"该公司", "该企业", "这家公司", "这家企业", "上述公司", "上市公司", "母公司", "子公司"}
+                and not any(c in name or name in c for c in found) and name not in found):
+            found.append(name)
+    return sorted(found, key=lambda name: query.index(name) if name in query else len(query))
 
 
 def mentioned_periods(query):

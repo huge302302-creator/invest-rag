@@ -1,6 +1,9 @@
+import json
+import logging
 import os
 import threading
 from contextlib import asynccontextmanager
+from time import perf_counter
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Request
@@ -13,6 +16,8 @@ from invest_rag.interfaces.cli import load_service
 from invest_rag.interfaces.schemas import AnswerResponse
 from invest_rag.memory.persistence import MemoryConflict, MemoryStoreError, make_session_store
 
+logger = logging.getLogger("uvicorn.error")
+
 
 @asynccontextmanager
 async def lifespan(app):
@@ -21,6 +26,9 @@ async def lifespan(app):
         app.state.service = load_service()
         app.state.lock = threading.Lock()
         try:
+            runner = app.state.service.agent_runner
+            if runner is not None and os.getenv("RAG_AGENT_WARMUP", "true").lower() == "true":
+                logger.info("agent_warmup %s", json.dumps(runner.warmup()))
             yield
         finally:
             app.state.service.close()
@@ -66,6 +74,20 @@ def health(request: Request):
 def metrics(request: Request):
     """进程内累计指标：拒答率、延迟分位、各路由策略与门控原因计数。"""
     return request.app.state.service.metrics.snapshot()
+
+
+@app.get("/api/sessions")
+def session_list(request: Request, offset: int = 0, limit: int = 50):
+    store = request.app.state.sessions
+    if not 0 <= offset <= 1_000_000 or not 1 <= limit <= 100:
+        raise HTTPException(status_code=422, detail="会话分页参数不合法")
+    if hasattr(store, "list_sessions"):
+        items = store.list_sessions(offset, limit)
+    else:
+        items = [{"session_id": s.id, "turns": s.stats()["turns"],
+                  "last_question": s.turns[-1].question if s.turns else "历史会话"}
+                 for s in reversed(list(store.sessions.values())) if s.turns][offset:offset + limit]
+    return {"sessions": items, "offset": offset, "limit": limit}
 
 
 @app.delete("/api/session/{session_id}")
@@ -114,6 +136,7 @@ def corpus(request: Request):
 
 @app.post("/api/ask")
 def ask(query: Query, request: Request):
+    started = perf_counter()
     # 只接受本地界面的写请求；默认不监听公网，也不开放跨域。
     origin = request.headers.get("origin")
     if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
@@ -126,7 +149,9 @@ def ask(query: Query, request: Request):
             for k, v in {"company": query.company, "period": query.period, "doc_type": query.doc_type}.items()
             if v
         }
+        memory_started = perf_counter()
         session = request.app.state.sessions.get(query.session_id)
+        memory_load_ms = round((perf_counter() - memory_started) * 1000, 1)
         service = request.app.state.service
         result = service.ask(
             query.question,
@@ -135,7 +160,18 @@ def ask(query: Query, request: Request):
             enable_llm=os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
             session=session,
         )
-        # 总是把会话 id 返回给界面；界面“新问题”时 DELETE 该会话。
+        # 新建会话只切换ID；只有明确的DELETE请求才删除历史。
+        handler_ms = round((perf_counter() - started) * 1000, 1)
+        result.trace["workflow_ms"] = result.trace.get("workflow_ms", result.trace.get("latency_ms", 0))
+        result.trace["latency_ms"] = handler_ms
+        result.trace["http_timing"] = {"handler_ms": handler_ms, "memory_load_ms": memory_load_ms}
+        logger.info("request_timing %s", json.dumps({"trace_id": result.trace.get("trace_id"),
+            "status": result.status, "handler_ms": handler_ms, "memory_load_ms": memory_load_ms,
+            "agent_runtime": result.trace.get("agent_runtime"), "workflow_ms": result.trace["workflow_ms"],
+            "gate_reason": result.trace.get("gate_reason"), "error_type": result.trace.get("tool_error"),
+            "steps": [{"step": s["step"], "ms": s["ms"]} for s in result.trace.get("steps", [])],
+            "llm_calls": [{k: call.get(k) for k in ["purpose", "latency_ms", "completed", "error_type"]}
+                          for call in result.trace.get("agent", {}).get("budget", {}).get("llm_calls", [])]}))
         return AnswerResponse.from_answer(result, session.id).model_dump()
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

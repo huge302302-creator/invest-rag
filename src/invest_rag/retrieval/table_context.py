@@ -50,6 +50,28 @@ def header_evidence(chunk, start, end, reason):
     return {"hit": Hit(header, 0, 0, 0, 0), "quote": quote, "reason": reason}
 
 
+def adjacent_table_title(hit, row, metric, store):
+    """数值行位于页首续表时，只接受同一文档上一页末尾独立的章节标题。"""
+    chunk = hit.chunk
+    if not chunk.page or not metric or not row:
+        return None
+    text = chunk.parent_text or chunk.text
+    prefix, found, _ = text[:600].partition(row)
+    if not found or metric in text or not UNIT.search(prefix) or "项目" not in prefix:
+        return None
+    if re.search(r"(?m)^\s*[一二三四五六七八九十\d]+[、．]", prefix):
+        return None
+    previous = report_pages(hit, [store]).get(chunk.page - 1)
+    if previous is None or previous.doc_id != chunk.doc_id:
+        return None
+    parent = previous.parent_text or previous.text
+    title = re.search(r"(?m)^\s*[一二三四五六七八九十\d]+[、．][^\n]{1,70}\s*"
+                      r"(?:√适用\s*□不适用\s*)?\Z", parent)
+    if title and metric in title[0] and not scan_document(parent):
+        return header_evidence(previous, title.start(), title.end(), "adjacent_table_title")["hit"]
+    return None
+
+
 def resolve_table_context(hit, quote, question, stores):
     """只支持紧邻的明确续表头及财务报表范围声明；证据不明时保留缺失。"""
     if hit.chunk.source_type == "quote" or not currency_question(question):

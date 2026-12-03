@@ -51,6 +51,7 @@ class Session:
         self.budget = budget or Budget()
         self.turns: list[Turn] = []
         self.summary = ""
+        self._summarized_turns = 0
         self.compacted_chars = 0
         self.compactions = 0
 
@@ -61,16 +62,21 @@ class Session:
                 return list(turn.companies), list(turn.periods)
         return [], []
 
-    def resolve(self, question, known_companies=()):
+    def resolve(self, question, known_companies=(), filters=None):
         """把“它的毛利率呢 / 2023年呢 / 研发投入呢”补全为带主体与报告期的提问。"""
         companies = mentioned_companies(question, known_companies)
         periods = mentioned_periods(question)
         inherited_c, inherited_p = [], []
+        explicit = filters or {}
         if self.turns:
             prev_c, prev_p = self.last_entities()
-            if not companies and prev_c:
+            if len(prev_c) > 1 and all(len(c) == 1 for c in prev_c) and "".join(prev_c) in known_companies:
+                prev_c = ["".join(prev_c)]
+            if all(len(p) == 1 for p in prev_p) and re.fullmatch(r"20\d{2}(?:Q[1-4]|H[12])?", "".join(prev_p)):
+                prev_p = ["".join(prev_p)]
+            if not companies and prev_c and not explicit.get("company"):
                 inherited_c, companies = prev_c, list(prev_c)
-            if not periods and prev_p:
+            if not periods and prev_p and not explicit.get("period"):
                 inherited_p, periods = prev_p, list(prev_p)
         pronoun = any(p in question for p in PRONOUNS)
         # 意图继承：“2023年呢”只换了报告期、没有指标词，要把上一轮问的指标带过来。
@@ -121,8 +127,11 @@ class Session:
         self._apply_budget()
 
     def _apply_budget(self):
-        kept, overflow = self.budget.split(self.turns)
+        _, overflow = self.budget.split(self.turns)
+        new_count = len(overflow)
+        overflow = overflow[self._summarized_turns:]
         if overflow:
+            self._summarized_turns = new_count
             self.compacted_chars += sum(t.chars() for t in overflow)
             block = compact(overflow)
             self.summary = f"{self.summary}\n{block}" if self.summary else block

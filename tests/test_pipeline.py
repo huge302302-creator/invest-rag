@@ -336,3 +336,50 @@ def test_api_validation_and_cross_origin(built, monkeypatch):
         answer = client.post("/api/ask", json={"question": "甲公司2024年营业收入"}).json()
         assert answer["status"] == "answered"
         assert "should-not-be-used" not in json.dumps(client.get("/api/corpus").json())
+
+
+def test_unknown_company_without_period_and_conflicting_compare_filters(built):
+    settings, encoder, store = built
+    service = RAGService(store, encoder, settings)
+    for question, filters in [
+        ("小米集团的研发投入是多少", {}),
+        ("对比甲公司和乙公司的营业收入", {"company": "甲公司"}),
+        ("甲公司2023年和2024年的营业收入", {"period": "2024"}),
+    ]:
+        answer = service.ask(question, filters)
+        assert answer.status == "insufficient_evidence" and not answer.sources
+
+
+def test_concurrent_text_imports_share_document_identity(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from invest_rag.data.ingest import ingest_file
+
+    files = [tmp_path / "report.md", tmp_path / "report.txt"]
+    corpus = tmp_path / "corpus"
+    for source in files:
+        source.write_text("营业收入为100亿元。", encoding="utf-8")
+
+    def run(source):
+        try:
+            return ingest_file(source, corpus, "甲公司", "2024", "年报", "https://example.org/report")
+        except ValueError as exc:
+            assert "已存在" in str(exc)
+            return None
+
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(run, files))
+    assert sum(result is not None for result in results) == 1
+    assert len(load_chunks(corpus)) == 1
+
+
+def test_legacy_cross_extension_imports_are_deduplicated_only_when_identical(tmp_path):
+    doc_id = "user_" + "a" * 20
+    markdown = write_doc(tmp_path, doc_id=doc_id)
+    plain = markdown.with_suffix(".txt")
+    plain.write_bytes(markdown.read_bytes())
+    assert len(load_chunks(tmp_path)) == 1
+    with plain.open("a", encoding="utf-8") as stream:
+        stream.write("不同的财报数据")
+    with pytest.raises(ValueError, match="重复 doc_id"):
+        load_chunks(tmp_path)

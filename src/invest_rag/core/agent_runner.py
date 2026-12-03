@@ -30,6 +30,7 @@ def agent_worker(connection, settings):
             workflow = CorrectiveWorkflow(service) if settings.agent_mode == "crag" else MultiToolWorkflow(service)
         else:
             workflow = AgentWorkflow(service)
+        connection.send({"worker_ready": True})
         while True:
             request = connection.recv()
             if request is None:
@@ -68,8 +69,10 @@ class IsolatedAgentRunner:
         self.worker_target = worker_target or agent_worker
         self.process = None
         self.connection = None
+        self.ready = False
 
     def close(self):
+        self.ready = False
         if self.process is not None:
             if self.process.is_alive():
                 self.process.terminate()
@@ -84,6 +87,34 @@ class IsolatedAgentRunner:
         if self.connection is not None:
             self.connection.close()
             self.connection = None
+
+    def start(self):
+        if self.process is not None and self.process.is_alive():
+            return True
+        self.close()
+        context = multiprocessing.get_context("spawn")
+        self.connection, child = context.Pipe()
+        self.process = context.Process(target=self.worker_target, args=(child, self.settings), daemon=True)
+        self.process.start()
+        child.close()
+        return False
+
+    def warmup(self):
+        """只加载工作进程和本地模型，不调用付费模型、不创建用户会话。"""
+        started = time.monotonic()
+        self.start()
+        if not self.ready:
+            try:
+                if self.connection is None or not self.connection.poll(min(60, self.settings.agent_max_seconds)):
+                    raise RuntimeError("Agent预热超时")
+                message = self.connection.recv()
+                if not isinstance(message, dict) or message.get("worker_ready") is not True:
+                    raise RuntimeError("Agent预热未成功")
+                self.ready = True
+            except Exception:
+                self.close()
+                raise
+        return {"wall_ms": round((time.monotonic() - started) * 1000, 1), "ready": True}
 
     def ask(self, question, filters, strategy, fusion, diversify, enable_llm, memory, conversation):
         settings = self.settings
@@ -113,14 +144,7 @@ class IsolatedAgentRunner:
             return refusal("configuration_required", "Agent模式需要显式启用并配置模型接口。", "llm_not_configured_or_enabled")
         if len(json.dumps([question, filters, conversation, memory], ensure_ascii=False).encode("utf-8")) > 16_000:
             return refusal("budget_exceeded", "问题与会话内容超过本次输入预算。", "input_size")
-        reused = self.process is not None and self.process.is_alive()
-        if not reused:
-            self.close()
-            context = multiprocessing.get_context("spawn")
-            self.connection, child = context.Pipe()
-            self.process = context.Process(target=self.worker_target, args=(child, settings), daemon=True)
-            self.process.start()
-            child.close()
+        reused = self.start()
         connection = self.connection
         assert connection is not None
         try:
@@ -137,6 +161,9 @@ class IsolatedAgentRunner:
                     self.close()
                     return refusal("budget_exceeded", "本次任务已达到时间或工具预算上限，工作进程已终止。", detail)
                 result = connection.recv()
+                if isinstance(result, dict) and result.get("worker_ready") is True and active_tool is None and not self.ready:
+                    self.ready = True
+                    continue
                 if isinstance(result, dict) and "tool_event" in result:
                     from invest_rag.tools.registry import TOOL_TIMEOUTS
 
@@ -168,7 +195,10 @@ class IsolatedAgentRunner:
             if time.monotonic() - started >= settings.agent_max_seconds:
                 self.close()
                 return refusal("budget_exceeded", "本次任务已达到时间预算上限，结果已停止返回。", "wall_time")
-            result.trace["agent_runtime"] = {"wall_ms": round((time.monotonic() - started) * 1000, 1), "worker_reused": reused}
+            wall_ms = round((time.monotonic() - started) * 1000, 1)
+            result.trace["agent_runtime"] = {"wall_ms": wall_ms, "worker_reused": reused}
+            result.trace["workflow_ms"] = result.trace.get("latency_ms", 0)
+            result.trace["latency_ms"] = wall_ms  # 冷启动、加载与IPC必须计入总耗时。
             return result
         except (EOFError, BrokenPipeError, OSError):
             self.close()

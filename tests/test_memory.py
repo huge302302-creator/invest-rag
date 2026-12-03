@@ -150,3 +150,21 @@ def test_direct_turn_has_no_subject_to_inherit(built):
     result = built.ask("那毛利率呢", session=session)
     assert result.trace["memory"]["inherited"] == {"company": [], "period": []}
     assert result.trace["memory"]["resolved_question"] == "那毛利率呢"
+
+
+def test_session_keeps_whole_filter_values_and_accepts_scope_changes(built):
+    session = Session()
+    built.ask("营业收入是多少", {"company": "甲公司", "period": "2024"}, session=session)
+    assert session.last_entities() == (["甲公司"], ["2024"])
+    followup = built.ask("它的研发投入呢", session=session)
+    assert followup.trace["memory"]["resolved_question"] == "甲公司2024年研发投入呢"
+    answer = built.ask("研发投入是多少", {"company": "乙公司", "period": "2023"}, session=session)
+    assert answer.status == "answered" and session.last_entities() == (["乙公司"], ["2023"])
+
+
+def test_legacy_summary_counts_each_evicted_turn_once():
+    session = Session(budget=Budget(max_chars=250, keep_last=1))
+    for i in range(1, 9):
+        session.record(turn(i, "甲"))
+    assert session.summary.count("- T1 ") == 1
+    assert session.compacted_chars == sum(t.chars() for t in session.turns[:-1])

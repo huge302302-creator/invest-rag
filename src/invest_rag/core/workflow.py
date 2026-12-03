@@ -10,10 +10,13 @@ from invest_rag.core.models import Answer, Hit
 from invest_rag.generation.compose import generate
 from invest_rag.generation.context import excerpt
 from invest_rag.generation.gate import gate
+from invest_rag.guardrails.faithfulness import anchor_of
 from invest_rag.guardrails.injection import input_injection_reason, scan_document
 from invest_rag.guardrails.scope import policy_reason
 from invest_rag.observability.trace import Trace
+from invest_rag.retrieval.lexical import requested_row, table_labels
 from invest_rag.retrieval.router import Route, glossary_answer
+from invest_rag.retrieval.table_context import adjacent_table_title
 
 
 class WorkflowState(TypedDict, total=False):
@@ -139,6 +142,8 @@ class RAGWorkflow:
         )
         trace = state["trace"]
         trace.set(filters=effective, rerank=self.service.retriever.last_rerank)
+        if self.service.retriever.cache is not None:
+            trace.set(retrieval_cache=self.service.retriever.last_cache)
         trace.set(
             retrieved=[
                 {
@@ -252,6 +257,15 @@ class RAGWorkflow:
 
     def generation(self, state: WorkflowState):
         question, supported, trace = state["question"], state["supported"], state["trace"]
+        row = requested_row(question, self.service.retriever.companies)
+        anchor = anchor_of(question)
+        supported = list(supported)
+        for hit in list(supported):
+            if hit.chunk.source_type != "report" or not anchor or row not in table_labels(hit.chunk.text):
+                continue
+            header = adjacent_table_title(hit, row, anchor, self.service.store)
+            if header and len(supported) < 6 and all(h.chunk.id != header.chunk.id for h in supported):
+                supported.append(header)
         answer, mode, notice, checks = generate(
             question,
             supported,
@@ -264,6 +278,9 @@ class RAGWorkflow:
             "generation", mode=mode, sufficient=checks["sufficient"], conversation=bool(state["conversation"])
         )
         sources = []
+        if state["use_gate"] and not checks["sufficient"]:
+            trace.set(gate_reason="insufficient_quote_support")
+            return {"result": self.refused(state, "引文未覆盖所问指标，暂不能回答。", "insufficient_evidence")}
         for index, hit in enumerate(supported, 1):
             source = hit.to_dict()
             source["citation"] = index

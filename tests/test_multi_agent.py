@@ -348,3 +348,33 @@ def test_parent_enforces_individual_tool_timeout(service, monkeypatch):
         assert 1 <= time.monotonic() - tool_started < 3
     finally:
         runner.close()
+
+
+def test_number_catalog_scopes_units_to_current_table_and_row(service):
+    from invest_rag.core.models import Hit
+
+    text = "报告期2024年\n单位：万元\n营业收入 100\n单位：元\n成本 50\n毛利率（%） 20.5\n员工 2,024人"
+    chunk = replace(service.store.chunks[0], parent_text=text)
+    numbers = number_catalog([Hit(chunk, 1, 1, 1, 1)])
+    assert [(n["literal"], n["unit"]) for n in numbers] == [
+        ("100", "万元"), ("50", "元"), ("20.5", "%"), ("2,024", "人")]
+    assert calculate("subtract", "e1n0", "e1n1", numbers)["value"] == "999950"
+
+
+def test_agent_search_honors_document_type_and_selected_strategy(service, monkeypatch):
+    state = values(service, "甲公司2024年营业收入", {})
+    state.update(strategy="bm25", effective={"company": ["甲公司"], "period": ["2024"], "doc_type": ["招股书"]},
+                 hits=[], tool_calls=[])
+    registry = ToolRegistry(service, FakePlanner([]))
+    assert not {"report_search", "web_search"} & {t["name"] for t in registry.describe(state)}
+    captured = {}
+    search = service.retriever.search
+
+    def tracked(question, filters, **options):
+        captured.update(options)
+        return search(question, filters, **options)
+
+    monkeypatch.setattr(service.retriever, "search", tracked)
+    action, arguments = registry.validate({"tool": "report_search", "arguments": {}}, state)
+    assert not registry.execute(action, arguments, state)["hits"]
+    assert captured["strategy"] == "bm25"

@@ -12,38 +12,44 @@ def number_catalog(hits):
     rows = []
     for source, hit in enumerate(hits, 1):
         text = hit.chunk.parent_text or hit.chunk.text
-        unit_match = re.search(r"单位\s*[:：]\s*(?:人民币)?\s*(百万元|千元|万元|亿元|元|人|股)", text)
-        headers = []
+        table_unit = "unknown"
+        years: list[str] = []
+        header_end = 0
         offset = 0
-        for line in text.splitlines(keepends=True):
-            years = re.findall(r"(20\d{2})\s*年", line)
-            if 2 <= len(years) <= 4:
-                headers.append((offset + len(line), years))
-            offset += len(line)
         number_index = 0
-        for match in NUMBER.finditer(text):
-            raw = match[0]
-            value = Decimal(raw.replace(",", "").rstrip("%"))
-            if not raw.endswith("%") and value == int(value) and 1900 <= value <= 2100:
-                continue
-            suffix = re.match(r"\s*(百万元|千元|万元|亿元|元|人|股)", text[match.end():])
-            unit = "%" if raw.endswith("%") else (suffix[1] if suffix else unit_match[1] if unit_match else "unknown")
-            column_period = None
-            previous = [(position, years) for position, years in headers if 0 <= match.start() - position <= 250]
-            if previous:
-                _, years = previous[-1]
-                left = text.rfind("\n", 0, match.start()) + 1
-                right = text.find("\n", match.end())
-                line = text[left:right if right >= 0 else len(text)]
-                same_line = list(NUMBER.finditer(line))
-                index = next((i for i, m in enumerate(same_line) if left + m.start() == match.start()), None)
-                if index is not None and index < len(years) and len(same_line) >= len(years):
-                    column_period = years[index]
-            rows.append({"id": f"e{source}n{number_index}", "source": source, "literal": raw,
-                         "start": match.start(), "end": match.end(), "unit": unit,
-                         "source_period": hit.chunk.period, "column_period": column_period,
-                         "context": text[max(0, match.start() - 160):match.end() + 60]})
-            number_index += 1
+        for line in text.splitlines(keepends=True):
+            declared = re.search(r"单位\s*[:：]\s*(?:人民币)?\s*(百万元|千元|万元|亿元|元|人|股|[%％])", line)
+            if re.search(r"单位\s*[:：]", line):
+                table_unit = declared[1].replace("％", "%") if declared else "unknown"
+                years = []
+            line_years = re.findall(r"(?<!\d)((?:19|20)\d{2})\s*年", line)
+            if len(line_years) >= 2:
+                years = line_years
+                header_end = offset + len(line)
+            elif offset - header_end > 250:
+                years = []
+            matches = list(NUMBER.finditer(line))
+            label = line[:matches[0].start()] if matches else line
+            row_unit = re.search(r"[（(]\s*(百万元|千元|万元|亿元|元|人|股|[%％])\s*[）)]", label)
+            for column, match in enumerate(matches):
+                raw = match[0]
+                tail = line[match.end():]
+                if re.fullmatch(r"(?:19|20)\d{2}", raw) and re.match(r"\s*年", tail):
+                    continue
+                suffix = re.match(r"[ \t]*(百万元|千元|万元|亿元|元|人|股|[%％])", tail)
+                unit = row_unit[1] if row_unit else table_unit
+                if suffix:
+                    unit = suffix[1]
+                if raw.endswith("%"):
+                    unit = "%"
+                start, end = offset + match.start(), offset + match.end()
+                rows.append({"id": f"e{source}n{number_index}", "source": source, "literal": raw,
+                             "start": start, "end": end, "unit": unit.replace("％", "%"),
+                             "source_period": hit.chunk.period,
+                             "column_period": years[column] if column < len(years) <= len(matches) else None,
+                             "context": text[max(0, start - 160):end + 60]})
+                number_index += 1
+            offset += len(line)
     return rows
 
 

@@ -22,6 +22,7 @@ class Settings:
     coverage_threshold: float = 0.45
     mmr_lambda: float = 0.8
     rerank_candidates: int = 20
+    retrieval_cache_enabled: bool = False
     web_enabled: bool = False
     web_cache_dir: Path = ROOT / "data/online"
     web_threshold_margin: float = 0.05

@@ -149,10 +149,10 @@ def test_llm_verbatim_but_offtopic_quote_falls_back_to_local(factory, monkeypatc
     assert result.trace["sufficiency"]["sufficient"]
 
 
-def test_extractive_answer_warns_when_excerpt_lacks_metric(factory):
+def test_extractive_answer_refuses_when_excerpt_lacks_metric(factory):
     service = factory({"a": doc()})
     result = service.ask("甲公司2024年毛利率是多少")
-    assert result.status == "answered" and "充分性提示" in result.reason
+    assert result.status == "insufficient_evidence" and not result.sources
     assert result.trace["sufficiency"]["anchor_missing"]
 
 

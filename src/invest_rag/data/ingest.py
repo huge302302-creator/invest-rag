@@ -4,6 +4,7 @@ import json
 import re
 import shutil
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -26,36 +27,42 @@ def ingest_file(
     file_hash = digest(source.read_bytes().hex())
     doc_id = "user_" + digest(f"{file_hash}:{company}:{period}:{doc_type}:{source_url}")[:20]
     directory.mkdir(parents=True, exist_ok=True)
-    target = directory / (doc_id + source.suffix.lower())
-    if target.exists():
-        raise ValueError(f"相同文档及元数据已存在：{target.name}")
-    metadata = dict(
-        doc_id=doc_id,
-        title=title or source.stem,
-        company=company.strip(),
-        period=period,
-        doc_type=doc_type,
-        source_url=source_url,
-    )
-    if source_type != "report" or fetched_at is not None:
-        metadata.update(source_type=source_type, fetched_at=fetched_at)
-    validate_metadata(metadata, source.name)
-    if source.suffix.lower() == ".pdf":
-        shutil.copyfile(source, target)
-        sidecar = target.with_suffix(".pdf.json")
-        sidecar.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
-        try:
-            read_document(target)
-        except Exception:
-            target.unlink()
-            sidecar.unlink()
-            raise
-    else:
-        body = source.read_text(encoding="utf-8-sig")
-        if body.startswith("---\n"):
-            body = body.split("---\n", 2)[-1]
-        target.write_text(
-            "---\n" + yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False) + "---\n" + body,
-            encoding="utf-8",
+    destination = directory / doc_id
+    filename = doc_id + source.suffix.lower()
+    if destination.exists() or any((directory / (doc_id + ext)).exists() for ext in (".md", ".txt", ".pdf")):
+        raise ValueError(f"相同文档及元数据已存在：{filename}")
+    with TemporaryDirectory(dir=directory.parent) as scratch:
+        staged = Path(scratch) / doc_id
+        staged.mkdir()
+        target = staged / filename
+        metadata = dict(
+            doc_id=doc_id,
+            title=title or source.stem,
+            company=company.strip(),
+            period=period,
+            doc_type=doc_type,
+            source_url=source_url,
         )
-    return target
+        if source_type != "report" or fetched_at is not None:
+            metadata.update(source_type=source_type, fetched_at=fetched_at)
+        validate_metadata(metadata, source.name)
+        if source.suffix.lower() == ".pdf":
+            shutil.copyfile(source, target)
+            sidecar = target.with_suffix(".pdf.json")
+            sidecar.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+            read_document(target)
+        else:
+            body = source.read_text(encoding="utf-8-sig")
+            if body.startswith("---\n"):
+                body = body.split("---\n", 2)[-1]
+            target.write_text(
+                "---\n" + yaml.safe_dump(metadata, allow_unicode=True, sort_keys=False) + "---\n" + body,
+                encoding="utf-8",
+            )
+        try:
+            staged.rename(destination)
+        except OSError as exc:
+            if destination.exists():
+                raise ValueError(f"相同文档及元数据已存在：{filename}") from exc
+            raise
+    return destination / filename

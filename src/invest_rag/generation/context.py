@@ -3,10 +3,12 @@
 import re
 
 from invest_rag.guardrails.faithfulness import METRICS
-from invest_rag.retrieval.lexical import content_terms, normalize
+from invest_rag.retrieval.lexical import content_terms, normalize, requested_row, table_labels
 
 
 def excerpt(question, hit, companies, limit=900):
+    if hit.chunk.section == "表格单位与表头依据":
+        return hit.chunk.text
     text = hit.chunk.parent_text or hit.chunk.text
     if len(text) <= limit:
         return text.strip()
@@ -15,6 +17,7 @@ def excerpt(question, hit, companies, limit=900):
     compact_query = re.sub(r"\s+", "", normalize(question))
     anchors = [metric for metric in metrics if metric in compact_query]
     longest = max(anchors, key=len) if anchors else ""
+    row = requested_row(question, companies)
     lines = text.splitlines(keepends=True)
     candidates = []
     position = 0
@@ -25,6 +28,8 @@ def excerpt(question, hit, companies, limit=900):
         raw_window = re.sub(r"\s+", "", window.lower())
         raw_line = re.sub(r"\s+", "", line.lower())
         exact = 6 if longest and longest in raw_window else 0
+        if row in table_labels(line):
+            exact += 10
         if longest and raw_line.startswith(longest):
             exact += 2
         numeric = 0.5 if re.search(r"\d[\d,]*\.\d+|\d{3,}", line) else 0

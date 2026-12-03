@@ -4,7 +4,7 @@ import time
 from dataclasses import replace
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from invest_rag.generation.gate import gate
 from invest_rag.guardrails.injection import input_injection_reason, scan_document
@@ -51,6 +51,24 @@ class Action(Arguments):
     depends_on: list[str] = Field(default_factory=list, max_length=8)
 
 
+class PlanValidationError(ValueError):
+    def __init__(self, code, fields=(), recoverable=True):
+        super().__init__(code)
+        self.code, self.fields, self.recoverable = code, list(fields), recoverable
+
+    def details(self):
+        return {"code": self.code, "fields": self.fields, "recoverable": self.recoverable}
+
+
+class PlanContextRequired(PlanValidationError):
+    pass
+
+
+def schema_error(exc, code):
+    fields = sorted({str(error["loc"][0]) for error in exc.errors(include_input=False, include_url=False) if error["loc"]})
+    return PlanValidationError(code, fields)
+
+
 class ToolRegistry:
     schemas: dict[str, type[Arguments]] = {"report_search": ReportArgs, "web_search": WebArgs, "quote": QuoteArgs,
                "calculator": CalculatorArgs, "glossary": GlossaryArgs}
@@ -69,7 +87,11 @@ class ToolRegistry:
             self.quote.close()
 
     def describe(self, state=None):
-        available = sorted({(c.company, c.period) for c in self.service.store.chunks})
+        doc_types = state["effective"].get("doc_type") if state is not None else None
+        if isinstance(doc_types, str):
+            doc_types = [doc_types]
+        available = sorted({(c.company, c.period) for c in self.service.store.chunks
+                            if doc_types is None or c.doc_type in doc_types})
         names = set(self.schemas)
         if state is not None:
             companies, periods = state["effective"].get("company", []), state["effective"].get("period", [])
@@ -77,7 +99,7 @@ class ToolRegistry:
             periods = [periods] if isinstance(periods, str) else periods
             if not any(c in companies and p in periods for c, p in available):
                 names.discard("report_search")
-            if not companies or not periods:
+            if not companies or not periods or (doc_types is not None and "年报" not in doc_types):
                 names.discard("web_search")
             if not any(t in state["question"] for t in ["行情", "股价", "价格"]):
                 names.discard("quote")
@@ -106,25 +128,47 @@ class ToolRegistry:
             raise ValueError("工具子问题包含越界或注入指令")
 
     def validate(self, payload, state):
-        action = Action.model_validate(payload)
+        try:
+            action = Action.model_validate(payload)
+        except ValidationError as exc:
+            raise schema_error(exc, "invalid_action_schema") from exc
         known = {r["id"] for r in state["tool_calls"] if r["status"] == "ok"}
         if any(step not in known for step in action.depends_on):
-            raise ValueError("工具依赖尚未成功完成")
+            raise PlanValidationError("unresolved_dependency", ["depends_on"])
         if action.tool == "finish":
             if action.arguments:
-                raise ValueError("finish不能携带工具参数")
+                raise PlanValidationError("finish_arguments_not_empty", ["arguments"])
             return action, None
-        arguments = self.schemas[action.tool].model_validate(action.arguments)
-        self.scope(state, arguments)
+        if action.tool in {"report_search", "web_search"}:
+            fields = dict(action.arguments)
+            bound = {key: state["effective"].get(key, []) for key in ["company", "period"]}
+            bound = {key: list(dict.fromkeys([value] if isinstance(value, str) else value)) for key, value in bound.items()}
+            unknown = [key for key, values in bound.items() if not values]
+            if unknown:
+                raise PlanContextRequired("report_scope_required", unknown, recoverable=False)
+            for key, choices in bound.items():
+                if key not in fields and len(choices) == 1:
+                    fields[key] = choices[0]
+            if "question" not in fields and all(len(v) == 1 for v in bound.values()) and len(state["question"]) <= 500:
+                fields["question"] = state["question"]
+            action = action.model_copy(update={"arguments": fields})
+        try:
+            arguments = self.schemas[action.tool].model_validate(action.arguments)
+        except ValidationError as exc:
+            raise schema_error(exc, "invalid_tool_arguments") from exc
+        try:
+            self.scope(state, arguments)
+        except ValueError as exc:
+            raise PlanValidationError("scope_or_injection_rejected", recoverable=False) from exc
         if isinstance(arguments, WebArgs) and arguments.search_query:
             import re
 
             if not re.fullmatch(r"[\w\u4e00-\u9fff\s（）()·.-]+", arguments.search_query) or scan_document(arguments.search_query):
-                raise ValueError("网页搜索参数包含非法内容")
+                raise PlanValidationError("unsafe_search_query", ["search_query"], recoverable=False)
         if action.tool == "quote" and not any(term in state["question"] for term in ["行情", "股价", "价格"]):
-            raise ValueError("原问题未要求行情，禁止额外调用")
+            raise PlanValidationError("unrequested_quote", recoverable=False)
         if action.tool == "calculator" and not any(term in state["question"] for term in ["差", "减", "合计", "总和", "比例", "增幅", "增长率", "倍"]):
-            raise ValueError("原问题未要求计算")
+            raise PlanValidationError("unrequested_calculation", recoverable=False)
         return action, arguments
 
     def execute(self, action, arguments, state):
@@ -138,13 +182,16 @@ class ToolRegistry:
         try:
             if tool in {"report_search", "web_search", "quote"}:
                 budget.retrieve()
+            if tool in {"report_search", "web_search"}:
+                filters = {**state["effective"], "company": arguments.company, "period": arguments.period}
+                options = {k: state[k] for k in ("strategy", "fusion", "diversify") if k in state}
             if tool == "report_search":
-                result["hits"] = self.service.retriever.search(arguments.question,
-                    {"company": arguments.company, "period": arguments.period})[0]
+                result["hits"] = self.service.retriever.search(arguments.question, filters, **options)[0]
+                if self.service.retriever.cache is not None:
+                    result["retrieval_cache"] = dict(self.service.retriever.last_cache)
             elif tool == "web_search":
-                filters = {"company": arguments.company, "period": arguments.period}
                 query = arguments.search_query or self.model.rewrite(arguments.question, filters, budget)
-                result["hits"] = self.service.web_retriever.retrieve(arguments.question, filters, search_query=query)
+                result["hits"] = self.service.web_retriever.retrieve(arguments.question, filters, search_query=query, **options)
             elif tool == "quote":
                 if self.quote is None:
                     raise ValueError("行情来源不可用")

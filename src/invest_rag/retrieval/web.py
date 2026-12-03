@@ -16,7 +16,7 @@ class WebSearchRetriever:
         self.last_trace = {}
         self.indexes = {}
 
-    def retrieve(self, question, filters, search_query=None):
+    def retrieve(self, question, filters, search_query=None, *, strategy="hybrid", fusion="rrf", diversify=True):
         self.last_trace = {"provider": "cninfo_annual_report_title_search", "requests": [], "quarantined": [],
                            "errors": [], "retrieved": [], "llm_used": search_query is not None}
         def values(key):
@@ -57,7 +57,8 @@ class WebSearchRetriever:
                             continue
                         vectors = self.encoder.encode([embedding_text(c) for c in chunks])
                         self.indexes[key] = Retriever(IndexStore(chunks, vectors, {}), self.encoder, self.settings)
-                    candidates, _ = self.indexes[key].search(question, {"company": company, "period": period})
+                    candidates, _ = self.indexes[key].search(question, {"company": company, "period": period},
+                                                            strategy, fusion, diversify)
                     hits.extend(candidates)
                     self.last_trace["retrieved"].append({k: document[k] for k in [
                         "source_url", "fetched_at", "sha256", "title"]})

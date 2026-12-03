@@ -1,5 +1,6 @@
 """有界三层会话记忆：近期原轮次、较早摘要、可召回的已回答事件。"""
 
+from collections.abc import Callable
 from dataclasses import asdict, replace
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -50,15 +51,18 @@ class LayeredSession(Session):
         self.revision = 0
         self.on_record = on_record
         self.recall_question = ""
+        self.recall_archive: Callable[[str, int], list[Turn]] | None = None
 
-    def resolve(self, question, known_companies=()):
-        resolved, info = super().resolve(question, known_companies)
+    def resolve(self, question, known_companies=(), filters=None):
+        resolved, info = super().resolve(question, known_companies, filters)
         self.recall_question = resolved
         info["turn"] = self.total_turns + 1
         info["layers"] = ["recent", "summary", "episodic"]
         return resolved, info
 
     def record(self, turn):
+        previous = (list(self.turns), self.summary, list(self.archive), self.total_turns,
+                    self.compacted_chars, self.compactions, self.revision)
         self.total_turns += 1
         self.turns.append(replace(turn, index=self.total_turns))
         kept, overflow = self.budget.split(self.turns)
@@ -71,11 +75,19 @@ class LayeredSession(Session):
                 self.archive.pop(0)
         self.turns = kept  # 旧轮次只压缩一次，不在每轮重复累加。
         if self.on_record is not None:
-            self.on_record(self)
+            try:
+                self.on_record(self)
+            except Exception:
+                (self.turns, self.summary, self.archive, self.total_turns,
+                 self.compacted_chars, self.compactions, self.revision) = previous
+                raise
 
     def recall(self, question, limit=2):
         terms = set(tokens(question))
-        ranked = sorted(self.archive, key=lambda t: (len(terms & set(tokens(t.resolved_question))), t.index), reverse=True)
+        candidates = {t.index: t for t in self.archive}
+        if self.recall_archive is not None:
+            candidates.update({t.index: t for t in self.recall_archive(question, limit)})
+        ranked = sorted(candidates.values(), key=lambda t: (len(terms & set(tokens(t.resolved_question))), t.index), reverse=True)
         return [t for t in ranked if terms & set(tokens(t.resolved_question))][:limit]
 
     def context_block(self):

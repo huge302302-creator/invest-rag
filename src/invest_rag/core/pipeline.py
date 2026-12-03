@@ -42,7 +42,7 @@ class RAGService:
             raise ValueError("问题长度需在 1 到 1000 字之间")
         memory, conversation = None, ""
         if session is not None:
-            question, memory = session.resolve(raw, self.retriever.companies)
+            question, memory = session.resolve(raw, self.retriever.companies, filters)
             conversation = session.context_block()
         result = self._answer(question, filters, strategy, fusion, diversify, use_gate, enable_llm, memory, conversation)
         result.question = raw
@@ -51,8 +51,10 @@ class RAGService:
             route = result.trace["route"]
             # 记录实际生效的主体（含 infer_filters 识别出的未入库公司），追问时才能继续拒答而不是换成别家。
             effective = result.trace.get("filters", {})
-            companies = list(effective.get("company") or route["companies"])
-            periods = list(effective.get("period") or route["periods"])
+            companies = effective.get("company", route["companies"])
+            periods = effective.get("period", route["periods"])
+            companies = [companies] if isinstance(companies, str) else list(companies)
+            periods = [periods] if isinstance(periods, str) else list(periods)
             inherited = memory["inherited"]
             if inherited["company"] or inherited["period"]:
                 subject = "·".join(inherited["company"] + inherited["period"])
@@ -90,7 +92,11 @@ class RAGService:
 
     def _retrieve(self, question, route, filters, strategy, fusion, diversify):
         """COMPARE 且目标多于一个时按 公司×报告期 逐对检索，保证每个被请求的组合都有自己的候选。"""
-        pairs = [(c, p) for c in (route.companies or [None]) for p in (route.periods or [None])]
+        effective = self.retriever.infer_filters(question, filters, require_all=True)
+        if any(not values for values in effective.values()):
+            return [], effective
+        pairs = [(c, p) for c in (effective.get("company") or [None])
+                 for p in (effective.get("period") or [None])]
         if route.strategy != "COMPARE" or len(pairs) < 2:
             return self.retriever.search(question, filters, strategy, fusion, diversify)
         per_pair = 1 if len(pairs) > self.settings.top_k else max(1, self.settings.top_k // len(pairs))
@@ -105,14 +111,17 @@ class RAGService:
                 if hit.chunk.id not in seen:
                     seen.add(hit.chunk.id)
                     merged.append(hit)
-        effective = {"company": route.companies, "period": route.periods}
-        effective.update({k: v for k, v in (filters or {}).items() if k == "doc_type"})
+        effective.setdefault("company", [])
+        effective.setdefault("period", [])
         return merged, effective
 
     def close(self):
+        self.retriever.close()
         if self.agent_runner is not None:
             self.agent_runner.close()
         if self.web_retriever is not None:
+            for retriever in self.web_retriever.indexes.values():
+                retriever.close()
             self.web_retriever.source.client.close()
 
     def health(self):
@@ -122,6 +131,7 @@ class RAGService:
         reranker = self.retriever.reranker
         profile = self.settings.agent_profile()
         return {
+            "retrieval_cache": {"enabled": self.retriever.cache is not None, **self.retriever.last_cache},
             "embedding_model": self.settings.model,
             "reranker": {"name": reranker.name, "enabled": reranker.enabled, **(
                 {} if reranker.enabled else {"reason": getattr(reranker, "reason", None)}

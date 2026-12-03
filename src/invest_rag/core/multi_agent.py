@@ -15,7 +15,7 @@ from invest_rag.generation.presentation import render_multi_answer
 from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
 from invest_rag.retrieval.table_context import resolve_table_context
 from invest_rag.tools.calculator import number_catalog
-from invest_rag.tools.registry import ToolRegistry
+from invest_rag.tools.registry import PlanContextRequired, PlanValidationError, ToolRegistry
 
 
 class MultiState(AgentState, total=False):
@@ -62,16 +62,28 @@ class MultiToolWorkflow(AgentWorkflow):
         self.registry.close()
 
     def prepare(self, state):
-        effective = self.service.retriever.infer_filters(state["question"], state["filters"])
+        effective = self.service.retriever.infer_filters(state["question"], state["filters"], require_all=True)
         companies = effective.get("company", [])
         companies = [companies] if isinstance(companies, str) else companies
         quote_slots = len(companies) if self.requirements(state["question"])["quote"] else 0
         pairs = self.required_pairs(state["question"], effective)
         state["trace"].set(filters=effective, agent_mode="multi")
         state["trace"].step("prepare", tools=list(self.registry.schemas))
-        return {"effective": effective, "hits": [], "supported": [], "tool_calls": [], "calculations": [],
+        output = {"effective": effective, "hits": [], "supported": [], "tool_calls": [], "calculations": [],
                 "definitions": [], "quote_receipts": [], "no_new": 0, "evidence_keys": [],
                 "candidates_per_pair": max(1, min(3, (6 - quote_slots) // max(1, len(pairs))))}
+        if any(not values for values in effective.values()):
+            state["trace"].set(gate_reason="scope_conflict")
+            output["result"] = self.refused(state, "问题与筛选范围冲突，请调整筛选条件。", "insufficient_evidence")
+        elif not effective.get("period") and any(term in state["question"] for term in ["董事长", "总经理", "法定代表人"]):
+            state["trace"].set(gate_reason="report_period_required")
+            output["result"] = self.refused(state,
+                "请指定要核对的报告年度，例如“贵州茅台2024年年报中的董事长是谁”。当前工具查询年度报告，不能据历史报告确认现任人员。",
+                "insufficient_evidence")
+        elif not self.registry.describe({**state, **output}):
+            state["trace"].set(gate_reason="report_scope_required")
+            output["result"] = self.refused(state, "当前可用工具需要明确的公司和报告年度，请补充查询范围。", "insufficient_evidence")
+        return output
 
     @staticmethod
     def requirements(question):
@@ -135,14 +147,36 @@ class MultiToolWorkflow(AgentWorkflow):
         evidence = [{"source": i, "company": h.chunk.company, "period": h.chunk.period,
                      "type": h.chunk.source_type, "preview": excerpt(state["question"], h, [h.chunk.company])[:240]}
                     for i, h in enumerate(state["hits"], 1)]
-        payload = self.model.plan(state["question"], state["effective"], self.registry.describe(state),
-                    [{k: r[k] for k in ["id", "tool", "arguments", "status", "new_evidence", "outcome", "error_reason", "retrieval_quality"] if k in r} for r in state["tool_calls"]],
+        tools = self.registry.describe(state)
+        history = [{k: r[k] for k in ["id", "tool", "arguments", "status", "new_evidence", "outcome", "error_reason", "retrieval_quality"] if k in r} for r in state["tool_calls"]]
+        for attempt in range(2):
+            try:
+                payload = self.model.plan(state["question"], state["effective"], tools, history,
                     evidence, shown, self.requirements(state["question"]), state["budget"])
-        try:
-            action, arguments = self.registry.validate(payload, state)
-        except ValueError:
-            state["model_events"].append({"purpose": "planning", "validation_failed": True})
-            raise
+                action, arguments = self.registry.validate(payload, state)
+                if action.tool != "finish" and action.tool not in {tool["name"] for tool in tools}:
+                    raise PlanValidationError("tool_not_available", ["tool"])
+                raw_arguments = payload.get("arguments", {})
+                filled = sorted(set(action.arguments) - set(raw_arguments))
+                if filled:
+                    state["trace"].step("planning_arguments_completed", tool=action.tool, fields=filled,
+                                        source="unique_bound_question_scope")
+                break
+            except PlanContextRequired as exc:
+                state["trace"].set(gate_reason="report_scope_required", planning_error=exc.details())
+                return {"result": self.refused(state, "年报检索缺少明确的公司或报告年度，请补充后再查询。", "insufficient_evidence")}
+            except (PlanValidationError, json.JSONDecodeError) as exc:
+                error = exc if isinstance(exc, PlanValidationError) else PlanValidationError("invalid_planner_json")
+                details = error.details()
+                state["model_events"].append({"purpose": "planning", "validation_failed": True, "attempt": attempt + 1, **details})
+                state["trace"].step("planning_validation", attempt=attempt + 1, **details)
+                if not error.recoverable or attempt == 1:
+                    state["trace"].set(gate_reason="planner_arguments_invalid", planning_error=details)
+                    return {"result": self.refused(state,
+                        "规划器未能生成符合工具要求的参数，本次未执行该工具。请核对公司、报告年度或重试。", "planning_failed")}
+                history.append({"event": "planning_validation", **details,
+                                "instruction": "依据当前工具schema和原问题范围修正参数，仅剩一次纠正机会；不能编造公司、年度、代码或依赖。"})
+                state["trace"].step("planning_retry", attempt=2)
         state["trace"].step("planning", tool=action.tool, depends_on=action.depends_on)
         if action.tool == "finish" and not self.sufficient(state):
             state["trace"].set(gate_reason="planner_stopped_without_evidence")
@@ -162,7 +196,7 @@ class MultiToolWorkflow(AgentWorkflow):
                   "arguments": action.arguments, "depends_on": action.depends_on, "status": "ok", "new_evidence": 0}
         try:
             result = self.registry.execute(action, state["arguments"], state)
-            for field in ["retrieval_quality", "assessment_snapshot"]:
+            for field in ["retrieval_quality", "assessment_snapshot", "retrieval_cache"]:
                 if field in result:
                     record[field] = result[field]
             for hit in result["hits"]:

@@ -26,6 +26,8 @@ class PlannerChat(AgentChat):
                 '你是受限公开资料工具规划器。只返回JSON {"tool":"工具名或finish","arguments":{},"depends_on":[]}。'
                 "每次决定下一个工具与依赖，不输出答案。只能选tools当前列出的工具，有本地报告时优先report_search，无本地报告时web_search。"
                 "每次检索子问题只含一个公司和年度，必须在原问题范围内。网页search_query用六位证券代码、空格、年度报告。"
+                "report_search和web_search的arguments必须包含question、company、period；web_search的search_query是可选搜索词，不能替代这三个必填字段。"
+                "history.event为planning_validation时，按fields及当前工具schema修正参数，不得猜测原问题未给出的公司或年度。"
                 "available_reports是本地真实报告目录，目标不在其中时可直接用web_search。"
                 "history的no_usable_evidence表示空结果，不是取证成功。不要重复相同主体年度的空检索，应切换网页来源。"
                 "计算器仅接受数字目录中的ID，left减right；必须结合column_period和context选目标年度数值，不能拿上年同比列，不选年份、序号。"

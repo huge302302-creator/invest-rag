@@ -90,3 +90,17 @@ def test_year_header_can_be_added_when_unit_is_already_present():
     current = page(120, "单位：万元\n营业收入100.00 90.00")
     result = resolve(current, [previous])
     assert result["headers"] and "2023年度" in result["headers"][0]["quote"]
+
+
+def test_table_row_requires_matching_adjacent_title_from_same_document():
+    from invest_rag.retrieval.table_context import adjacent_table_title
+
+    current = page(9, "单位：元\n项目名称 期末余额\n其他投资工具 120.00")
+    previous = page(8, "上一节数据 100.00\n三、采用公允价值计量的项目\n√适用 □不适用")
+    hit = Hit(current, 1, 1, 1, 1)
+    store = SimpleNamespace(chunks=[current, previous])
+    header = adjacent_table_title(hit, "其他投资工具", "公允价值", store)
+    assert header.chunk.page == 8 and "上一节" not in header.chunk.text
+    for invalid in [replace(previous, page=7), replace(previous, doc_id="other"),
+                    replace(previous, parent_text=previous.parent_text + "\n另表 300元")]:
+        assert adjacent_table_title(hit, "其他投资工具", "公允价值", SimpleNamespace(chunks=[invalid])) is None

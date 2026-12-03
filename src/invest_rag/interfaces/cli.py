@@ -13,6 +13,7 @@ from invest_rag.retrieval.rerank import resolve_reranker
 
 def runtime_settings():
     return replace(Settings(),
+        retrieval_cache_enabled=os.getenv("RAG_RETRIEVAL_CACHE_ENABLED", "false").lower() == "true",
         web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true",
         agent_enabled=os.getenv("RAG_ENABLE_AGENT_LOOP", "false").lower() == "true",
         agent_mode=os.getenv("RAG_AGENT_MODE", "strict"),

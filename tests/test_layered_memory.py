@@ -75,18 +75,21 @@ def test_redis_restart_ttl_revision_conflict_and_namespace_isolation():
     one.get("b").record(turn())
     one.get("c").record(turn())
     one.get("d").record(turn())
-    assert one.inspect("b") is None
+    assert one.inspect("b") is not None  # 会话容量不再自动删除长期记忆。
     two.client.set(two.key("bad"), '{"version":99}')
     with pytest.raises(MemoryStoreError):
         two.get("bad")
 
 
-def test_expired_redis_session_cannot_be_resurrected_by_stale_writer():
+def test_expired_working_snapshot_restores_durable_memory_and_explicit_delete_rejects_stale_writer():
     client = fakeredis.FakeRedis(decode_responses=True)
     store = RedisSessionStore(client=client)
     session = store.get("a")
     session.record(turn())
     client.delete(store.key("a"))
+    assert store.get("a").total_turns == 1
+    session.record(turn())
+    store.drop("a")
     with pytest.raises(MemoryConflict):
         session.record(turn())
     assert not client.exists(store.key("a"))
