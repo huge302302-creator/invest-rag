@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-02T09:53:52.137242+00:00",
+  "base_commit": "6d4a3db86fbb7b8d06cd356ae48a8c18ad749d34",
+  "runtime_source_changes": false,
+  "file_sha256": {
+    "scripts/check_mcp.py": "c761a0493d6a540896046b35ea93c2d880e1f7a5e2ad69d4b427a075467bc481",
+    "scripts/render_report.py": "17254fc33f1a1eaaa420106e4ed4071121cc59e41d5ac4aa0b6812ab456a0555",
+    "compose.redis.yaml": "d2003cd89bc5bdc47655df352d6e26893d79314936ba6483bc217115e4d3ef0a"
+  },
+  "reports": {
+    "layered-memory-live.json": {
+      "status": "passed",
+      "sha256": "25404c005a30b8a4af236a6553c598bb34be4a6e1b3a17f4129789914cde3ef5"
+    },
+    "redis-restart-live.json": {
+      "status": "passed",
+      "sha256": "c37ba3739acfc298106b218bb63a1fbce63b72c746e252b5a0fd4a6a0c56a264"
+    },
+    "mcp-crag-redis-live.json": {
+      "status": "passed",
+      "sha256": "30242c697020a16328647cfb797baeac3bf9e79f2fb8cc9d2b0126b6c559c19d"
+    },
+    "redis-web-live.json": {
+      "status": "passed",
+      "sha256": "bc2c8188dbaa2107e6ab12d1f79a15466ebd1f798e29754838b8e9fb30b9abbe"
+    },
+    "mcp-layered-regression.json": {
+      "status": "passed",
+      "sha256": "5c9c5790cb2237c71dd4a34304b4d0a74078159bf7106f9d71a59955644baa63"
+    }
+  },
+  "checks": {
+    "pytest_memory_mcp": {
+      "exit_code": 0,
+      "passed_tests": 18,
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_layered_memory.py tests/test_memory.py tests/test_mcp.py -q"
+    },
+    "ruff_changed_scripts": {
+      "exit_code": 0,
+      "command": ".venv/Scripts/python.exe -m ruff check scripts/check_mcp.py scripts/render_report.py"
+    },
+    "diff_whitespace": {
+      "exit_code": 0,
+      "scope": "本轮改动，按CRLF换行检查；不包含用户原有.gitignore修改"
+    }
+  },
+  "scope": "真实Redis与MCP/API接入验收；本轮未修改src运行时代码，未重跑整套财务评测，人工语义抽检仍待完成"
+}

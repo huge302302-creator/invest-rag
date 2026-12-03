@@ -92,6 +92,12 @@ E11正式6题自动任务成功6/6，覆盖4/4正例、2/2正确拒答。另10�
 
 已按新增要求补入MCP官方SDK、Redis持久化、有界三层记忆和CRAG适配，与已有LangGraph、LangChain、Planner、RAG及评测衔接。分支为feat/agent-platform，完整架构和启动方式见docs/agent-platform.md。
 
-CRAG真实开发回归首轮7/8，修复“无证据被重复搜索转成预算拒答”后8/8，零来源校验失败。真实MCP stdio子进程到DeepSeek、CRAG及记忆追问的链路通过。Redis使用真实redis-py客户端和TCP协议模拟器验证恢复、TTL与并发冲突，尚无本机真实Redis服务；配置和独立实机验收命令均已提供。
+CRAG真实开发回归首轮7/8，修复“无证据被重复搜索转成预算拒答”后8/8，零来源校验失败。真实MCP stdio子进程到DeepSeek、CRAG及记忆追问的链路通过。早期Redis验证使用TCP协议模拟器；2026-12-02已接通Docker/WSL 2上的Redis 8.2.11，真实服务20轮记忆7/7、Redis进程重启及AOF恢复5/5、MCP→DeepSeek→CRAG→Redis跨服务进程追问10/10通过。Web/API与独立Redis客户端共享会话7/7通过。报告分别为layered-memory-live.json、redis-restart-live.json、mcp-crag-redis-live.json、redis-web-live.json；模拟记录保持独立。内存、MCP相关18项测试通过。此次未修改src运行时代码，未重新运行整套财务评测，也未完成待审的人工抽检。
 
 默认E1–E6、E8、E9与CFQA30题已实际复跑并与3b43b55逐字段比较一致。旧Session、护栏、门控、AnswerResponse与RAGService.ask保持原行为。新记忆模块由本轮用户明确新增要求授权加入，未将旧S2阶段的“memory全目录不动”规则误用为阻止本轮新增实现。
+
+## Redis长期记忆与检索缓存隔离
+
+按新增要求改为两个独立Redis进程：6379保留记忆，AOF always、noeviction和持久化卷；6380缓存检索候选，900秒TTL、64MB allkeys-lru。永久检查点和逐轮日志不自动过期，原4轮/32条限制只保留为上下文预算，不再删除长期历史或因会话数上限淘汰旧会话。旧快照已备份并迁移。网页“新问题”不再发送DELETE，支持历史会话选择及刷新续接。
+
+真实双Redis与BGE验收21/21通过，实际测试缓存清理、到期、LRU压力淘汰、停机回退及重启，111条历史完整且可召回最早记录；MCP→DeepSeek→CRAG→永久记忆跨进程检查11/11通过。234项单元测试、ruff、mypy通过。原始记录为reports/redis-isolation-verified.json、mcp-crag-redis-isolated.json和review.json。网页事件测试使用Node DOM替身，4/4通过，不计作浏览器视觉验收。完整设计见docs/redis-memory-cache.md；本轮未重跑全部金融评测，人工抽检仍待审。

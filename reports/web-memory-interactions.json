@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-02T10:10:25.877Z",
+  "status": "passed",
+  "checks": {
+    "restored_on_initialization": true,
+    "new_session_does_not_delete_history": true,
+    "history_session_can_be_selected": true,
+    "refresh_keeps_selected_session": true
+  },
+  "scope": "Node vm与DOM替身执行真实web/app.js；检验事件和本机存储行为，不冒充浏览器视觉验收"
+}

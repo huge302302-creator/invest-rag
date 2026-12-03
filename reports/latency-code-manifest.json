@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-02T10:28:50.172440+00:00",
+  "source_sha256": {
+    "src/invest_rag/core/agent_runner.py": "40608d7f24bd4979ea8664cdff110f41f70298007a6c8a298ac4e375e8403e2a",
+    "src/invest_rag/core/multi_agent.py": "7633349556af5352630a76bd15a2a4b06e13855486899c9d38c4e76da7fba669",
+    "src/invest_rag/generation/agent_model.py": "eae20bd7f5ae01987da63d515e85c4a4b70b1e89094384d3ecb4217bfb3fd625",
+    "src/invest_rag/interfaces/api.py": "18cd3ea21ce3b67a61fbb1ad5870de910bd49bf07b6bdfcaa67728ed3507c37e",
+    "tests/test_request_timing.py": "5e23e042c6de48e2d0e2beb500eaaa1ad183e2062def2c239a426ed113ae4184"
+  },
+  "report_sha256": {
+    "latency-diagnosis-9a1ef700.json": "80e845297ba3e77fcdf9cb9d0032aac20138fb00a27a7460b59f8580d069ac3c",
+    "latency-diagnosis-verified.json": "02697a68219a4395e044278935e06ff8bdb9550db10857898acc8004452077d2",
+    "review.json": "540d59c99162c8a0af7021af41ffdc1a2a7bb9cfecdeedb9199f6e64e3eaaac1"
+  },
+  "scope": "同题延迟诊断、工具年度澄清、启动预热和真实计时；不宣称提供方响应时间稳定改善"
+}

@@ -152,7 +152,13 @@ DIRECT 成本收益（5 条概念题，离线补测若走检索的开销）：�
 首轮7/8记录保留在e13_corrective_first.json；修复纠正后无证据的终止路径后完整复测通过。
 MCP官方Client通过真实stdio子进程调用DeepSeek、Planner、CRAG及带记忆追问，状态passed。
 记忆验收passed，引擎为fakeredis TcpFakeServer (RESP simulator)，真实Redis服务验收标记False。
-模拟验收不冒充真实Redis服务验证；真实服务需另运行evaluate_layered_memory.py --live-redis。
+该记录是历史协议模拟验收；真实服务验收另列如下，不覆盖模拟结果。
+真实Redis服务验收passed，实机标记True，7/7项检查通过。原始记录reports/layered-memory-live.json。
+Redis 8.2.11真实进程重启及AOF恢复passed。使用随机命名空间的公开合成数据，原始记录reports/redis-restart-live.json。
+MCP→DeepSeek→CRAG→Redis跨服务进程追问passed，10/10项检查通过。原始记录reports/mcp-crag-redis-live.json。
+双Redis长期记忆/检索缓存隔离passed，21/21项检查通过；实际LRU淘汰、过期、清缓存、停机与重启后111条历史保留。
+永久历史不设TTL，4轮/32条限制只作用于模型上下文；原始记录reports/redis-isolation-verified.json。
+独立缓存启用后MCP→DeepSeek→CRAG→永久记忆跨进程追问passed，11/11项检查通过。详见docs/redis-memory-cache.md。
 本轮架构回归passed，默认本地E1–E6/E8/E9及CFQA实际复跑并与冻结基线一致。
 已额外核对五粮液收入金额及单位、宁德时代跨页表头和计算原文范围，人工语义正确性仍待核对。
 完整组件表、架构图、Redis及MCP配置见docs/agent-platform.md。
@@ -160,11 +166,11 @@ MCP官方Client通过真实stdio子进程调用DeepSeek、Planner、CRAG及带�
 
 ## 最近一次工程复核
 
-复核时间 2026-12-02 16:11:50（Asia/Shanghai），Python 3.12.14，总状态 passed。
+复核时间 2026-12-02 18:35:10（Asia/Shanghai），Python 3.12.14，总状态 passed。
 
 | 检查 | 退出码 | 通过测试数 |
 | --- | --- | --- |
-| pytest | 0 | 214 |
+| pytest | 0 | 252 |
 | ruff | 0 | — |
 | mypy | 0 | — |
 

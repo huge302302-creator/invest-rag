@@ -2,7 +2,9 @@
 
 [LangGraph / LangChain / Planner / MCP / Redis分层记忆 / RAG评测 / CRAG反思架构与运行说明](docs/agent-platform.md)
 
-完整架构代码已接入：MCP官方SDK工具接口、Redis JSON+TTL持久化、有界三层记忆，以及--agent-mode crag的检索三态评价、纠正与最终反思。真实MCP→CRAG→追问链路已验证；真实Redis服务尚待启动验收，当前Redis验证明确使用TCP协议模拟器。默认本地兼容模式继续保留。
+[Redis长期记忆与检索缓存隔离](docs/redis-memory-cache.md)：记忆与缓存使用独立进程，永久检查点和逐轮历史不自动过期；缓存900秒并允许LRU淘汰。网页新建会话保留旧记录，支持选择历史会话继续追问。
+
+完整架构代码已接入：MCP官方SDK工具接口、Redis JSON+TTL持久化、有界三层记忆，以及--agent-mode crag的检索三态评价、纠正与最终反思。2026-12-02已接通Docker/WSL 2上的真实Redis 8.2.11，20轮记忆验收、Redis进程重启后的AOF恢复，以及真实MCP→DeepSeek→CRAG→Redis跨进程追问均通过。原始结果见reports/layered-memory-live.json、redis-restart-live.json、mcp-crag-redis-live.json。默认配置仍保留legacy兼容后端，本机.env已选择redis。
 
 [GitHub Agent + RAG 项目对标、实测问题与下一版验收标准](docs/agent-rag-comparison.md)
 

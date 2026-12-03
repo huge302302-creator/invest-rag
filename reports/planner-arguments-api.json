@@ -1,0 +1,9 @@
+{
+  "created_at": "2026-12-02T10:36:56.846938+00:00",
+  "status": "passed",
+  "checks": {
+    "original_question": true,
+    "generic_missing_year": true
+  },
+  "scope": "重启后的真实API按查询范围澄清，0次模型调用；独立测试会话已删除，用户会话保留"
+}

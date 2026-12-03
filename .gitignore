@@ -12,3 +12,4 @@ data/embedding_cache/
 data/raw/*.pdf
 tmp/
 *.log
+models/

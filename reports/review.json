@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-02T08:11:50.682250+00:00",
+  "created_at": "2026-12-02T10:35:10.960841+00:00",
   "status": "passed",
   "python": "3.12.14",
   "platform": "Windows-11-10.0.26200-SP0",
@@ -13,8 +13,8 @@
         "-q"
       ],
       "exit_code": 0,
-      "output": "........................................................................ [ 33%]\n........................................................................ [ 67%]\n......................................................................   [100%]\n============================== warnings summary ===============================\nsrc\\invest_rag\\indexing\\vectorstore.py:5\n  C:\\forwork\\ai\\invest-rag\\src\\invest_rag\\indexing\\vectorstore.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.\n    from langchain_community.docstore.in_memory import InMemoryDocstore\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n214 passed, 1 warning in 23.03s",
-      "passed_tests": 214
+      "output": "........................................................................ [ 28%]\n........................................................................ [ 57%]\n........................................................................ [ 85%]\n....................................                                     [100%]\n============================== warnings summary ===============================\nsrc\\invest_rag\\indexing\\vectorstore.py:5\n  C:\\forwork\\ai\\invest-rag\\src\\invest_rag\\indexing\\vectorstore.py:5: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.\n    from langchain_community.docstore.in_memory import InMemoryDocstore\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n252 passed, 1 warning in 18.25s",
+      "passed_tests": 252
     },
     {
       "check": "ruff",
@@ -38,7 +38,7 @@
         "mypy"
       ],
       "exit_code": 0,
-      "output": "Success: no issues found in 64 source files"
+      "output": "Success: no issues found in 65 source files"
     }
   ]
 }

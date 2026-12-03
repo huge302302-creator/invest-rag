@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-02T10:36:56.848033+00:00",
+  "source_sha256": {
+    "src/invest_rag/core/multi_agent.py": "56e457898d77663c0b209407eb68bcf7d6e1898ad8e6864d6310db196ad196e4",
+    "src/invest_rag/tools/registry.py": "37cf7bec339d91e388f6a9cf4d6134f3ab90bfb214188e0e2803364f70b84d65",
+    "src/invest_rag/generation/planner.py": "178aea85bfd078b728546df3ccd1648b05361b9bf2a8adda2df0daf7ff7bd503",
+    "tests/test_planner_arguments.py": "5f85d2f15a6746c5e9d4084bd9c8e929ccf830fd96e6fad4099c033b396cdb2a",
+    "scripts/check_planner_arguments.py": "e2af5f0ecb50b73c66c3a5fba96cdc7bf10c2bfb6a8c78d6b469c9aaa9b296c2"
+  },
+  "reports": {
+    "planner-arguments-live.json": {
+      "status": "passed",
+      "sha256": "70a5a5f204f8ae60fcdec811db730183df813dc7bb41cdd8986e6585158e929d"
+    },
+    "planner-arguments-api.json": {
+      "status": "passed",
+      "sha256": "31bbbd0ce5791689292228a65cb095860d2d934ce832897f0ab863d0bfd1398d"
+    },
+    "review.json": {
+      "status": "passed",
+      "sha256": "178a890c9589f2d68c5cd35c38d066cc18238d1c6ba468196b937b74ad027ba7"
+    }
+  },
+  "scope": "Planner工具参数补全与一次有界纠正；首个错误动作为显式故障注入，后续BGE/DeepSeek/CRAG真实运行，原始web载荷验证不发起网页请求"
+}

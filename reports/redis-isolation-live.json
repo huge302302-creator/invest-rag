@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-02T10:04:21.331969+00:00",
+  "status": "passed",
+  "checks": {
+    "different_redis_processes": true,
+    "memory_noeviction": true,
+    "memory_aof_always": true,
+    "cache_lru": true,
+    "all_111_turns_retained": true,
+    "oldest_event_recalled": true,
+    "session_limit_does_not_delete": true,
+    "long_term_has_no_ttl": true,
+    "real_bge_cache_miss_then_hit": true,
+    "cached_candidates_identical": true,
+    "cache_has_ttl": true,
+    "cache_clear_preserves_memory": true,
+    "cache_recomputed_after_clear": true,
+    "cache_expiration_preserves_memory": true,
+    "cache_restart_preserves_memory": true,
+    "memory_restart_retains_full_history": true,
+    "oldest_event_recalled_after_restart": true
+  },
+  "memory": {
+    "backend": "redis",
+    "session_id": "keep",
+    "ttl_seconds": -1,
+    "stats": {
+      "turns": 111,
+      "in_window": 4,
+      "compactions": 107,
+      "compacted_turns": 107,
+      "compacted_chars": 4602,
+      "window_chars": 172,
+      "budget_chars": 1600,
+      "revision": 111,
+      "layers": {
+        "recent": 4,
+        "summary_chars": 1500,
+        "episodic": 32
+      }
+    },
+    "long_term": {
+      "turns": 111,
+      "ttl_seconds": -1,
+      "retention": "until_explicit_delete"
+    }
+  },
+  "first_cache_status": {
+    "enabled": true,
+    "status": "miss"
+  },
+  "redis_version": "8.2.11",
+  "scope": "真实双Redis、BGE检索及111条合成记忆；缓存不包含答案，未调用付费模型，不计作财务语义正确率"
+}

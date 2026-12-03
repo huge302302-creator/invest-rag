@@ -203,12 +203,33 @@ def new_experiments_lines():
                   "首轮7/8记录保留在e13_corrective_first.json；修复纠正后无证据的终止路径后完整复测通过。"]
         mcp = load("mcp-crag-verified.json")
         memory = load("layered-memory.json")
+        live_memory = load("layered-memory-live.json")
+        redis_restart = load("redis-restart-live.json")
+        redis_mcp = load("mcp-crag-redis-live.json")
+        isolation = load("redis-isolation-verified.json")
+        isolated_mcp = load("mcp-crag-redis-isolated.json")
         platform = load("platform-regressions.json")
         if mcp:
             lines += [f"MCP官方Client通过真实stdio子进程调用DeepSeek、Planner、CRAG及带记忆追问，状态{mcp['status']}。"]
         if memory:
             lines += [f"记忆验收{memory['status']}，引擎为{memory['engine']}，真实Redis服务验收标记{memory['live_redis_verified']}。",
-                      "模拟验收不冒充真实Redis服务验证；真实服务需另运行evaluate_layered_memory.py --live-redis。"]
+                      "该记录是历史协议模拟验收；真实服务验收另列如下，不覆盖模拟结果。"]
+        if live_memory:
+            lines += [f"真实Redis服务验收{live_memory['status']}，实机标记{live_memory['live_redis_verified']}，"
+                      f"{sum(live_memory['checks'].values())}/{len(live_memory['checks'])}项检查通过。原始记录reports/layered-memory-live.json。"]
+        if redis_restart:
+            lines += [f"Redis {redis_restart['redis_version']}真实进程重启及AOF恢复{redis_restart['status']}。"
+                      "使用随机命名空间的公开合成数据，原始记录reports/redis-restart-live.json。"]
+        if redis_mcp:
+            lines += [f"MCP→DeepSeek→CRAG→Redis跨服务进程追问{redis_mcp['status']}，"
+                      f"{sum(redis_mcp['checks'].values())}/{len(redis_mcp['checks'])}项检查通过。原始记录reports/mcp-crag-redis-live.json。"]
+        if isolation:
+            lines += [f"双Redis长期记忆/检索缓存隔离{isolation['status']}，"
+                      f"{sum(isolation['checks'].values())}/{len(isolation['checks'])}项检查通过；实际LRU淘汰、过期、清缓存、停机与重启后111条历史保留。",
+                      "永久历史不设TTL，4轮/32条限制只作用于模型上下文；原始记录reports/redis-isolation-verified.json。"]
+        if isolated_mcp:
+            lines += [f"独立缓存启用后MCP→DeepSeek→CRAG→永久记忆跨进程追问{isolated_mcp['status']}，"
+                      f"{sum(isolated_mcp['checks'].values())}/{len(isolated_mcp['checks'])}项检查通过。详见docs/redis-memory-cache.md。"]
         if platform:
             lines += [f"本轮架构回归{platform['automatic_status']}，默认本地E1–E6/E8/E9及CFQA实际复跑并与冻结基线一致。",
                       "已额外核对五粮液收入金额及单位、宁德时代跨页表头和计算原文范围，人工语义正确性仍待核对。"]
