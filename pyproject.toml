@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "invest-rag"
 version = "0.2.0"
-description = "可溯源的中文投资信息检索与问答助手"
+description = "菲比啾比：可溯源的中文财报检索与问答助手"
 requires-python = ">=3.12,<3.14"
 dependencies = [
   "numpy>=2.2,<3",
@@ -25,6 +25,7 @@ dependencies = [
   "langchain-classic>=1,<2",
   "langchain-text-splitters>=1,<2",
   "langgraph>=1,<2",
+  "fonttools>=4.60,<5",
 ]
 
 [project.optional-dependencies]

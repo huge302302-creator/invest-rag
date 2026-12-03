@@ -1,0 +1,49 @@
+{
+  "url": "http://127.0.0.1:8765",
+  "health_status": 200,
+  "sessions_status": 200,
+  "archive_reports": 100,
+  "archive_pages": 24365,
+  "concurrent_searches": [
+    {
+      "company": "TCL科技",
+      "total": 150,
+      "latency_ms": 32.4
+    },
+    {
+      "company": "万华化学",
+      "total": 142,
+      "latency_ms": 36.3
+    },
+    {
+      "company": "上汽集团",
+      "total": 151,
+      "latency_ms": 38.0
+    },
+    {
+      "company": "中兴通讯",
+      "total": 146,
+      "latency_ms": 31.5
+    },
+    {
+      "company": "中国中车",
+      "total": 149,
+      "latency_ms": 25.0
+    },
+    {
+      "company": "中国平安",
+      "total": 124,
+      "latency_ms": 39.6
+    },
+    {
+      "company": "中国石化",
+      "total": 131,
+      "latency_ms": 37.6
+    },
+    {
+      "company": "中国移动",
+      "total": 45,
+      "latency_ms": 28.6
+    }
+  ]
+}

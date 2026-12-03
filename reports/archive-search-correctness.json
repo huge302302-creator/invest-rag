@@ -1,0 +1,20 @@
+{
+  "queries_checked": 505,
+  "count_mismatches": [],
+  "excerpt_errors": [],
+  "changed_migrated_rows": 0,
+  "new_and_old_page_counts": [
+    24365,
+    24365
+  ],
+  "sqlite_quick_check": "ok",
+  "optimized_rank_plan": [
+    [
+      4,
+      0,
+      156,
+      "SCAN pages VIRTUAL TABLE INDEX 32:rM4"
+    ]
+  ],
+  "elapsed_seconds": 59.03
+}

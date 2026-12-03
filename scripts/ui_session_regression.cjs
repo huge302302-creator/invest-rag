@@ -27,6 +27,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       return route.fulfill({path: path.join(web, path.basename(url.pathname) || 'index.html')});
     });
     await page.goto('http://invest.test/');
+    await page.locator('#answerMode').click();
     const submit = async () => {
       await page.locator('#question').fill('测试');
       await Promise.all([page.waitForRequest('**/api/ask'), page.locator('#submit').click()]);

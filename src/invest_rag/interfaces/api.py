@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from invest_rag.core.config import ROOT
+from invest_rag.data.archive import ReportArchive
 from invest_rag.interfaces.cli import load_service
 from invest_rag.interfaces.schemas import AnswerResponse
 from invest_rag.memory.persistence import MemoryConflict, MemoryStoreError, make_session_store
@@ -25,19 +26,23 @@ async def lifespan(app):
     try:
         app.state.service = load_service()
         app.state.lock = threading.Lock()
+        app.state.archive = ReportArchive(ROOT / "data/report_archive/archive.sqlite")
         try:
             runner = app.state.service.agent_runner
             if runner is not None and os.getenv("RAG_AGENT_WARMUP", "true").lower() == "true":
                 logger.info("agent_warmup %s", json.dumps(runner.warmup()))
             yield
         finally:
-            app.state.service.close()
+            try:
+                app.state.archive.close()
+            finally:
+                app.state.service.close()
     finally:
         if hasattr(app.state.sessions, "close"):
             app.state.sessions.close()
 
 
-app = FastAPI(title="知衡 · 投资信息助手", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="菲比啾比 · 财报研究", version="0.1.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=ROOT / "web"), name="static")
 
 
@@ -124,14 +129,39 @@ def corpus(request: Request):
         }
         for c in chunks
     }
+    archive = request.app.state.archive.catalog()
+    for document in archive["documents"]:
+        documents.setdefault(document["doc_id"], document)
+    all_documents = list(documents.values())
     return {
-        "companies": sorted({c.company for c in chunks}),
-        "periods": sorted({c.period for c in chunks}),
-        "doc_types": sorted({c.doc_type for c in chunks}),
+        "companies": sorted({d["company"] for d in all_documents}),
+        "periods": sorted({d["period"] for d in all_documents}, reverse=True),
+        "doc_types": sorted({d["doc_type"] for d in all_documents}),
         "documents": list(documents.values()),
         "chunks": len(chunks),
+        "archive_reports": len(archive["documents"]),
+        "archive_pages": archive["pages"],
+        "answer_companies": sorted({c.company for c in chunks}),
+        "answer_periods": sorted({c.period for c in chunks}, reverse=True),
         "llm_enabled": os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
     }
+
+
+class SearchQuery(BaseModel):
+    question: str = Field(min_length=1, max_length=1000)
+    company: str | None = Field(default=None, max_length=100)
+    period: str | None = Field(default=None, max_length=20)
+    limit: int = Field(default=20, ge=1, le=50)
+    offset: int = Field(default=0, ge=0, le=10000)
+
+
+@app.post("/api/search")
+def search(query: SearchQuery, request: Request):
+    started = perf_counter()
+    if not query.question.strip():
+        raise HTTPException(status_code=422, detail="请输入检索内容")
+    result = request.app.state.archive.search(query.question, query.company, query.period, query.limit, query.offset)
+    return {**result, "latency_ms": round((perf_counter() - started) * 1000, 1)}
 
 
 @app.post("/api/ask")

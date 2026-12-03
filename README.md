@@ -1,4 +1,21 @@
-# 知衡 · 投资信息 RAG 助手
+# 菲比啾比 · 财报研究助手
+
+界面提供 iOS 风格的圆角卡片、半透明侧栏、分段切换和自动深浅色适配，支持手机布局。
+2026-12-03 首批已采集 100 份完整年报，覆盖 38 家公司、2023–2025 年及 24,365 页可检索文本。来源清单位于 reports/archive-sources.json。
+默认“财报搜索”检索新采集的公开年报全文，返回原始 PDF 页码和链接。“证据问答”使用现有已核验向量语料与会话记忆。
+
+公开年报全文索引位于 data/report_archive/archive.sqlite，原始 PDF、来源快照、抓取时间与校验值保存在同目录。
+首次采集或继续扩充可运行以下命令，已完成的公司年度会自动跳过。--limit 表示本地目标报告总数。
+来源为巨潮官方公开公告，逐一核对证券代码、公司和年度，沿用来源限频、文本层校验及注入隔离。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/fetch_report_archive.py --years 2025 2024 2023 --limit 150
+.\.venv\Scripts\python.exe -m invest_rag.interfaces.cli serve --port 8765
+```
+
+全文搜索通过 SQLite FTS5 的页级倒排索引运行，公司/年份约束直接参与倒排匹配；独占租用最多 4 个只读连接，目录缓存按数据库版本自动刷新，可以和入库事务并行。
+2026-12-03 修复并发瓶颈后，本地 12,000 次请求、8 并发、零错误，吞吐从 25.38 提高至 197.02 次/秒，P95 从 730.1 降至 84.7 毫秒。使用 scripts/benchmark_archive.py 可复测；[原因、并发矩阵及正确性验证](reports/archive-performance.md)，原始结果位于 reports/archive-capacity.json。8 并发仍未线性扩展，短测中 4 并发吞吐更高。
+该测试覆盖 /api/search 的 HTTP 请求与公司年度隔离。长时间运行、远程部署和 Agent 问答吞吐需分别验证。
 
 [LangGraph / LangChain / Planner / MCP / Redis分层记忆 / RAG评测 / CRAG反思架构与运行说明](docs/agent-platform.md)
 

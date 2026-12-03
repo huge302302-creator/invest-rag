@@ -38,7 +38,7 @@ def main():
 
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(description="投资助手 RAG")
+    parser = argparse.ArgumentParser(description="菲比啾比 · 财报研究")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("build", help="加载语料并构建 FAISS/BM25 索引")
     ingest = sub.add_parser("import", help="导入公开文档并显式标注元数据")

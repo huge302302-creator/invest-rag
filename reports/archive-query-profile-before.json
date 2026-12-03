@@ -1,0 +1,46 @@
+[
+  {
+    "step": "count",
+    "mean_ms": 48.7,
+    "plan": [
+      [
+        5,
+        0,
+        156,
+        "SCAN pages VIRTUAL TABLE INDEX 0:M3"
+      ],
+      [
+        10,
+        0,
+        46,
+        "SEARCH r USING INDEX sqlite_autoindex_reports_1 (id=?)"
+      ]
+    ],
+    "returned": 1
+  },
+  {
+    "step": "rank",
+    "mean_ms": 47.03,
+    "plan": [
+      [
+        6,
+        0,
+        156,
+        "SCAN pages VIRTUAL TABLE INDEX 0:M3"
+      ],
+      [
+        11,
+        0,
+        46,
+        "SEARCH r USING INDEX sqlite_autoindex_reports_1 (id=?)"
+      ],
+      [
+        36,
+        0,
+        0,
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    ],
+    "returned": 20
+  }
+]

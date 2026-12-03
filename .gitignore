@@ -13,3 +13,4 @@ data/raw/*.pdf
 tmp/
 *.log
 models/
+data/report_archive/

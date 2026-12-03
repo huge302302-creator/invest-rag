@@ -1,32 +1,49 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>知衡 · 投资信息助手</title><link rel="stylesheet" href="/static/style.css"></head>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5fa"><meta name="color-scheme" content="light dark">
+<title>菲比啾比 · 财报研究</title><link rel="stylesheet" href="/static/style.css">
+</head>
 <body>
 <aside class="sidebar">
-  <a class="brand" href="/"><span class="brand-mark">衡</span><div>知衡<span>INVESTMENT RESEARCH</span></div></a>
-  <div class="workspace-label">个人研究空间 <span class="online"></span></div>
-  <button class="nav active" id="newQuestion">◈ <span>证据问答</span><small>01</small></button>
-  <button class="nav" id="showLibrary">▤ <span>文档知识库</span><small id="docCount">—</small></button>
-  <label>历史会话<select id="sessionHistory"><option value="">新建会话</option></select></label>
-  <div class="sidebar-heading">检索范围</div>
-  <label>公司<select id="company"><option value="">全部公司</option></select></label>
-  <label>报告期<select id="period"><option value="">全部报告期</option></select></label>
-  <label>文档类型<select id="docType"><option value="">全部文档</option></select></label>
-  <label>检索方式<select id="strategy"><option value="hybrid">混合检索 · RRF</option><option value="dense">向量检索</option><option value="bm25">BM25 关键词检索</option></select></label>
-  <div class="sidebar-note"><span>◎ 证据优先</span><p>当公开资料不足以支持回答时，助手会明确说明缺少证据。</p></div>
-  <div class="sidebar-bottom"><span class="avatar">研</span><div>本地研究工作台<small id="modeLabel">证据摘录模式</small></div><span class="version">v0.1</span></div>
+  <a class="brand" href="/" aria-label="菲比啾比首页"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><div>菲比啾比<small>你的财报研究空间</small></div></a>
+  <nav aria-label="工作台"><button class="nav active" id="newQuestion"><span class="nav-icon">＋</span>开始研究</button><button class="nav" id="showLibrary"><span class="nav-icon">▤</span>财报资料库 <small id="docCount">—</small></button></nav>
+  <label class="history-label" for="sessionHistory">最近的问答</label><select id="sessionHistory"><option value="">新建会话</option></select>
+  <div class="scope-heading">检索范围 <span>可选</span></div>
+  <div class="filter-group">
+    <label for="company">公司<select id="company"><option value="">全部公司</option></select></label>
+    <label for="period">报告期<select id="period"><option value="">全部报告期</option></select></label>
+    <label for="docType">文档<select id="docType"><option value="">全部文档</option></select></label>
+  </div>
+  <details class="advanced"><summary>问答设置</summary><label for="strategy">检索方式<select id="strategy"><option value="hybrid">语义 + 关键词</option><option value="dense">语义检索</option><option value="bm25">关键词检索</option></select></label></details>
+  <div class="sidebar-bottom"><span class="privacy-icon">◈</span><div>公开信息，有据可查<small id="modeLabel">正在连接研究服务</small></div></div>
 </aside>
 <main>
-  <header><div><span class="breadcrumb">研究工作台</span><span class="slash">/</span>证据问答</div><span class="connection" id="connection"><i></i>正在连接知识库</span></header>
-  <section class="intro"><div class="eyebrow"><span></span> TRACEABLE INTELLIGENCE</div><h1>让每一个答案，<em>都有据可查。</em></h1><p>从公开财报中寻找证据，理解数字背后的经营信息。</p></section>
-  <section class="stats"><div><span class="stat-icon">▤</span><div><strong id="statDocs">—</strong><span>篇原文摘录</span></div></div><div><span class="stat-icon">▦</span><div><strong id="statCompanies">—</strong><span>家上市公司</span></div></div><div><span class="stat-icon">◷</span><div><strong id="statPeriods">—</strong><span>个报告年度</span></div></div><div><span class="stat-icon">↗</span><div><strong>逐条</strong><span>提供来源引用</span></div></div></section>
-  <section class="question-box"><div class="question-heading"><span>提出你的研究问题</span><small>公开资料 · 历史快照</small></div><form id="queryForm"><label class="sr-only" for="question">研究问题</label><textarea id="question" rows="3" maxlength="1000" placeholder="例如：贵州茅台 2024 年的营业收入是多少？" required></textarea><div class="composer-bottom"><span>⌘ <span id="scopeLabel">全库检索 · 可在左侧限定公司和报告期</span></span><button class="submit" id="submit" type="submit">检索并回答 <span>↗</span></button></div></form></section>
-  <div class="examples"><span>试着问问</span><button data-question="贵州茅台2024年的营业收入是多少？">茅台年度营收 ↗</button><button data-question="比亚迪2024年的研发投入是多少？">比亚迪研发投入 ↗</button><button data-question="对比贵州茅台2023年和2024年的基本每股收益">跨报告期对比 ↗</button></div>
+  <header><span class="breadcrumb">财报研究</span><span class="connection" id="connection"><i></i>正在连接资料库</span></header>
+  <section class="intro"><span class="intro-bloom" aria-hidden="true">✳</span><h1>你好，今天研究什么？</h1><p>翻开一份财报，让好奇心找到依据。</p></section>
+  <div class="workspace">
+    <div class="segmented" role="group" aria-label="研究方式"><button id="searchMode" class="selected" type="button" aria-pressed="true">财报搜索</button><button id="answerMode" type="button" aria-pressed="false">证据问答</button></div>
+    <section class="question-box">
+      <form id="queryForm">
+        <label class="sr-only" for="question">研究问题或关键词</label>
+        <textarea id="question" rows="3" maxlength="1000" placeholder="搜索公司、财务指标，或一个你关心的问题…" required></textarea>
+        <div class="composer-bottom"><span id="scopeLabel">全部公开财报</span><button class="submit" id="submit" type="submit">搜索财报 <span aria-hidden="true">⌕</span></button></div>
+      </form>
+    </section>
+    <div class="examples"><span>从这里开始</span><button data-question="贵州茅台2025年营业收入">茅台年度营收</button><button data-question="比亚迪2025年研发投入">比亚迪研发投入</button><button data-question="2024年经营活动产生的现金流量净额">经营现金流</button></div>
+  </div>
   <div class="status" id="status" role="status" aria-live="polite"></div>
-  <section id="results" class="results" hidden><div class="result-header"><h2>研究结果</h2><div id="traceSummary"></div></div><div class="result-grid"><article class="answer-card"><div class="card-heading"><span>◈ 回答与证据</span><span class="tag" id="answerTag"></span></div><pre id="answer"></pre><details><summary>查看检索过程</summary><pre id="trace"></pre></details></article><aside class="sources-card"><div class="card-heading">引用来源 <span id="sourceCount"></span></div><div id="sources"></div></aside></div></section>
-  <section class="library" id="library" hidden><div class="result-header"><h2>文档知识库</h2><span id="librarySummary"></span></div><p class="library-note">文档保留公司、报告期和公开来源。页级摘录提供 PDF 页码，当前语料为历史快照。</p><div id="libraryItems"></div></section>
-  <section class="principles" id="principles"><div><span>01 / RETRIEVE</span><h3>双路寻找相关信息</h3><p>语义与关键词相互补充，兼顾财务术语和精确数字。</p></div><div><span>02 / VERIFY</span><h3>让证据决定回答</h3><p>相关性不足时停止回答；对比问题检查公司与报告期覆盖。</p></div><div><span>03 / TRACE</span><h3>回到报告原文</h3><p>每条证据都能追溯到公开报告和对应的 PDF 页码。</p></div></section>
-  <footer><span class="footer-dot"></span>仅用于公开信息检索与学习，不构成投资建议。<span>知衡 / INVEST RAG</span></footer>
+  <section class="stats" aria-label="当前资料库"><div><span class="stat-icon violet">▤</span><strong id="statDocs">—</strong><span>份公开文档</span></div><div><span class="stat-icon blue">▦</span><strong id="statCompanies">—</strong><span>家公司</span></div><div><span class="stat-icon pink">◷</span><strong id="statPeriods">—</strong><span>个报告期</span></div><div><span class="stat-icon teal">≋</span><strong id="statPages">—</strong><span>页全文索引</span></div></section>
+  <section id="searchResults" hidden>
+    <div class="result-header"><div><h2>搜索结果</h2><p id="searchSummary"></p></div><span class="tag">公开报告原文</span></div>
+    <div id="searchItems"></div>
+    <button id="moreResults" class="secondary-button" type="button" hidden>加载更多</button>
+  </section>
+  <section id="results" hidden><div class="result-header"><div><h2>研究结果</h2><p id="traceSummary"></p></div></div><div class="result-grid"><article class="answer-card"><div class="card-heading"><span>回答与证据</span><span class="tag" id="answerTag"></span></div><pre id="answer"></pre><details><summary>查看检索过程</summary><pre id="trace"></pre></details></article><aside class="sources-card"><div class="card-heading">引用来源 <span id="sourceCount"></span></div><div id="sources"></div></aside></div></section>
+  <section id="library" hidden><div class="result-header"><div><h2>财报资料库</h2><p id="librarySummary"></p></div><label class="sr-only" for="librarySearch">筛选文档</label><input id="librarySearch" type="search" placeholder="查找公司或报告"></div><div id="libraryItems"></div></section>
+  <section class="principles" id="principles"><div class="principle-icon">⌕</div><div><h2>你的下一条发现，从原文开始。</h2><p>搜索结果提供报告页码和公开来源。切换到证据问答，可继续追问、比较和核对数据。</p></div></section>
+  <footer><span>仅供信息检索与学习，不构成投资建议。</span><span>菲比啾比</span></footer>
 </main>
 <script src="/static/app.js"></script>
 </body></html>

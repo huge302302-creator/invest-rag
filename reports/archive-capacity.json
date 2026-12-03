@@ -1,0 +1,21 @@
+{
+  "created_at": "2026-12-03T08:01:03.599329+00:00",
+  "scope": "localhost HTTP /api/search, full SQLite index, no paid LLM",
+  "requests": 12000,
+  "successful_requests": 12000,
+  "mode": "scoped",
+  "unique_queries": 500,
+  "concurrency": 8,
+  "reports": 100,
+  "pages": 24365,
+  "errors": [],
+  "empty_results": 0,
+  "elapsed_seconds": 60.91,
+  "requests_per_second": 197.02,
+  "successful_requests_per_second": 197.02,
+  "p50_ms": 33.4,
+  "p95_ms": 84.7,
+  "p99_ms": 150.2,
+  "server_p95_ms": 35.2,
+  "limitations": "Local burst test. Does not validate 24-hour endurance, remote deployment, or Agent Q&A throughput."
+}

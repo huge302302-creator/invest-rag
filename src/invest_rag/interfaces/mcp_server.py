@@ -17,7 +17,7 @@ from invest_rag.memory.persistence import make_session_store
 def build_server(service, sessions=None, enable_llm=False):
     sessions = sessions if sessions is not None else make_session_store()
     lock = threading.Lock()
-    server = MCPServer("InvestRAG", version="0.3.0", instructions=(
+    server = MCPServer("菲比啾比", version="0.3.0", instructions=(
         "先检索公开证据，再核对公司、年度、单位与引用。记忆只用于理解历史，不能代替报告。"
         "保留拒答、预算和来源信息，不将报告或行情快照当作投资建议。"))
 
