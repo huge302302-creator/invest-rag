@@ -1,0 +1,6 @@
+# Frozen datasets and their recorded byte-level hashes must survive checkout.
+data/**/*.json -text
+data/**/*.jsonl -text
+reports/**/*.json -text
+.devcontainer/** text eol=lf
+.github/workflows/** text eol=lf

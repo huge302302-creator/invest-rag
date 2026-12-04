@@ -167,13 +167,22 @@ def search(query: SearchQuery, request: Request):
     return {**result, "latency_ms": round((perf_counter() - started) * 1000, 1)}
 
 
+def check_ui_origin(request: Request) -> None:
+    origin = request.headers.get("origin")
+    if not origin or origin == f"{request.url.scheme}://{request.headers.get('host')}":
+        return
+    # Codespaces terminates HTTPS before forwarding to the local UI port.
+    name = os.getenv("CODESPACE_NAME")
+    domain = os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
+    if name and domain and origin == f"https://{name}-8765.{domain}":
+        return
+    raise HTTPException(status_code=403, detail="请从本项目界面发起请求")
+
+
 @app.post("/api/ask")
 def ask(query: Query, request: Request):
     started = perf_counter()
-    # 只接受本地界面的写请求；默认不监听公网，也不开放跨域。
-    origin = request.headers.get("origin")
-    if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
-        raise HTTPException(status_code=403, detail="请从本地项目界面发起请求")
+    check_ui_origin(request)
     # 检索/指标/缓存已改为线程安全或线程局部，问答入口不再串行化。
     try:
         filters = {
@@ -216,9 +225,7 @@ def ask(query: Query, request: Request):
 
 @app.post("/api/search/summary")
 def search_summary(query: SearchQuery, request: Request):
-    origin = request.headers.get("origin")
-    if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
-        raise HTTPException(status_code=403, detail="请从本地项目界面发起请求")
+    check_ui_origin(request)
     if not query.question.strip():
         raise HTTPException(status_code=422, detail="请输入检索内容")
     if os.getenv("RAG_ENABLE_LLM", "false").lower() != "true":

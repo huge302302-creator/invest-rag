@@ -154,6 +154,12 @@ def test_search_summary_keeps_fast_search_and_limits_paid_work(monkeypatch):
         api.app.state.archive = SimpleNamespace(search=search, close=lambda: None)
         query = {"question": "营业收入", "company": "甲公司", "period": "2024", "limit": 20}
         assert client.post("/api/search/summary", json=query).json()["status"] == "disabled"
+        monkeypatch.setenv("CODESPACE_NAME", "demo-123")
+        monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+        forwarded = {"Origin": "https://demo-123-8765.app.github.dev"}
+        assert client.post("/api/search/summary", json=query, headers=forwarded).json()["status"] == "disabled"
+        other = {"Origin": "https://another-8765.app.github.dev"}
+        assert client.post("/api/search/summary", json=query, headers=other).status_code == 403
         monkeypatch.setenv("RAG_ENABLE_LLM", "true")
         assert client.post("/api/search/summary", json=query, headers={"Origin": "https://example.org"}).status_code == 403
         assert client.post("/api/search", json=query).json()["total"] == 1

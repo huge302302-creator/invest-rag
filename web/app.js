@@ -68,7 +68,8 @@ async function initialize() {
   void loadSessions();
   try {
     const r = await fetch('/api/corpus'); if (!r.ok) throw Error('知识库尚未就绪'); corpus = await r.json();
-    refreshFilters();
+    if (!corpus.archive_reports && corpus.chunks && mode === 'search') selectMode('answer');
+    else refreshFilters();
     const docs = new Map();
     for (const doc of corpus.documents) { if (!docs.has(doc.source_url) || doc.pages) docs.set(doc.source_url, doc); }
     corpus.documents = [...docs.values()];

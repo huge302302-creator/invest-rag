@@ -11,6 +11,7 @@ dependencies = [
   "numpy>=2.2,<3",
   "faiss-cpu>=1.10,<2",
   "sentence-transformers>=5.1,<6",
+  "torch>=2.15,<3",
   "jieba>=0.42.1,<0.43",
   "rank-bm25>=0.2.2,<0.3",
   "fastapi>=0.115,<1",
@@ -34,6 +35,22 @@ platform = ["mcp>=2.3,<3", "redis>=8.2,<9"]
 [project.scripts]
 invest-rag = "invest_rag.interfaces.cli:main"
 invest-rag-mcp = "invest_rag.interfaces.mcp_server:main"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+  { index = "pypi", marker = "sys_platform != 'linux' or platform_machine != 'x86_64'" },
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -20,9 +24,25 @@ jobs:
       - name: Install (locked)
         run: uv sync --locked --extra dev --python ${{ matrix.python }}
       - name: Lint
-        run: uv run ruff check src scripts tests
+        run: uv run --no-sync ruff check src scripts tests
       - name: Type check
-        run: uv run mypy
+        run: uv run --no-sync mypy
       - name: Tests with coverage
-        run: uv run pytest -q --cov=invest_rag --cov-report=term --cov-report=xml
-      # 评测脚本需要本机 BGE 模型与已构建索引，CI 只跑不依赖模型的单元测试与静态检查。
+        run: uv run --no-sync pytest -q --cov=invest_rag --cov-report=term --cov-report=xml
+
+  codespaces-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -eu
+            uv run --no-sync invest-rag serve --port 8765 &
+            server=$!
+            trap 'kill "$server" 2>/dev/null || true' EXIT
+            curl --fail --retry 30 --retry-delay 2 --retry-connrefused -sS http://localhost:8765/api/health > /dev/null
+            curl --fail -sS -H 'Content-Type: application/json' -d '{"question":"贵州茅台2024年营业收入是多少？"}' http://localhost:8765/api/ask |
+              python -c 'import json,sys; a=json.load(sys.stdin); assert a["status"] == "answered" and a["citations"] and a["citations"][0]["company"] == "贵州茅台", a["status"]'
