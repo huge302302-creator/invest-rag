@@ -21,9 +21,9 @@ class RAGService:
         self.workflow = RAGWorkflow(self)
         self.agent_runner = None
         if settings.agent_enabled:
-            from invest_rag.core.agent_runner import IsolatedAgentRunner
+            from invest_rag.core.agent_pool import AgentPool
 
-            self.agent_runner = IsolatedAgentRunner(self)
+            self.agent_runner = AgentPool(self)
 
     def ask(
         self,
@@ -88,7 +88,16 @@ class RAGService:
         state: WorkflowState = {"question": question, "filters": filters, "strategy": strategy, "fusion": fusion,
                                 "diversify": diversify, "use_gate": use_gate, "enable_llm": enable_llm,
                                 "conversation": conversation, "trace": trace, "result": None}
-        return self.workflow.graph.invoke(state)["result"]
+        result = self.workflow.graph.invoke(state)["result"]
+        if enable_llm:
+            from invest_rag.core.budget import RequestBudget
+            from invest_rag.generation.narrative import organize_answer
+
+            result = organize_answer(result, RequestBudget(self.settings.agent_profile()))
+            if "presentation" in result.trace:
+                trace.step("answer_composition", status=result.trace["presentation"]["status"])
+                result.trace = {**result.trace, **trace.to_dict()}
+        return result
 
     def _retrieve(self, question, route, filters, strategy, fusion, diversify):
         """COMPARE 且目标多于一个时按 公司×报告期 逐对检索，保证每个被请求的组合都有自己的候选。"""
@@ -138,12 +147,15 @@ class RAGService:
             )},
             "llm_configured": bool(os.getenv("RAG_LLM_API_KEY") and os.getenv("RAG_LLM_MODEL")),
             "llm_enabled": os.getenv("RAG_ENABLE_LLM", "false").lower() == "true",
+            "combined_generation": bool(self.agent_runner is not None and self.settings.agent_mode == "strict"
+                                        and os.getenv("RAG_COMBINED_GENERATION", "true").lower() == "true"),
             "glossary_terms": len(DEFINITIONS),
             "index": self.store.manifest,
             "web": {"enabled": self.web_retriever is not None,
                     "provider": "cninfo_annual_report_title_search",
                     "threshold_margin": self.settings.web_threshold_margin},
             **({"agent": {"enabled": True, "mode": self.settings.agent_mode,
+                          "workers": self.settings.agent_workers, "queue_capacity": self.settings.agent_queue_capacity,
                           "max_web_tries": 1 if self.settings.agent_mode == "strict" else None,
                           "max_tools": self.settings.multi_max_tools if self.settings.agent_mode == "multi" else None,
                           "max_retrievals": profile.agent_max_retrievals,

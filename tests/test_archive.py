@@ -45,7 +45,19 @@ def test_literal_query_and_pagination(archive):
         archive.search("营业收入", offset=-1)
 
 
-def test_search_api_runs_without_answer_lock(archive, monkeypatch):
+def test_annual_search_promotes_summary_and_keeps_page_order(archive, tmp_path):
+    archive.ingest({"sha256": "tables", "company": "表格公司", "period": "2025", "title": "年报",
+                    "source_url": "https://example.org/tables", "fetched_at": utc_now(),
+                    "path": str(tmp_path / "tables.pdf"), "pages": [
+                        (1, "分季度主要财务指标\n第一季度 第二季度\n营业收入 300 310"),
+                        (2, "主要会计数据\n" + "说明文字\n" * 160 + "营业收入（元） 1200 1100")]})
+    query = "表格公司2025年度营业收入是多少"
+    rows = archive.search(query)["results"]
+    assert [r["page"] for r in rows] == [2, 1] and "1200" in rows[0]["excerpt"]
+    assert rows == [archive.search(query, limit=1, offset=i)["results"][0] for i in range(2)]
+
+
+def test_search_api_endpoint(archive, monkeypatch):
     from invest_rag.interfaces import api
     from invest_rag.memory.session import SessionStore
 
@@ -53,13 +65,9 @@ def test_search_api_runs_without_answer_lock(archive, monkeypatch):
     monkeypatch.setattr(api, "make_session_store", SessionStore)
     with TestClient(api.app) as client:
         api.app.state.archive = archive
-        api.app.state.lock.acquire()
-        try:
-            r = client.post("/api/search", json={"question": "甲公司2025年营业收入"})
-            assert r.status_code == 200 and r.json()["total"] == 1 and r.json()["latency_ms"] >= 0
-            assert client.post("/api/search", json={"question": " "}).status_code == 422
-        finally:
-            api.app.state.lock.release()
+        r = client.post("/api/search", json={"question": "甲公司2025年营业收入"})
+        assert r.status_code == 200 and r.json()["total"] == 1 and r.json()["latency_ms"] >= 0
+        assert client.post("/api/search", json={"question": " "}).status_code == 422
 
 def test_existing_archive_migrates_index_counts(tmp_path):
     import sqlite3

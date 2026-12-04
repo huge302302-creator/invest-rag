@@ -1,0 +1,73 @@
+{
+  "capture_sha256": "9591a3afaa94f7a99b1ebafe7a2d35b566b9a8fde790f8db7e41f24a52fe4339",
+  "dataset_sha256": "9e33b75be677012dfda77e558e981290d39a379c89fd1025d3c88718714ad4a6",
+  "judge": "deepseek-flash",
+  "ragas": "0.4.4",
+  "metric": "AnswerAccuracy",
+  "population": "All answerable examples in the public frozen CFQA slice; local extractive answers",
+  "expected": 15,
+  "scored": 15,
+  "mean": 0.9666666666666667,
+  "rows": [
+    {
+      "id": "CFQA-2321",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2277",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2289",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2297",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2341",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2353",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2281",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2301",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2285",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2265",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2273",
+      "score": 0.5
+    },
+    {
+      "id": "CFQA-2325",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2337",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2261",
+      "score": 1.0
+    },
+    {
+      "id": "CFQA-2309",
+      "score": 1.0
+    }
+  ]
+}

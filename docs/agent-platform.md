@@ -1,3 +1,5 @@
+> 本文保留阶段设计/验收的历史配置和数字，不代表当前全文规模或当前源码成绩。当前执行模式、依赖与人工评审状态见 [当前工程基线](current-baseline.md)；版本快照见 `reports/project-status.json`。
+
 # InvestRAG：Planner、MCP、Redis分层记忆与CRAG适配
 
 本次按用户新增的八项架构要求实现，分支为feat/agent-platform。默认本地模式和原Session保持兼容，完整模式由start-platform.ps1显式启用。2026-12-02已在本机Docker/WSL 2上启动真实Redis 8.2.11并完成记忆、AOF重启恢复与MCP跨进程追问验收；早期TCP协议模拟器记录单独保留。

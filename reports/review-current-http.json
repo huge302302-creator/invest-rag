@@ -1,0 +1,1238 @@
+{
+  "created_at": "2026-12-04T08:41:10.184941+00:00",
+  "url": "http://127.0.0.1:8765",
+  "provenance": {
+    "source_sha256": "d59a84c03ca7cd1ff7f7f865a378d2488cbd0cf54a6755c3baa908566a03f00b",
+    "files": {
+      "src/invest_rag/__init__.py": "fcfe2eae7ce227c00ae6938f002a3b1c2e17cf5bc12186832fbd78282a8caa83",
+      "src/invest_rag/core/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/core/agent.py": "f334e098e4c21d983a3ff93ed408740ad6714b439be3ab8b4e00cfcf56b2033f",
+      "src/invest_rag/core/agent_pool.py": "d0050ca5b592b1fd7f6e842861c8d10fa7e14da32eeeda5b75eb914fe9ef6970",
+      "src/invest_rag/core/agent_runner.py": "597c722d34acbcf4db7d06ab2cafdb52401bcf6da65d7757fa64e6396b5e3a78",
+      "src/invest_rag/core/budget.py": "639f02a472878dd9c91d5b36fb0e11baac46202b804ecd0b191b18950f5c2f45",
+      "src/invest_rag/core/combined.py": "d9aaf58945956426bc6ccaa6a5272731be0bfdd3cd044a67bd53d92fc9b6edec",
+      "src/invest_rag/core/config.py": "a2fae692696d9a575193914621ba75395e048cb33a245c82f9ee427468bcbccc",
+      "src/invest_rag/core/corrective.py": "463118ee5fbaf555171b33cee8571ad2b343dc3d093fa173718b40be58114bc8",
+      "src/invest_rag/core/execution.py": "6fb81f280683153332be6e1a52c7263df1a3d96dbbe6f11d81c9d160ee332203",
+      "src/invest_rag/core/models.py": "bf62973c86a91f18df4c013b92a273ee99af4e21405bc44a8ef11d24b9ecd679",
+      "src/invest_rag/core/multi_agent.py": "6b8399f21e102367420a1292bc8f2f6bb49ea45cc16ccd66ec690c9c4a509b8c",
+      "src/invest_rag/core/pipeline.py": "1675a36b48707db0c634479eace147abfe077a2c26fb5ae5904687c8cde9168a",
+      "src/invest_rag/core/workflow.py": "30dad098015f6d7b1c02b0f948b5044c0262cdd3aff144a11a62ff1f3496f795",
+      "src/invest_rag/data/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/data/archive.py": "df0c0f878e33cd6d69bec4b093e3c529c45820acef4fee2a3838bdfbbcc1d5b5",
+      "src/invest_rag/data/chunk_evaluation.py": "c05571da7b8e4db5e80b75ae65c395ecfb6c5711f6bd8e6e1d72505382b37faf",
+      "src/invest_rag/data/chunking.py": "55806dfaa1a55fbcbfc28bd8995669f004eee66cc3ac0f32cded0de5ab263967",
+      "src/invest_rag/data/cninfo.py": "db818fabcb1235f2d40fff7b8a9e2610612b3659a9a86d47a707a69aeda22065",
+      "src/invest_rag/data/corpus.py": "0a0af943174e00794ab4ac79072c25bf39e5fb022dd2908b8ee282bd511b042e",
+      "src/invest_rag/data/documents.py": "cebec20a8eeceba5f20a5bf03cb9510c99ead18f6010b39a916aa76f4c69832f",
+      "src/invest_rag/data/ingest.py": "6b1caffdc0779a8ba4daf1a28e8f19038d8d92364002027ded01db7e6584b2f4",
+      "src/invest_rag/data/loaders.py": "b2d51e973282579bf326ecec1cbeef1b84fed6c30913a6e3ff9b5cea8fafd637",
+      "src/invest_rag/data/manifest.py": "ce0b7bb3c34245e4142370db59a5132a2597575d2ada608d8eb87478ce7524ee",
+      "src/invest_rag/data/online.py": "4ac91a011e8dd1768e5e4ea1f43c6f4c5f1043fe9762af9eca903c947f102e5f",
+      "src/invest_rag/generation/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/generation/agent_model.py": "1779c929e1dc3f9e3612887f500d2b66bed17b1397693968812538438d45cea5",
+      "src/invest_rag/generation/compose.py": "789a1f76c3550612b3d86b2c51dc48c849af73d7b824421a856501d920474357",
+      "src/invest_rag/generation/context.py": "aac87f5b0d45e1952322d7ce5c87ca0a255ca1039f951adcd6c28b006fbbbf45",
+      "src/invest_rag/generation/corrective.py": "cbad89266359c72140f1553379014990e240f1d49a0029cc59cb083e073f41b5",
+      "src/invest_rag/generation/gate.py": "52dc05d049e3f379bc2ef904cc9d9af4ba4e2e1bc4c1a98953f15221c1703ec9",
+      "src/invest_rag/generation/model.py": "aceb7e52322c60ca851cb2e927de839fc01c39f72160dd32da7f08ebf599dc2b",
+      "src/invest_rag/generation/narrative.py": "0758b088fb0be7c14e448ab3bd890265ff2e4f039436667cb0f2fd8bdbcecf1a",
+      "src/invest_rag/generation/planner.py": "178aea85bfd078b728546df3ccd1648b05361b9bf2a8adda2df0daf7ff7bd503",
+      "src/invest_rag/generation/presentation.py": "214c24f64a48a47dd4838fb6843c24c66ee89c810f2b7e6037b5daef734b13bb",
+      "src/invest_rag/guardrails/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/guardrails/faithfulness.py": "1de9b25c4c5f9984aa367e45341fc77c9d650ccac7cddfa6fa53f04a94bea6f3",
+      "src/invest_rag/guardrails/injection.py": "d1c60770641110e5fa98ddcb26301625bb10cf0f935cbeab0c66cc8374058b26",
+      "src/invest_rag/guardrails/scope.py": "2678902ec0cbdf0dbcffe5421e9080023b47abdaac351f7565c631497ce20f8c",
+      "src/invest_rag/indexing/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/indexing/cached_runtime.py": "51509bfa77a876a929256eb2313fe0e30c0e494197872091959d3afa9c91714a",
+      "src/invest_rag/indexing/embeddings.py": "e032313df3085d1fd5daac31a7cb747f1a81f8bd7966403121e943248492a8ae",
+      "src/invest_rag/indexing/openvino_backend.py": "642e88dff6eddc808bd8ea30df39535acd398c78e69f7a24689304bd1183bf4b",
+      "src/invest_rag/indexing/store.py": "b90662066b0cbf06bd20b2313f7707aafe708ff95074e10db783cac5ee69fd71",
+      "src/invest_rag/indexing/vectorstore.py": "9926438f7f575cb208c99cc2440d96da32965a84151c355b7f62c83caf0c35cb",
+      "src/invest_rag/interfaces/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/interfaces/api.py": "83d0417289ffa0afeb4012aa193e41f43c078be6a8451e3a2a264a6c12a57514",
+      "src/invest_rag/interfaces/cli.py": "7b02f259150234a591d5a9a40099506747fe4c3ef48d8a3de4dfd1949822f9b3",
+      "src/invest_rag/interfaces/mcp_server.py": "4b5d5c8e50b979ae123964ef60f598d7ec88fa46b2a981c8a8db8f14e7b36a52",
+      "src/invest_rag/interfaces/schemas.py": "881f6a2fb47226247c742afcbff67c7161b1371410f57f6116594384f83d1f68",
+      "src/invest_rag/memory/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/memory/budget.py": "9887b29b228fb9957153eb0e68fd8356468beb8df6ce558f9c059e8685924a50",
+      "src/invest_rag/memory/compact.py": "9cfe9cbae1fca94ae1f191f93c300b19a323302a82f90df6f3f30be3a01a5e1e",
+      "src/invest_rag/memory/layered.py": "10e52f7f35a5a79cd7e14df5da165e12e658decd1f5106a2fab5b8a8912d2077",
+      "src/invest_rag/memory/persistence.py": "9a2cc47400fa5e03e54eb1a6e96112c9dde878ec0d40bd52a4bf92a72f1caf07",
+      "src/invest_rag/memory/session.py": "d65f2f8848bb97a9e2a2bfe03e93e796432bb3114522412466b16864d3fd89ce",
+      "src/invest_rag/observability/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/observability/metrics.py": "4eef97782063ca7c8b0f32b74e416af2991d90bb2698ab8e96f1785a242551b0",
+      "src/invest_rag/observability/provenance.py": "9acdfba19ee58e3819bb10ad81a03e990f6bfb8c2c89c455c8b9667eca38d1f0",
+      "src/invest_rag/observability/trace.py": "215b584c1eb60dcb09df152b6f73f06cb1c76142d092210d649a99d18e83e055",
+      "src/invest_rag/retrieval/__init__.py": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "src/invest_rag/retrieval/cache.py": "7e947cc51434fb28e681c6dbc15d837b3b58503680bcedd8c5968ce0cde679e3",
+      "src/invest_rag/retrieval/dense.py": "d8266b7b37479f5e9e210ac6508db14d75dc6cdd28b58d24f8b2f8736a087a97",
+      "src/invest_rag/retrieval/diversity.py": "d53e0c735a0183f9af5b3042367aa11a867c8fdffda386021101b03b82199ee9",
+      "src/invest_rag/retrieval/financial.py": "63c1df66529e161d872a441d19e7f6144ec32d6d6fe50069c8164b856002560d",
+      "src/invest_rag/retrieval/fusion.py": "b3fd953ed70e2eff689966de29c52db754a5d2f95996cf6e4c022c40d03415c1",
+      "src/invest_rag/retrieval/lexical.py": "f10a22d81455fb9744b3e3f086195597e3b1c3672eb1a92414d99ead6f70673f",
+      "src/invest_rag/retrieval/personnel.py": "083b876de5c3bd9869f0b5b20c5c6f73bf5fcefcf5b28f44f603a9aadbf749c2",
+      "src/invest_rag/retrieval/rerank.py": "9a39a59f881c90fee0cfbff503f6afbb00f4f54031c7c2225d153d5a608cf101",
+      "src/invest_rag/retrieval/router.py": "0c17557e9ec2c5396bfebc74ebabeb03301b6f27df40fc181d868fc88f6c7707",
+      "src/invest_rag/retrieval/service.py": "19d17f3c60943f795d37224b7ba7e478672cc94a299a15eafcad0059ba4fbaba",
+      "src/invest_rag/retrieval/table_context.py": "513e009538ebaafec923bcb588861d77773948846551fcc98c2e9a40c9a64b80",
+      "src/invest_rag/retrieval/web.py": "ac3048dbcbe466d4e294b90b9b603e1362e2dff5bef282e70fbcaeac96e9f012",
+      "src/invest_rag/tools/__init__.py": "02453b357a56992aa2260dbc63985834ee384cf507e5dbb29799c3546883e7f5",
+      "src/invest_rag/tools/calculator.py": "939702717396122490d802f0a6006d7bb53e7274bf7a5d18cbd8b6a59972dbb0",
+      "src/invest_rag/tools/corrective.py": "d7225aa00e2633a7e11869ed84ff37c5048cb2453e1dcdb1421a63b78e342e7e",
+      "src/invest_rag/tools/quote.py": "81b64748522a049c499b4425332bf39416688437fb032be09de112a77331bfc7",
+      "src/invest_rag/tools/registry.py": "d76b22248408ec0821df3764964a8787f3034e8d79eaf528ed8ad56bd3b655de",
+      "scripts/benchmark_agent_pool.py": "c0354adde4f054eb2c025d7525cac9d2eb1abdc2baca250787eeda6b8c4a51a7",
+      "scripts/benchmark_archive.py": "08389c4eecb4adeb88dae6a494deb9c795fa370f24eedfa78376fcdaf0f5ca10",
+      "scripts/benchmark_generation.py": "e838d4da75164a3c3f71d50c049db9c7dd6ff4c74c328bd02632650ee034b397",
+      "scripts/benchmark_hnsw.py": "36fcf940aaaf2c8fc8d61d9a03a1af54dfd5946984773c9aed0db970f874e403",
+      "scripts/benchmark_latency.py": "8223ed26378f9cc7b5a00c6f80277ea3e085d24e1367fc619d4e25330534deb0",
+      "scripts/benchmark_llm_concurrency.py": "09717a5b58780809a8ec936a64f617a26a011dc4c4e91133aa0ae739a2dba7f3",
+      "scripts/capture_framework_blackbox.py": "fc4310008ce6e00138f32db9352981b11a74d5487541d23c4ef1aa0c4d30d34b",
+      "scripts/check_agent_readiness.py": "ce2edff3273cbbe036e1091daecb274b32f17369b5f28cd247de7c34ed3e366b",
+      "scripts/check_agent_regressions.py": "e290a11ed3bdabb02ce2474a44483e3a499289283bdd30d1bfd822ae9f0d84ff",
+      "scripts/check_evidence_quality.py": "42fe926ced00c0cd0cf4ec80035c8229cc3dd59a1fc54bde3dff5b7b643fb67d",
+      "scripts/check_mcp.py": "204f2ee7a397348e330cf566bd03807902b77fe1f079b2b5495a9a39162dddc3",
+      "scripts/check_migration.py": "e97052f3ef4d1f210f56438bb4720dd77594b7e6991783f7bbc240a78774232d",
+      "scripts/check_multi_regressions.py": "c0797334ed02d2f12491b9fbc5039c32403e33b30412581b429a3f846806a872",
+      "scripts/check_planner_arguments.py": "e2af5f0ecb50b73c66c3a5fba96cdc7bf10c2bfb6a8c78d6b469c9aaa9b296c2",
+      "scripts/check_platform_regressions.py": "5fd603238501b8934afc4ddb6138655e254728819553739c4df1c55e6d479e82",
+      "scripts/check_redis_isolation.py": "e62189a0f2f2919cc70f37a218e78f4f5638353c19ac2012d1ad932515c48596",
+      "scripts/check_regressions.py": "2f31ad5da7f4b9a525c3f085897a8ccfa272d7e9697c3b8ee40b1cfef8617bb5",
+      "scripts/check_table_context.py": "a0b2997af69a146bff36e645e38d8b0f74986376207098786cd20cba56fea681",
+      "scripts/check_web_regressions.py": "ce6b96282e57dafbd5b3f9e2710b7e90fa16d078c407787326d4c2f7450d536d",
+      "scripts/compare_archive_chunking.py": "39526db7f8e922d36742d6e25d18061dde6afe3744fe20d8947e84b3b43ceefa",
+      "scripts/compare_tasks.py": "eb8620ea846ba76a4ff0ed33d725f6dee2f40583e4ee6ba2cdc66e58172d92ab",
+      "scripts/create_eval.py": "8e9aa4d8ba09667ab994e14901afa0d41f96e26951545dcce4894d47befbfe41",
+      "scripts/decide_rerank.py": "aa4743752a698f0d2863300039cdc96ccfde36d9556db6bf40f6c75e58bd5f5d",
+      "scripts/evaluate.py": "25f38865cca6692f39dab22d21e38188bb8edcaa92717093f53753f811df3981",
+      "scripts/evaluate_agent_loop.py": "99339f5927fde5a1d3463c805d7b65a1e28f387e2e03ada1e0f9a06522da89fd",
+      "scripts/evaluate_archive_search_http.py": "a421e50bef95a6ffe77930703b940bc0c400e0bd59f420de6b788eceae1e8d33",
+      "scripts/evaluate_blind.py": "3faa0447f8d70bac3306d8d0a063fbe4e7a7af4e4106089d52b8f65a8952e590",
+      "scripts/evaluate_corrective.py": "bf5473b09aa1996c0ee19a8a440fd4bb6a5e1ef1e4883d0430f1f4812b64a689",
+      "scripts/evaluate_full_archive.py": "4a3606c577d5ec67e4006e6db2ae896fd934a867224af9fa973a4a7e30a64db7",
+      "scripts/evaluate_guardrails.py": "00e3c4dbef8d9d58d6ef8f033c825d968974015f0103c457fb7f87d92236cabd",
+      "scripts/evaluate_layered_memory.py": "8e12f1de899e077da8bc93bd6849ab9bf1d7ad5112cbaa81e19e3de4e66913bb",
+      "scripts/evaluate_memory.py": "4510a64578e788e49ca34b79c2fd018dab52590e536011899550e76fd0d41749",
+      "scripts/evaluate_multi_agent.py": "ee79a1c483864733b09ae2a5d3b238dbdd2f433172722ff1f216cb923fce2c87",
+      "scripts/evaluate_rerank.py": "3b6ce79114409eebd4e8f3ab91bb191c895c01add7f0bbb0129b9e798283ac1d",
+      "scripts/evaluate_router.py": "60ea3167c2399bda16f4738839d001ad1a958c18ae158941e40aa8ca312ad61e",
+      "scripts/evaluate_web.py": "073a5481dc301c5d04660dbdba5efa7751fd53115deed8f1a862dbad7108fcca",
+      "scripts/fetch_report_archive.py": "eb80ad241076e8d01197f2e4c134ab1b9ed05b1138290c19bfedc5e52848b40c",
+      "scripts/fetch_sources.py": "12b86a09ebf4cf3e84fca5587196741d02d59bc170163dbebea80404f2b4da41",
+      "scripts/inspect_pages.py": "03721caa51f301ac6b1282c988abeb21df72e997144acfeaeb1d670bba4a487f",
+      "scripts/prepare_cfqa.py": "f83bbfedcf6310356bdc79b5893789e49671014968f2be8ffdcdf5588f6cebf4",
+      "scripts/prepare_corpus.py": "c2b80676ddb09b27ffa92c049dd5688383d94e868831492502b04f96e0470294",
+      "scripts/prepare_human_review.py": "0948c29118efdc33aa34d8adda2d7b7b64b5361971ef5a94741cbba278e15a5a",
+      "scripts/project_status.py": "90cdf4908eeb6d0ba41b7ef2a334438aab081542a437adbaa622cc19209084a1",
+      "scripts/render_report.py": "78c854eb141a49f8042042c6a24fa9d9b8005be9d452648b7b27eeaec1083612",
+      "scripts/review_baseline.py": "91b2033d39dab2df54525f1300c7c8c3dca234661ded6eaa7dce74cf4ed012af",
+      "scripts/score_framework_blackbox.py": "6f2471a4ba935f7ecc831b2a8a05194855d7fadd7387710b95e8c35b3f540f2f",
+      "scripts/verify_full_archive_live.py": "18362a87de3e06686fc56bf0643d174362e8c7fa563e1fb84f8d9bb4ed1b5998",
+      "scripts/verify_narrative_live.py": "9ae93daabfedf3e7ae4020b1c83dc9e275dcabf8abcc2a2ec4ce6fac9c3e49f9",
+      "scripts/verify_personnel_live.py": "1ce4ccdb58a4ad2ab82e6cda38a7736203a5865146c0aaa46496a63d5d85a9fe",
+      "tests/conftest.py": "ccd626c177aaa7070a089aec7163423b90719ce7cc7bad7da359b7ac8dcd799d",
+      "tests/test_agent_loop.py": "0bcced8841033b46cd5d21ac4d63c71da5fe0052b8fbb1f95c8895dab674d9c4",
+      "tests/test_agent_pool.py": "b388ced91da0cf14c0d81d13a34cd3ab797e6a929685c335b89444047fc53e7c",
+      "tests/test_archive.py": "554bc30e70b678b57fba081b072fc5967a60c693eac71b8e40ed24a0af692b6a",
+      "tests/test_cached_runtime.py": "1708a5d5918a1e0373d4a99ee8086815cb1fb3d71040473b8f51e73bc3c348d5",
+      "tests/test_combined_generation.py": "0de21adb6bfc4c0dc5f02995d2b28a046f9d0521126d95089f2868cee9d4b7bb",
+      "tests/test_corrective.py": "e6563a9748250b2876778b3980b68689d20e8dd9e59adf5e3ab87ede793d0fb4",
+      "tests/test_evaluation.py": "d7f340d819363a5e0b9fed83caaf3c49586e49ba56a0417183754da615c73348",
+      "tests/test_financial_ranking.py": "fd53ce29c1560f7ae96bd4e84d20bbaa278e69fbf4d6b141a832ca2962f3191c",
+      "tests/test_full_corpus.py": "f34e8a316a3c93de15b14f9a34103920c61b883992827717bb2337c908b0a3c8",
+      "tests/test_guardrails.py": "db6a8a382b3ca58b44ea5bcc98572d746933ed2ec610007ec8e307851fc27613",
+      "tests/test_hnsw.py": "bc58da9fe76d85aac9c7d8ac4046e24b48968a6a9df15869c26343ee0cc39977",
+      "tests/test_human_review.py": "7e1fc40c42799e7a03aed8fcbc6b5cce04b4e249385103813f71ee76dbca1225",
+      "tests/test_langchain_data.py": "ec22c351b574f535ad5ed980baaf9b633bc84fb41bd316b8641fef5d3ab4a2ca",
+      "tests/test_langchain_retrieval.py": "1234443f42f8b771b416c7b78098c98a27811eaf992f03a9043be6ce5757bcce",
+      "tests/test_layered_memory.py": "e5f5c410cffa9a1794ee106386f9d50289cedff0ba4acfaca2faefe3cb4fb133",
+      "tests/test_llm_concurrency_report.py": "641d2bb288a0ed39e83c4f54af66bd113e7035ed7042f6bc97dd4021a08a4127",
+      "tests/test_mcp.py": "296addb8f8af4d86073f4bcffa94b0212cbf9bca7bbe828f178430afd8b773d6",
+      "tests/test_memory.py": "ed0e1ae604ffbcaf9c503c1e3ea8e3d0e5c93681c08e186f6739f26723e75e39",
+      "tests/test_multi_agent.py": "e9bd89479b3aaa78c3f61d3398401badb98749017f4b6b4179b30a5bce3d0995",
+      "tests/test_narrative.py": "87bfbff4a4a98c3e4a2245998d5f76cd31e7930643662535277057bd85419575",
+      "tests/test_observability.py": "dbe5ca7330a199ff7be19be2c575a9fe2a112234dd28f5e7264288b3a47bd535",
+      "tests/test_personnel.py": "86d37d02aef72c8e33530d9da37b35045d4aae194913262240ecf3ccf92d9e0e",
+      "tests/test_pipeline.py": "4acf03bf081b8536fc4245d2d0fe23acf595e22193c449a99fe939ede9eb4fa5",
+      "tests/test_planner_arguments.py": "5f85d2f15a6746c5e9d4084bd9c8e929ccf830fd96e6fad4099c033b396cdb2a",
+      "tests/test_redis_isolation.py": "a0bcb4480a9c5c9d2c3140d526722658f6bdfcceda30d2754079fa69d293f07b",
+      "tests/test_request_timing.py": "5e23e042c6de48e2d0e2beb500eaaa1ad183e2062def2c239a426ed113ae4184",
+      "tests/test_rerank.py": "d37b242f43439f136fd52de3e83f82b3fe7cb980eed28f452771593ee320bebc",
+      "tests/test_router.py": "1cc62e4807706bab9b09707a31fdcad5747256c076b45a2d7a51bb00255685d8",
+      "tests/test_table_context.py": "d6df34a2eb24433c6e223fa8c73c72bfd542ee5222027f9e7bfa570453c951d5",
+      "tests/test_web_sources.py": "efc7d9e6769a2da414de0d111f4dea7dffabd06cb9bc56f8322d6331be1bddd6",
+      "tests/test_workflow.py": "03333ad81c28cd6eb23aad5bdffb969627b806d978c27073d8a0eaae5c23af01",
+      "pyproject.toml": "0e52d37864e6ce14d387e575b9eb72fe93a32491957f677c86656d5f52e88ea5",
+      "uv.lock": "5e888b78295bf6450d70f3b60d871fb89cfa0aeb3ecda68642786351b537192e"
+    },
+    "git_head": "94b99d6e9ff2be2ee7a749cf1dc9bc7529a040da",
+    "index_generation": "30ce65ce5921411a9841913c2ad6c57b",
+    "index_manifest_sha256": "062bc094af8ef130d7fc1fa8274df6876f0ed43be50713be9763a0cf1d6ad8bf"
+  },
+  "dataset_sha256": "8f115d76407a973759cea01873656e4b00f481735dcace28a76ddd9a18beb186",
+  "backend": {
+    "retrieval_cache": {
+      "enabled": true,
+      "status": "not_called"
+    },
+    "embedding_model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+    "reranker": {
+      "name": "none",
+      "enabled": false,
+      "reason": "not_configured"
+    },
+    "llm_configured": true,
+    "llm_enabled": true,
+    "combined_generation": true,
+    "glossary_terms": 11,
+    "index": {
+      "schema": 2,
+      "index": {
+        "type": "hnsw",
+        "metric": "inner_product",
+        "m": 32,
+        "ef_construction": 200,
+        "ef_search": 128
+      },
+      "chunking": {
+        "method": "table_tokens",
+        "size": 384,
+        "overlap": 64,
+        "unit": "tokens"
+      },
+      "archive_included": true,
+      "model_signature": "82fb23b15c28878c1c56581ef473ae260088f9d78088c5df1a09475f5b452ace",
+      "model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+      "chunk_size": 384,
+      "overlap": 64,
+      "corpus_fingerprint": "c70b79cffe49dcb9fb1192bf5af5bce42ecb8a7b361cabfd7199ff66fb6439d9",
+      "documents": 100,
+      "chunks": 68459,
+      "pages": 24365,
+      "dimension": 512,
+      "created_at": "2026-12-03T09:40:29.657875+00:00",
+      "source_fingerprint": "0557e1255e0cef0a75f0b5192f4072ca81ed1241bd3981758b9b801fcc781ec4",
+      "embedding_backend": {
+        "engine": "openvino",
+        "device": "GPU",
+        "precision": "float16",
+        "version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+        "device_name": "Intel(R) Arc(TM) 140V GPU (16GB) (iGPU)"
+      },
+      "files": {
+        "chunks.json": "25eefb8415a7e8dbca2830245877a62a5dac9efc6132c0531cb4611b9c32d6b0",
+        "vectors.npy": "e34a122c5301c634c914700dd366fc66af0738a5b4592cd45d28cdb10f17c1c2",
+        "index.faiss": "350a59798869730b6cf511d6ba2d2eac3dbae23bade7b415c37afbc42e1440e2",
+        "lexical.json": "81d6f5a638197f5ae2f7818f15976da3776634c891f220d73e9c7d77ba02ac73"
+      }
+    },
+    "web": {
+      "enabled": false,
+      "provider": "cninfo_annual_report_title_search",
+      "threshold_margin": 0.05
+    },
+    "agent": {
+      "enabled": true,
+      "mode": "strict",
+      "workers": 4,
+      "queue_capacity": 8,
+      "max_web_tries": 1,
+      "max_tools": null,
+      "max_retrievals": 2,
+      "max_tokens": 16384,
+      "max_seconds": 120.0,
+      "deadline_enforced_by": "terminable_process"
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "question": "贵州茅台2024年的营业收入是多少？",
+      "filters": {},
+      "reference": "贵州茅台2024年营业收入为170,899,152,276.34元。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "贵州茅台",
+          "period": "2024",
+          "value": "170899152276.34"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 5,
+            "excerpt": "正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 202"
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 63,
+            "excerpt": " \n2024年1—12月 \n单位：元  币种：人民币 \n项目 附注 2024年度 2023年度 \n一、营业总收入  174,144,069,958.25 150,560,330,316.45 \n其中：营业收入 40 170,899,152,276.34 147,693,604,994.14 \n利息收入 41 3,244,917,681.91 2,866,725,322.31 \n已赚保费    \n手续费及佣金收入    \n二、营业总成本  54,523,971,452.57 46,960,889,468.54 \n其中：营业成本 40 13,789,482,367.98 11,867,273,851.78 \n利息支出 41 105,127,802.03 113,500,129.93 \n手续费及佣金支出 41 94,078.17 68,578.57 \n退保金    \n赔付支出净额    \n提取保险责任准备金净额    \n保单红利支出    \n分保费用    \n税金及附加 42 26,926,161,474.99 22,234,175,898.60 \n销售费用 43 5,639,300,059.49 4,648,613,585.82 \n管理费用 44 9,315,650,060.38 9,729,389,252.31 \n研发费用 45 218,375,472.87 157,371,873.01 \n财务费用 46 -1,470,219,863.34 -1,789,503,701.48 \n其中：利息费用  14,474,584.09 12,624,628.35 \n利息收入  1,476,9"
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 8,
+            "excerpt": "理厚德”的企业核心价值观，拥有“品质、品牌、工艺、环境、文\n化”组成的“五大核心竞争力”。报告期内公司核心竞争力未发生重大变化。 \n \n五、报告期内主要经营情况 \n一是经营业绩稳健增长。年度内公司实现营业总收入1,741.44亿元，同比增长 15.66%；归属\n于上市公司股东的净利润 862.28亿元，同比增长15.38%，主要经济指标持续保持两位数增长，高\n质量完成年度战略目标。贵州茅台酒在成为千亿级单品后，前三季度营收首次突破千亿，出口营\n收首次突破 50亿元大关，继续彰显世界级大单品的独特魅力，系列酒营收站稳200亿元台阶。 \n二是治理效能不断提升。有效落实董事会“六大职权”，全年董事会召集召开 2 次股东大会，\n审议通过 16项议案，召开13 次董事会会议，审议通过39项议案。持续推进全面风险管理体系建\n设， 实现风险防控效能全面提升。 深化创奖成果运用， 构建完善预算、 绩效管理体系并顺利运行；\n深度践行 ESG 理念，ESG 评级位列当前中国白酒行业最高评级，荣获“中国 ESG 榜样企业”；获\n得 EFQM全球奖（七钻）暨“鼓舞人心的文化”杰出成就奖。 \n三是文化赋能持续深化。 深入挖掘茅台文化内涵， 优化提升茅台文化体系， 发布 《茅台玖章》 ，\n以“酿造高品质生活”的使命、“让世界爱上茅台、让茅台香飘世界”的愿景、“顺天敬人、明理厚德”\n的企业核心价值观、“爱我茅台，为国争光”的企业精神、“质量是生命之魂”的质量信仰，共同构筑\n茅台人团结奋进的精神纽带，汇聚推动茅台持续稳定健康发展的内在动力。 \n四是品牌影响稳居榜首。贵州茅台以 872.98 亿美元的品牌价值，"
+          }
+        ],
+        "seconds": 0.017
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每",
+            "dense_score": 0.6642473340034485,
+            "bm25_score": 10.106858540457377,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "998545dd92b7",
+        "seconds": 0.925
+      }
+    },
+    {
+      "id": "F02",
+      "question": "比亚迪2024年研发投入占营业收入的比例是多少？",
+      "filters": {},
+      "reference": "比亚迪2024年研发投入占营业收入的6.97%。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "比亚迪",
+          "period": "2024",
+          "value": "6.97"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 34,
+            "excerpt": "比亚迪股份有限公司 2024 年年度报告全文 \n34 \n研发人员数量占比 12.55% 14.62% -2.07% \n研发人员学历结构 \n本科（人） 53,222 46,823 13.67% \n硕士（人） 28,842 23,706 21.66% \n博士（人） 2,403 1,587 51.45% \n研发人员年龄构成 \n30 岁以下（人） 68,548 61,337 11.76% \n30~40 岁（人） 45,764 36,182 26.48% \n40 岁以上（人） 7,286 5,325 36.83% \n公司研发人员构成发生重大变化的原因及影响 \n□适用 不适用 \n公司研发投入情况 \n 2024 年 2023 年 变动比例 \n研发投入金额（元） 54,160,964,000.00 39,917,743,000.00 35.68% \n研发投入占营业收入比例 6.97% 6.63% 0.34% \n研发投入资本化的金额\n（元） 966,219,000.00 342,798,000.00 181.86% \n资本化研发投入占研发投入\n的比例 1.78% 0.86% 0.92% \n研发投入总额占营业收入的比重较上年发生显著变化的原因 \n□适用 不适用 \n研发投入资本化率大幅变动的原因及其合理性说明 \n□适用 不适用 \n5、现金流 \n单位：元 \n项目 2024 年 2023 年 同比增减 \n经营活动现金流入小计 814,817,630,000.00 611,818,103,000.00 33.18% \n经营活动现金流出小计 681,363,757,000.00 442,093,078"
+          },
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 14,
+            "excerpt": "能产品的应用场景不断拓展，\n用户需求持续升级，市场规模稳步扩大。AI 数据中心是智能时代承载算力的关键基础设施，为大模型训练和推理提供算力\n支撑。随着全球下游企业对云厂商大模型使用量持续提升，企业大力投入 AI 数据中心，带动 AI 服务器、热管理、电源管\n理等 AI 数据中心设备的需求强劲增长。TrendForce 指出，大型云端服务供应商及品牌对于高阶 AI 服务器需求强劲，预估\n二零二四年 AI 服务器产值达2,050 亿美元，产值占整体服务器市场的67%。 \n \n2. 业务回顾 \n比亚迪股份有限公司（“比亚迪”或“本公司”及其附属公司统称“本集团”）主要经营包括以新能源汽车为主的汽\n车业务，手机部件及组装业务，二次充电电池及光伏业务，并积极利用自身技术优势拓展城市轨道交通及其他业务。于二\n零二四年，本集团实现收入约人民币 777,102 百万元，同比增长 29.02%，其中汽车、汽车相关产品及其他产品业务的收入\n约人民币 617,382 百万元，同比增长 27.70%；手机部件、组装及其他产品业务的收入约人民币 159,609 百万元，同比增长\n34.60%；占本集团总收入的比例分别为79.45%和20.54%。 \n本集团作为创新型科技企业，二零二四年研发投入约为 542 亿元，同比上升 35.68%，累计研发投入超 1,800 亿元。凭\n借“敢想、敢干、敢坚持”的工程师精神和超 12 万名研发工程师的努力，本集团从电池、电子到新能源汽车，无一不成为\n行业的引领者，打破国外品牌统治地位，重塑全球市场新格局 。本集团持续不断地推出一系列具有原创性、颠覆性的技术\n和产品，坚"
+          },
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 41,
+            "excerpt": "年度报告全文 \n41 \n九、主要控股参股公司分析 \n适用 □不适用 \n主要子公司及对公司净利润影响达 10%以上的参股公司情况 \n单位：元 \n公司名称 公司类型 主要业务 注册资本 总资产 净资产 营业收入 营业利润 净利润 \n郑州比亚迪汽车有限公司 子公司 汽车及汽车零部件的研发、生产及销售 5,000 万元 67,244,343,000.00 5,303,506,000.00 80,326,077,000.00 4,438,967,000.00 4,246,720,000.00 \n合肥比亚迪汽车有限公司 子公司 汽车及汽车零部件的研发、生产及销售 200,000 万元 70,676,445,000.00 8,981,086,000.00 101,936,190,000.00 5,237,339,000.00 4,785,094,000.00 \n报告期内取得和处置子公司的情况 \n适用 □不适用 \n报告期内取得和处置子公司情况，详见“第十节财务报告-九.合并范围的变更”相关内容。 \n主要控股参股公司情况说明 \n报告期内主要参股公司的情况，详见“第十节财务报告-十.在其他主体中的权益”相关内容。 "
+          }
+        ],
+        "seconds": 0.034
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "比亚迪2024年研发投入占营业收入的比例为6.97%，较2023年的6.63%上升0.34个百分点。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:比亚迪:2024",
+            "chunk_id": "70d240e2b07a7473dc20be68",
+            "company": "比亚迪",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "2024年年度报告",
+            "section": "正文",
+            "page": 34,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\100a1f9a63e0c0d0adfb906e\\1222881496.PDF",
+            "start": 0,
+            "end": 573,
+            "excerpt": "1.66% \n博士（人） 2,403 1,587 51.45% \n研发人员年龄构成 \n30 岁以下（人） 68,548 61,337 11.76% \n30~40 岁（人） 45,764 36,182 26.48% \n40 岁以上（人） 7,286 5,325 36.83% \n公司研发人员构成发生重大变化的原因及影响 \n□适用 不适用 \n公司研发投入情况 \n 2024 年 2023 年 变动比例 \n研发投入金额（元） 54,160,964,000.00 39,917,743,000.00 35.68% \n研发投入占营业收入比例 6.97% 6.63% 0.34% \n研发投入资本化的金额\n（元） 966,219,000.00 342,798,000.00 181.86% \n资本化研发投入占研发投入\n的比例 1.78% 0.86% 0.92% \n研发投入总额占营业收入的比重较上年发生显著变化的原因 \n□适用 不适用 \n研发投入资本化率大幅变动的原因及其合理性说明 \n□适用 不适用 \n5、现金流 \n单位：元 \n项目 2024 年 2023 年 同比增减 \n经营活动现金流入小计 814,817,630,000.00 611,818,103,000.00 33.18% \n经营活动现金流出小计 681,363,757,000.00 442,093,078,000.00 54.12% \n经营活动产生的现金流量净\n额 133,453,873,000.00 169,725,025,000.00 -21.37% \n投资活动现金流入小计 15,400,173,000.00 23,105,483,000.00 -33.35% \n投资活动现金流出小计 144,482,455,000.00 148,769,127,000.00 -2.88% \n投资活动产生的现金流量净\n额 -129,082,282,000.00 -125,663,644,000.00 2.72% \n筹资活动现金流入小计 55,721,666,000.00 45,430,316,000.00 22.65%",
+            "dense_score": 0.7251012325286865,
+            "bm25_score": 33.193319573757186,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "494185c56a33",
+        "seconds": 0.923
+      }
+    },
+    {
+      "id": "F03",
+      "question": "年报披露的基本每股收益是多少？",
+      "filters": {
+        "company": "金山办公",
+        "period": "2024"
+      },
+      "reference": "金山办公2024年基本每股收益为3.56元/股。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "金山办公",
+          "period": "2024",
+          "value": "3.56"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "金山办公",
+            "period": "2024",
+            "title": "金山办公2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222847501.PDF",
+            "fetched_at": "2026-12-03T05:24:41.085226+00:00",
+            "page": 8,
+            "excerpt": ".23 13,974,021,307.95 13.87 12,057,676,594.66 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 3.56 2.86 24.48 2.42 \n稀释每股收益（元／股） 3.56 2.85 24.91 2.42 \n扣除非经常性损益后的基本每\n股收益（元／股） 3.37 2.74 22.99 2.04 \n加权平均净资产收益率（%） 15.51 14.18 增加1.33个百分点 13.64 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 14.68 13.58 增加1.10个百分点 11.46 \n研发投入占营业收入的比例（%） 33.11 32.32 增加0.79个百分点 34.27 \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  \n \n七、境内外会计准则下会计数据差异 \n(一) 同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况 \n□适用 √不适用  \n \n(二) 同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于 上市公司股东\n的净资产差异情况 \n□适用 √不适用  \n \n(三) 境内外会计准则差异的说明： \n□适用 √不适用  \n \n八、2024年分季度主要财务数据 \n单位：元  币种：人民币 \n 第一季度 （1-3月份） 第二季度 （4-6月份） 第三季度 （7-9月份） 第四季度 （10-12月份） \n营业收入 1,225,297,495.19 1,187,6"
+          },
+          {
+            "company": "金山办公",
+            "period": "2024",
+            "title": "金山办公2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222847501.PDF",
+            "fetched_at": "2026-12-03T05:24:41.085226+00:00",
+            "page": 132,
+            "excerpt": "总额  1,649,283,350.19 1,321,791,071.68 \n（二）归属于少数股东的综合收\n益总额  10,203,555.86 -3,275,371.41 \n八、每股收益： \n（一）基本每股收益(元/股)  3.56 2.86 \n（二）稀释每股收益(元/股)  3.56 2.85 \n \n本期发生同一控制下企业合并的，被合并方在合并前实现的净利润为：0.00 元, 上期被合并方\n实现的净利润为： 0.00 元。 \n公司负责人：邹涛           主管会计工作负责人：崔研          会计机构负责人：孙晶晶 \n \n母公司利润表 \n2024年1—12月 \n单位：元  币种：人民币 \n项目 附注 2024年度 2023年度 \n一、营业收入 十九、4 868,926,275.08 976,126,354.27 \n减：营业成本 十九、4 51,463,790.34 38,220,632.50 \n税金及附加  15,385,432.53 8,107,449.60 \n销售费用  410,303,548.82 460,215,054.61 \n管理费用  187,428,345.74 183,277,377.10 \n研发费用  148,628,590.53 176,420,651.76 \n财务费用  -4,962,328.95 -29,673,224.02 \n其中：利息费用  1,162,295.74 1,913,032.47 \n利息收入  6,158,866.05 31,606,514.18 \n加：其他收益  73,302,385.28 42,103,412.28 "
+          },
+          {
+            "company": "金山办公",
+            "period": "2024",
+            "title": "金山办公2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222847501.PDF",
+            "fetched_at": "2026-12-03T05:24:41.085226+00:00",
+            "page": 295,
+            "excerpt": "北京金山办公软件股份有限公司 2024 年年度报告 \n295 / 296 \n \n \n2、 净资产收益率及每股收益 \n√适用 □不适用  \n报告期利润 加权平均净资产收益率（%） 每股收益 基本每股收益 稀释每股收益 \n归属于公司普通股股东的净\n利润 15.51 3.56 3.56 \n扣除非经常性损益后归属于\n公司普通股股东的净利润 14.68 3.37 3.36 \n \n3、 境内外会计准则下会计数据差异 \n□适用 √不适用  \n \n(1). 同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 √不适用  \n \n(2). 同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 √不适用  \n \n(3). 境内外会计准则下会计数据差异说明， 对已经境外审计机构审计的数据进行差异调节的， 应\n注明该境外机构的名称 \n□适用  √不适用  \n \n4、 其他 \n√适用  □不适用  \n无 \n \n \n董事长：邹涛  \n董事会批准报送日期：2025年3月19日 "
+          }
+        ],
+        "seconds": 0.033
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "金山办公2024年年报披露，基本每股收益为3.56元／股，2023年为2.86元／股，本期比上年同期增减24.48%。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "168fb9dcaaedb27756391912837ddb96098726829305d251a8f8bd64ee908848:金山办公:2024",
+            "chunk_id": "1fd07f9e5e8a043b35346754",
+            "company": "金山办公",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "金山办公2024年年度报告",
+            "section": "正文",
+            "page": 8,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222847501.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\c6ba39aa1e4bbf85f6ed8915\\1222847501.PDF",
+            "start": 0,
+            "end": 528,
+            "excerpt": "资产 11,355,557,559.61 9,948,797,727.75 14.14 8,724,302,169.55 \n总资产 15,912,888,756.23 13,974,021,307.95 13.87 12,057,676,594.66 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 3.56 2.86 24.48 2.42 \n稀释每股收益（元／股） 3.56 2.85 24.91 2.42 \n扣除非经常性损益后的基本每\n股收益（元／股） 3.37 2.74 22.99 2.04 \n加权平均净资产收益率（%） 15.51 14.18 增加1.33个百分点 13.64 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 14.68 13.58 增加1.10个百分点 11.46 \n研发投入占营业收入的比例（%） 33.11 32.32 增加0.79个百分点 34.27 \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  \n \n七、境内外会计准则下会计数据差异 \n(一) 同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况 \n□适用 √不适用  \n \n(二) 同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于 上市公司股东\n的净资产差异情况 \n□适用 √不适用  \n \n(三) 境内外会计准则差异的说明： \n□适用 √不适用  \n \n八、2024年分季度主要财务数据 \n单位：元  币种：人民币 \n 第一季度 （1-3月份） 第二季度 （4-6月份） 第三季度 （7-9月份） 第四季度 （10-12月份） \n营业收入 1,225,297,495.19 1,187,696,432.87 1,213,824,108.41 1,494,020,762.35 \n归属于上\n市公司股\n东的净利\n润",
+            "dense_score": 0.7138705849647522,
+            "bm25_score": 14.673017543591193,
+            "coverage": 0.75,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:24:41.085226+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "a3b645559d03",
+        "seconds": 1.487
+      }
+    },
+    {
+      "id": "F04",
+      "question": "五粮液2025年度基本每股收益为多少元？",
+      "filters": {},
+      "reference": "五粮液2025年基本每股收益为2.3068元/股。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "五粮液",
+          "period": "2025",
+          "value": "2.3068"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "五粮液",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF",
+            "fetched_at": "2026-12-03T05:16:42.731860+00:00",
+            "page": 7,
+            "excerpt": "30,116,468,910.79 \n经营活动产生的现金流\n量净额（元） 29,706,259,919.13 33,939,755,192.78 -12.47% 41,742,479,908.23 \n基本每股收益（元/股） 2.3068 8.2062 -71.89% 7.7830 \n稀释每股收益（元/股） 2.3068 8.2062 -71.89% 7.7830 \n加权平均净资产收益率 6.89% 23.35% 减少 16.46 个百分点 25.06% \n 2025 年末 2024 年末 本年末比上年末增减 2023 年末 \n总资产（元） 189,984,270,815.47 188,252,218,704.17 0.92% 165,432,981,684.75 \n归属于上市公司股东的\n净资产（元） 119,932,271,234.99 133,285,282,015.97 -10.02% 129,558,241,040.51 \n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公\n司持续经营能力存在不确定性 \n□是 否 \n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值 \n□是 否 \n七、境内外会计准则下会计数据差异 \n1、同时按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适用 \n公司报告期不存在按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况。 \n2、同时按照境外会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适"
+          },
+          {
+            "company": "五粮液",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF",
+            "fetched_at": "2026-12-03T05:16:42.731860+00:00",
+            "page": 57,
+            "excerpt": "总额 8,954,257,202.51 31,853,172,533.98 \n归属于少数股东的综合收益总额 362,855,982.17 1,340,287,950.34 \n八、每股收益   \n（一）基本每股收益 2.3068 8.2062 \n（二）稀释每股收益 2.3068 8.2062 \n法定代表人：华涛（代）          主管会计工作负责人：章欣          会计机构负责人：刘敏 \n4、母公司利润表 \n单位：元 \n项目 2025 年度 2024 年度 \n一、营业收入   \n减：营业成本   \n税金及附加 675,994.20 669,804.08 \n销售费用   "
+          },
+          {
+            "company": "五粮液",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF",
+            "fetched_at": "2026-12-03T05:16:42.731860+00:00",
+            "page": 141,
+            "excerpt": "符合非经常性损益定义的损益项目的具体情况。 \n将《公开发行证券的公司信息披露解释性公告第1号——非经常性损益》中列举的非经常性损益项目\n界定为经常性损益项目的情况说明 \n□适用 不适用 \n2、净资产收益率及每股收益 \n报告期利润 加权平均净资产收益率 \n每股收益 \n基本每股收益（元/股） 稀释每股收益（元/股） \n归属于公司普通股股东的净利润 6.89% 2.3068 2.3068 \n扣除非经常性损益后归属于公司普\n通股股东的净利润 6.78% 2.2711 2.2711 \n3、境内外会计准则下会计数据差异 \n（1）同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适用 \n（2）同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适用 \n（3）境内外会计准则下会计数据差异原因说明，对已经境外审计机构审计的数据进行差异调节的，应注\n明该境外机构的名称 \n□适用 不适用 \n "
+          }
+        ],
+        "seconds": 0.022
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "五粮液2025年度基本每股收益为2.3068元/股。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "09133e1f44b3bb4b2cebe211529ad68f5b04b6be10b43870f2a78c947d5910a4:五粮液:2025",
+            "chunk_id": "a6d727e6369e48882cec6964",
+            "company": "五粮液",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "2025年年度报告",
+            "section": "六、主要会计数据和财务指标 ",
+            "page": 7,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-30/1225273091.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\35ff84789e11dccded427ffc\\1225273091.PDF",
+            "start": 436,
+            "end": 928,
+            "excerpt": "269.30 \n归属于上市公司股东的\n扣除非经常性损益的净\n利润（元） \n8,815,635,943.27 31,741,959,276.27 -72.23% 30,116,468,910.79 \n经营活动产生的现金流\n量净额（元） 29,706,259,919.13 33,939,755,192.78 -12.47% 41,742,479,908.23 \n基本每股收益（元/股） 2.3068 8.2062 -71.89% 7.7830 \n稀释每股收益（元/股） 2.3068 8.2062 -71.89% 7.7830 \n加权平均净资产收益率 6.89% 23.35% 减少 16.46 个百分点 25.06% \n 2025 年末 2024 年末 本年末比上年末增减 2023 年末 \n总资产（元） 189,984,270,815.47 188,252,218,704.17 0.92% 165,432,981,684.75 \n归属于上市公司股东的\n净资产（元） 119,932,271,234.99 133,285,282,015.97 -10.02% 129,558,241,040.51 \n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公\n司持续经营能力存在不确定性 \n□是 否 \n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值 \n□是 否 \n七、境内外会计准则下会计数据差异 \n1、同时按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适用 \n公司报告期不存在按照国际会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况。 \n2、同时按照境外会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况 \n□适用 不适用 \n公司报告期不存在按照境外会计准则与按照中国会计准则披露的财务报告中净利润和净资产差异情况。 \n八、分季度主要财务指标 \n单位：元 \n 第一季度 第二季度 第三季度 第四季度",
+            "dense_score": 0.7277529239654541,
+            "bm25_score": 15.511080227110174,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:16:42.731860+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "a542a667ea9e",
+        "seconds": 0.944
+      }
+    },
+    {
+      "id": "F05",
+      "question": "海天味业在2025年报中披露的基本每股收益是多少？",
+      "filters": {},
+      "reference": "海天味业2025年基本每股收益为1.23元/股。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "海天味业",
+          "period": "2025",
+          "value": "1.23"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "海天味业",
+            "period": "2025",
+            "title": "海天味业2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038237.PDF",
+            "fetched_at": "2026-12-03T05:17:22.490255+00:00",
+            "page": 9,
+            "excerpt": "佛山市海天调味食品股份有限公司2025 年年度报告\n9 / 215\n(二) 主要财务指标\n主要财务指标 2025年\n2024年 本期比上年\n同期增减（%\n）\n2023年\n调整后 调整前\n基本每股收益（元／股） 1.23 1.14 1.14 7.89 1.01\n稀释每股收益（元／股） 1.23 1.14 1.14 7.89 1.01\n扣除非经常性损益后的基本每\n股收益（元／股） 1.20 1.09 1.09 10.09 0.97\n加权平均净资产收益率（%） 19.59 21.77 21.76 减少2.18个百分点 20.72\n扣除非经常性损益后的加权平\n均净资产收益率（%） 19.06 20.82 20.82 减少1.76个百分点 19.87\n报告期末公司前三年主要会计数据和财务指标的说明\n□适用 √不适用\n八、 境内外会计准则下会计数据差异\n(一) 同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况\n□适用 √不适用\n(二) 同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况\n□适用 √不适用\n(三)境内外会计准则差异的说明：\n□适用 √不适用\n九、 2025 年分季度主要财务数据\n单位：元 币种：人民币\n第一季度\n（1-3 月份）\n第二季度\n（4-6 月份）\n第三季度\n（7-9 月份）\n第四季度\n（10-12 月份）\n营业收入 8,316,586,445.90 6,914,860,317.77 6,398,695,466.22 7,243,238,236.87\n归属于上市公司股\n东的净"
+          },
+          {
+            "company": "海天味业",
+            "period": "2025",
+            "title": "海天味业2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038237.PDF",
+            "fetched_at": "2026-12-03T05:17:22.490255+00:00",
+            "page": 92,
+            "excerpt": "的综合\n收益总额 7,033,896,280.82 6,338,553,417.33\n（二）归属于少数股东的综合收益\n总额 6,987,154.99 11,734,982.43\n八、每股收益：\n（一）基本每股收益（元/股） 1.23 1.14\n（二）稀释每股收益（元/股） 1.23 1.14\n本期发生同一控制下企业合并的，被合并方在合并前实现的净利润为：-4,411,371.28 元, 上期\n被合并方实现的净利润为： -499,474.31 元。\n公司负责人：管江华 主管会计工作负责人：李军 会计机构负责人：牟琪\n母公司利润表\n2025 年 1—12 月\n单位：元 币种：人民币\n项目 附注 2025 年度 2024 年度\n一、营业收入 十九、4 23,148,306,360.47 21,570,815,479.98\n减：营业成本 十九、4 21,015,570,751.38 19,929,571,564.88\n税金及附加 50,953,767.33 39,853,279.07\n销售费用 1,411,216,559.34 1,020,504,831.97\n管理费用 248,406,942.43 226,281,370.73\n研发费用 25,288,305.07 10,637,929.38\n财务费用 -381,511,496.15 -421,999,056.91\n其中：利息费用 3,184,966.77 889,597.41\n利息收入 520,192,076.14 424,372,205.30\n加：其他收益 3,548,799.34 1,413,358.98\n投资收益（损失以“－”"
+          },
+          {
+            "company": "海天味业",
+            "period": "2025",
+            "title": "海天味业2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038237.PDF",
+            "fetched_at": "2026-12-03T05:17:22.490255+00:00",
+            "page": 214,
+            "excerpt": "符合非经常性损益定义的损益项目\n减：所得税影响额 49,497,889.05\n少数股东权益影响额（税后） 6,336,971.41\n合计 192,992,092.87\n对公司将《公开发行证券的公司信息披露解释性公告第 1 号——非经常性损益》未列举的项目认\n定为非经常性损益项目且金额重大的，以及将《公开发行证券的公司信息披露解释性公告第 1 号\n——非经常性损益》中列举的非经常性损益项目界定为经常性损益的项目，应说明原因。\n□适用 √不适用\n其他说明：\n□适用 √不适用\n2、 净资产收益率及每股收益\n√适用 □不适用\n报告期利润\n加权平均净资产收\n益率（%）\n每股收益\n基本每股收益 稀释每股收益\n归属于公司普通股股东的净利润 19.59 1.23 1.23\n扣除非经常性损益后归属于公司普\n通股股东的净利润\n19.06 1.20 1.20\n3、 境内外会计准则下会计数据差异\n□适用 √不适用"
+          }
+        ],
+        "seconds": 0.015
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "海天味业2025年年度报告披露，基本每股收益为1.23元/股。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "2c7fba45257decc8edc4a0d8462c51accf146593f8c6097b26ed5ad52cf4115e:海天味业:2025",
+            "chunk_id": "0dbcd22631b7278590ecd961",
+            "company": "海天味业",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "海天味业2025年年度报告",
+            "section": "正文",
+            "page": 9,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225038237.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\3c1856ae61cf231c911f79d7\\1225038237.PDF",
+            "start": 0,
+            "end": 482,
+            "excerpt": "佛山市海天调味食品股份有限公司2025 年年度报告\n9 / 215\n(二) 主要财务指标\n主要财务指标 2025年\n2024年 本期比上年\n同期增减（%\n）\n2023年\n调整后 调整前\n基本每股收益（元／股） 1.23 1.14 1.14 7.89 1.01\n稀释每股收益（元／股） 1.23 1.14 1.14 7.89 1.01\n扣除非经常性损益后的基本每\n股收益（元／股） 1.20 1.09 1.09 10.09 0.97\n加权平均净资产收益率（%） 19.59 21.77 21.76 减少2.18个百分点 20.72\n扣除非经常性损益后的加权平\n均净资产收益率（%） 19.06 20.82 20.82 减少1.76个百分点 19.87\n报告期末公司前三年主要会计数据和财务指标的说明\n□适用 √不适用\n八、 境内外会计准则下会计数据差异\n(一) 同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况\n□适用 √不适用\n(二) 同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于上市公司股东\n的净资产差异情况\n□适用 √不适用\n(三)境内外会计准则差异的说明：\n□适用 √不适用\n九、 2025 年分季度主要财务数据\n单位：元 币种：人民币\n第一季度\n（1-3 月份）\n第二季度\n（4-6 月份）\n第三季度\n（7-9 月份）\n第四季度\n（10-12 月份）\n营业收入 8,316,586,445.90 6,914,860,317.77 6,398,695,466.22 7,243,238,236.87\n归属于上市公司股\n东的净利润 2,202,175,662.42 1,709,284,230.66 1,406,364,743.74 1,720,640,557.33\n归属于上市公司股\n东的扣除非经常性\n损益后的净利润\n2,146,996,813.68 1,667,000,569.18 1,337,071,225.03 1,694,404,493.39\n经营活动产生的现",
+            "dense_score": 0.7170543670654297,
+            "bm25_score": 21.77866529458116,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:17:22.490255+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "41d6f9088f30",
+        "seconds": 0.709
+      }
+    },
+    {
+      "id": "F06",
+      "question": "贵州茅台2024年研发人员有多少人？",
+      "filters": {},
+      "reference": "贵州茅台2024年有801名研发人员。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "贵州茅台",
+          "period": "2024",
+          "value": "801"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 11,
+            "excerpt": ".82元，同比增加主要是本期市场\n推广及服务费增加。 \n财务费用本期-1,470,219,863.34元，上期-1,789,503,701.48元，同比变动主要是本期商\n业银行存款利率下降。 \n4、 研发投入 \n(1).研发投入情况表 \n√适用  □不适用  \n单位：元 \n本期费用化研发投入 593,779,816.96 \n本期资本化研发投入 101,596,918.85 \n研发投入合计 695,376,735.81 \n研发投入总额占营业收入比例（%） 0.41 \n研发投入资本化的比重（%） 14.61 \n注：本期费用化研发支出包括列入生产成本的研发支出及科研人员工资等支出。 \n(2).研发人员情况表 \n√适用 □不适用  \n \n公司研发人员的数量 801 \n研发人员数量占公司总人数的比例（%） 2.31 \n研发人员学历结构 \n学历结构类别 学历结构人数 \n博士研究生 84 \n硕士研究生 174 \n本科 467 \n专科 63 \n高中及以下 13 \n研发人员年龄结构 \n年龄结构类别 年龄结构人数 \n30岁以下（不含30岁） 150 \n30-40岁（含30岁，不含40 岁） 413 \n40-50岁（含40岁，不含50 岁） 183 \n50-60岁（含50岁，不含60 岁） 43 \n60岁及以上 12 \n \n(3).情况说明 \n□适用 √不适用  \n \n(4).研发人员构成发生重大变化的原因及对公司未来发展的影响 \n□适用 √不适用  "
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 119,
+            "excerpt": "√不适用  \n \n未来五年未折现租赁收款额 \n□适用 √不适用  \n \n(3) 作为生产商或经销商确认融资租赁销售损益 \n□适用 √不适用  \n \n61、 数据资源 \n□适用 √不适用  \n \n八、 研发支出 \n1、  按费用性质列示 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 本期发生额 上期发生额 \n人员人工费用 192,974,752.78 175,587,021.98 \n直接投入费用 242,432,515.97 171,763,316.33 \n折旧费用与长期待摊费用 82,748,274.72 84,708,560.59 \n委托外部研究开发费用 139,811,712.56 151,719,367.21 \n其他费用 37,409,479.78 37,729,269.76 \n合计 695,376,735.81 621,507,535.87 \n其中：费用化研发支出 593,779,816.96 477,957,725.95 \n资本化研发支出 101,596,918.85 143,549,809.92 \n \n2、  符合资本化条件的研发项目开发支出 \n√适用 □不适用  \n单位：元  币种：人民币 \n项目 期初 余额 \n本期增加金额 本期减少金额 \n期末 \n余额 内部开发支出 其他 确认为无形资产 转入当期损益 \n采供协同数字化技术体系的研究 19,060,279.08 4,481,914.60    23,542,193.68 \n茅台制酒酿造技艺机器学习技术体系研究 36,140,071.92 9,217,874.51    45,357,946.43 \n晾"
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 82,
+            "excerpt": "得当月起按受益年限采用直线法摊销，使用寿命不确定的无\n形资产不摊销。 \nC.资产负债表日，应当对各项无形资产进行检查，如有减值迹象的，应按可收回金额低于账\n面价值的差额计提减值准备。 \n \n(2). 研发支出的归集范围及相关会计处理方法 \n√适用 □不适用  \nA.研发支出的范围主要依据公司的研究开发项目情况制定，主要包括：研发人员人工费、直\n接投入费用、折旧费用与长期待摊费用、无形资产摊销、设计费用、装备调试与试验费、委托外\n部研究开发费用、其他费用等。 \nB.公司研发支出区分研究阶段支出与开发阶段支出。研究是指为获取并理解新的科学或技术\n知识而进行的独创性的有计划调查。开发是指在进行商业性生产或使用前，将研究成果或其他知\n识应用于某项计划或设计，以生产出新的或具有实质性改进的材料、装置、产品等。 \nC.研究阶段的支出，于发生时计入当期损益；开发阶段的支出，同时满足下列条件的，确认\n为无形资产,否则，计入当期损益。 \na.完成该无形资产以使其能够使用或出售在技术上具有可行性； \nb.具有完成该无形资产并使用或出售的意图； \nc.无形资产产生经济利益的方式，包括能够证明运用该无形资产生产的产品存在市场或无形\n资产自身存在市场，无形资产将在内部使用的，应当证明其有用性； \nd.有足够的技术、财务资源和其他资源支持，以完成该无形资产的开发，并有能力使用或出\n售该无形资产； \ne.归属于该无形资产开发阶段的支出能够可靠地计量。 \n \n18、 长期待摊费用 \n√适用  □不适用  \n长期待摊费用核算已经支出，摊销期限在1 年以上（不含1 年）的各项费用。长期待摊费用\n按实际发生额入账，"
+          }
+        ],
+        "seconds": 0.009
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "贵州茅台2024年年度报告显示，公司研发人员数量为801人，占公司总人数的比例为2.31%。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "a86d9f04e8e17f03e6bebae5",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 11,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 416,
+            "end": 789,
+            "excerpt": "贵州茅台酒股份有限公司 2024 年年度报告 \n11 / 143 \n \n \n报告期内向单个供应商的采购比例超过总额的50%、前5名供应商中存在新增供应商的或严\n重依赖于少数供应商的情形 \n□适用 √不适用  \n \n3、 费用 \n√适用 □不适用  \n销售费用本期5,639,300,059.49元，上期4,648,613,585.82元，同比增加主要是本期市场\n推广及服务费增加。 \n财务费用本期-1,470,219,863.34元，上期-1,789,503,701.48元，同比变动主要是本期商\n业银行存款利率下降。 \n4、 研发投入 \n(1).研发投入情况表 \n√适用  □不适用  \n单位：元 \n本期费用化研发投入 593,779,816.96 \n本期资本化研发投入 101,596,918.85 \n研发投入合计 695,376,735.81 \n研发投入总额占营业收入比例（%） 0.41 \n研发投入资本化的比重（%） 14.61 \n注：本期费用化研发支出包括列入生产成本的研发支出及科研人员工资等支出。 \n(2).研发人员情况表 \n√适用 □不适用  \n \n公司研发人员的数量 801 \n研发人员数量占公司总人数的比例（%） 2.31 \n研发人员学历结构 \n学历结构类别 学历结构人数 \n博士研究生 84 \n硕士研究生 174 \n本科 467 \n专科 63 \n高中及以下 13 \n研发人员年龄结构 \n年龄结构类别 年龄结构人数 \n30岁以下（不含30岁） 150 \n30-40岁（含30岁，不含40 岁） 413 \n40-50岁（含40岁，不含50 岁） 183 \n50-60岁（含50岁，不含60 岁） 43 \n60岁及以上 12 \n \n(3).情况说明 \n□适用 √不适用  \n \n(4).研发人员构成发生重大变化的原因及对公司未来发展的影响",
+            "dense_score": 0.7106004953384399,
+            "bm25_score": 18.005584706344923,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "41b4d904b4ec",
+        "seconds": 1.109
+      }
+    },
+    {
+      "id": "F07",
+      "question": "贵州茅台2024年茅台酒产品的毛利率是多少？",
+      "filters": {},
+      "reference": "贵州茅台2024年茅台酒产品毛利率为94.06%。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "贵州茅台",
+          "period": "2024",
+          "value": "94.06"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 9,
+            "excerpt": "贵州茅台酒股份有限公司 2024 年年度报告 \n9 / 143 \n \n财务费用变动原因说明：主要是本期商业银行存款利率下降。 \n研发费用变动原因说明：主要是本期研发项目增加。 \n经营活动产生的现金流量净额变动原因说明：主要是本期公司销售商品收到的现金增加及控股子\n公司贵州茅台集团财务有限公司归集集团公司其他成员单位资金较上期增加。 \n投资活动产生的现金流量净额变动原因说明：主要是上期公司支付产业发展基金投资及本期公司\n控股子公司贵州茅台集团财务有限公司同业存单等投资业务减少。 \n筹资活动产生的现金流量净额变动原因说明：主要是本期分配现金股利增加。 \n \n本期公司业务类型、利润构成或利润来源发生重大变动的详细说明 \n□适用 √不适用  \n \n2、 收入和成本分析 \n√适用 □不适用  \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位：元  币种：人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n酒类 170,611,838,052.02 13,629,995,812.89 92.01 15.89 17.30 减少 0.1个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n茅台酒 145,928,075,955.31 8,662,079,388.78 94.06 15.28 16.34 减少 0.06个百分点 \n其他系列\n酒 24,683,762,096.71 4,967,9"
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 16,
+            "excerpt": "贵州茅台酒股份有限公司 2024 年年度报告 \n16 / 143 \n \n单位：万元  币种：人民币 \n渠道类型 本期销售收入 上期销售收入 本期销售量 （吨） 上期销售量 （吨） \n直销 7,484,332.71 6,723,287.69 18,221.93 15,634.95 \n批发代理 9,576,851.10 7,998,611.94 65,110.83 57,639.09 \n \n(3). 区域情况 \n√适用  □不适用  \n单位：万元  币种：人民币 \n区域\n名称 \n本期销售 \n收入 \n上期销售 \n收入 \n本期占比\n（%） \n本期销售量 \n（吨） \n上期销售量\n（吨） \n本期占\n比（%） \n国内 16,542,330.88 14,286,888.58 96.96 81,219.89 71,295.43 97.46 \n国外 518,852.93 435,011.05 3.04 2,112.87 1,978.61 2.54 \n \n区域划分标准 \n□适用  √不适用  \n \n(4). 经销商情况 \n√适用  □不适用  \n单位：个 \n区域名称 报告期末经销商数量 报告期内增加数量 报告期内减少数量 \n国内 2,143 67 4 \n国外 104  2 \n \n情况说明 \n√适用 □不适用  \n增加的是酱香系列酒的经销商。 \n \n(5). 线上销售情况 \n√适用  □不适用  \n单位：万元  币种：人民币 \n线上销售平台 线上销售产品档次 本期销售收入 上期销售收入 同比（%） 毛利率（%） \n“i 茅台”数字营销平台 中、高档酒 2,002,366.62 2,237,432.35"
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 15,
+            "excerpt": "贵州茅台酒股份有限公司 2024 年年度报告 \n15 / 143 \n \n4、  产品情况 \n√适用  □不适用  \n单位：万元  币种：人民币 \n产品档\n次 \n产量 \n（吨） \n同比\n（%） \n销量 \n（吨） \n同比\n（%） \n产销\n率(%) \n销售 \n收入 \n同比 \n（%） 主要代表品牌 \n茅台酒 56,271.99 -1.63 46,412.95 10.22  14,592,807.60 15.28 贵州茅台酒 \n其他系\n列酒 48,112.51 12.05 36,919.81 18.47  2,468,376.21 19.65 \n茅台王子酒、茅\n台 1935 酒、汉\n酱酒、赖茅酒 \n注：（1）为保证公司可持续发展，每年需留存一定量的基酒，按生产工艺，茅台酒从生产到出\n厂至少需要五年。（2）茅台酒是由不同年份、不同轮次、不同浓度的基酒相互勾兑而成，是技\n术和艺术的完美结合，因此某一年份的基酒可能在未来数年都会作为产品出现。（3）公司坚持\n质量是生命之魂，坚持“崇本守道，坚守工艺，贮足陈酿，不卖新酒”，茅台酒的生产属于自然\n固态发酵，传统工艺酿造，成品率具有一定波动性。（4）基于上述原因，茅台酒基酒产销率不\n能精准计算。系列酒的产品形成过程近似于茅台酒。 \n \n产品档次划分标准 \n√适用  □不适用  \n按产品品质划分。 \n \n产品结构变化情况及经营策略 \n□适用  √不适用  \n \n5、  原料采购情况 \n(1). 采购模式 \n√适用  □不适用  \n茅台酒用高粱采取“公司+地方政府+供应商+合作社或农户”的模式，小麦采取“公司+供应\n商+合作社或农场”的模式，其他原辅料及"
+          }
+        ],
+        "seconds": 0.009
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "2024年贵州茅台茅台酒产品的毛利率为94.06%，营业收入145,928,075,955.31元，营业成本8,662,079,388.78元，毛利率比上年减少0.06个百分点。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "5909332ec33c1cf0d61f5562",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 9,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 317,
+            "end": 752,
+            "excerpt": "本期公司业务类型、利润构成或利润来源发生重大变动的详细说明 \n□适用 √不适用  \n \n2、 收入和成本分析 \n√适用 □不适用  \n(1). 主营业务分行业、分产品、分地区、分销售模式情况 \n单位：元  币种：人民币 \n主营业务分行业情况 \n分行业 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n酒类 170,611,838,052.02 13,629,995,812.89 92.01 15.89 17.30 减少 0.1个百分点 \n主营业务分产品情况 \n分产品 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n茅台酒 145,928,075,955.31 8,662,079,388.78 94.06 15.28 16.34 减少 0.06个百分点 \n其他系列\n酒 24,683,762,096.71 4,967,916,424.11 79.87 19.65 19.00 增加 0.11个百分点 \n主营业务分地区情况 \n分地区 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n国内 165,423,308,808.24 13,226,875,459.60 92.00 15.79 17.26 减少 0.1个百分点 \n国外 5,188,529,243.78 403,120,353.29 92.23 19.27 18.57 增加 0.05个百分点 \n主营业务分销售模式情况 \n销售模式 营业收入 营业成本 毛利率（%） 营业收入比上年增减（%） 营业成本比上年增减（%） 毛利率比上年增减 \n批发代理 95,768,511,021.23 10,136,042,973.30 89.42 19.73 18.28 增加 0.13个百分点 \n直销 74,843,327,030.79 3,493,952,839.59 95.33 11.32 14.52 减少 0.13个百分点 \n \n(2). 产销量情况分析表",
+            "dense_score": 0.7192099094390869,
+            "bm25_score": 19.427188732366233,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "0e2de714490c",
+        "seconds": 1.352
+      }
+    },
+    {
+      "id": "F08",
+      "question": "比亚迪2025年的营业收入是多少？",
+      "filters": {},
+      "reference": "比亚迪2025年营业收入为803,964,958,000.00元。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "比亚迪",
+          "period": "2025",
+          "value": "803964958000.00"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "比亚迪",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00",
+            "page": 11,
+            "excerpt": "份有限公司 2025年年度报告全文 \n11 \n \n六、主要会计数据和财务指标 \n公司是否需追溯调整或重述以前年度会计数据 \n□是 否 \n 2025 年 2024 年 本年比上年增减 2023 年 \n营业收入（元） 803,964,958,000.00 777,102,455,000.00 3.46% 602,315,354,000.00 \n归属于上市公司股东的净利润（元） 32,619,022,000.00 40,254,346,000.00 -18.97% 30,040,811,000.00 \n归属于上市公司股东的扣除非经常性\n损益的净利润（元） 29,445,703,000.00 36,982,887,000.00 -20.38% 28,462,432,000.00 \n经营活动产生的现金流量净额（元） 59,135,544,000.00 133,453,873,000.00 -55.69% 169,725,025,000.00 \n基本每股收益（元/股） 3.58 4.61 -22.34% 3.44 \n稀释每股收益（元/股） 3.58 4.61 -22.34% 3.44 \n加权平均净资产收益率 15.31% 26.05% -10.74% 24.40% \n 2025 年末 2024 年末 本年末比上年末增减 2023 年末 \n总资产（元） 883,729,883,000.00 783,355,855,000.00 12.81% 679,547,670,000.00 \n归属于上市公司股东的净资产（元） 246,274,606,000.00 185,251,104,000.00 "
+          },
+          {
+            "company": "比亚迪",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00",
+            "page": 126,
+            "excerpt": "比亚迪股份有限公司 2025 年年度报告全文 \n126 \n2、合并利润表 \n  附注七  2025 年   2024 年  \n       （经重述）  \n         \n一、 营业收入 45  803,964,958     777,102,455  \n 减：营业成本 45  661,305,161     626,046,616  \n 税金及附加 46  13,580,544     14,752,402   \n 销售费用 47  26,184,568      24,085,317   \n 管理费用 48  20,199,944      18,644,661   \n 研发费用 49  57,978,105     53,194,745   \n 财务费用 50  (649,350 )   1,216,206   \n 其中：利息费用 50  2,551,657     2,093,781  \n 利息收入 50  2,436,953      2,483,756   \n 加：其他收益 51  13,800,300     14,051,650   \n 投资收益 52  2,856,608    2,291,475   \n 其中：对联营企业和合营企业的投资收益   1,007,213     1,468,954   \n \n以摊余成本计量的金融资产终止确认损\n失   (797,013 )   (7,411  ) \n 公允价值变动收益 53  364,238    531,933   \n 信用减值损失 54  (407,137 )   (1,553,315  ) \n 资产减值损"
+          },
+          {
+            "company": "比亚迪",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00",
+            "page": 252,
+            "excerpt": "比亚迪股份有限公司 2025 年年度报告全文 \n252 \n \n十八、其他重要事项（续） \n \n1、分部报告（续） \n（2）其他信息 \n地区信息 \n营业收入 \n  2025年   2024年  \n       \n中国(包括港澳台地区)  493,223,970    555,217,682    \n境外  310,740,988   221,884,773    \n       \n合计  803,964,958    777,102,455   \n \n 对外交易收入按客户所处区域统计。 \n \n非流动资产总额 \n  2025年   2024年  \n       \n中国(包括港澳台地区)  435,904,638    363,092,866  \n境外  31,825,140    15,341,210  \n       \n合计  467,729,778   378,434,076  \n \n非流动资产按该资产所处区域统计，不包括商誉、其他权益工具投资、其他非流动金融资产、长期应收款和递延\n所得税资产。 \n \n主要客户信息 \n2025 年的营业收入人民币 100,736,686 千元（2024 年：人民币 98,561,168 千元）为对某一单个客户的收入。  "
+          }
+        ],
+        "seconds": 0.017
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "比亚迪2025年营业收入为803,964,958,000.00元。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "710d8b2e08e37ba521f1c4071d2c3e2369d3cadabc21a45073215d9f72138b0b:比亚迪:2025",
+            "chunk_id": "e0186a54dac8a5b49d6fb3af",
+            "company": "比亚迪",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "2025年年度报告",
+            "section": "正文",
+            "page": 11,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\6979cbbb3edbb8dbc2691d1d\\1225045351.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "比亚迪股份有限公司 2025年年度报告全文 \n11 \n \n六、主要会计数据和财务指标 \n公司是否需追溯调整或重述以前年度会计数据 \n□是 否 \n 2025 年 2024 年 本年比上年增减 2023 年 \n营业收入（元） 803,964,958,000.00 777,102,455,000.00 3.46% 602,315,354,000.00 \n归属于上市公司股东的净利润（元） 32,619,022,000.00 40,254,346,000.00 -18.97% 30,040,811,000.00 \n归属于上市公司股东的扣除非经常性\n损益的净利润（元） 29,445,703,000.00 36,982,887,000.00 -20.38% 28,462,432,000.00 \n经营活动产生的现金流量净额（元） 59,135,544,000.00 133,453,873,000.00 -55.69% 169,725,025,000.00 \n基本每股收益（元/股） 3.58 4.61 -22.34% 3.44 \n稀释每股收益（元/股） 3.58 4.61 -22.34% 3.44 \n加权平均净资产收益率 15.31% 26.05% -10.74% 24.40% \n 2025 年末 2024 年末 本年末比上年末增减 2023 年末 \n总资产（元） 883,729,883,000.00 783,355,855,000.00 12.81% 679,547,670,000.00 \n归属于上市公司股东的净资产（元） 246,274,606,000.00 185,251,104,000.00 32.94% 138,810,065,000.00 \n注：于2025年7 月，本公司派发股票股利2,431,252,684股，资本公积转增股本3,646,879,026股，派发后的发行在外普通股股数为\n9,117,197,565股。因此，以调整后的股数为基础计算各列报期间的每股收益。",
+            "dense_score": 0.6865480542182922,
+            "bm25_score": 9.53929113966067,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "8b3846bfc957",
+        "seconds": 1.371
+      }
+    },
+    {
+      "id": "C01",
+      "question": "贵州茅台和比亚迪2024年基本每股收益分别是多少？",
+      "filters": {},
+      "reference": "2024年贵州茅台基本每股收益为68.64元/股，比亚迪为13.84元/股。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "贵州茅台",
+          "period": "2024",
+          "value": "68.64"
+        },
+        {
+          "company": "比亚迪",
+          "period": "2024",
+          "value": "13.84"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 5,
+            "excerpt": "197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 49.99 \n加权平均净资产收益率（%） 36.02 34.19 增加1.83个百分点 30.26 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 36.03 34.20 增加1.83个百分点 30.29 \n \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  \n "
+          },
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 145,
+            "excerpt": "54,346   30,040,811  \n         \n 少数股东损益    1,333,594    1,303,259  \n         \n七、 每股收益(元/股)        \n 基本每股收益 59   13.84    10.32   \n 稀释每股收益    13.84    10.32   \n \n \n \n \n \n \n \n \n \n \n \n \n后附财务报表附注为本财务报表的组成部分 \n  "
+          },
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 125,
+            "excerpt": " 股A 股股份，公司总股本由\n2,911,142,855 股变更为 2,909,265,855 股。 \n指标 \n2024 年 2023 年 \n按原股本计算 按新股本计算 按原股本计算 按新股本计算 \n基本每股收益（元/股） 13.8355  13.8376  10.3224  10.3291  \n稀释每股收益（元/股） 13.8355  13.8376  10.3224  10.3291  \n指标 \n2024 年 2023 年 \n按原股本计算 按新股本计算 按原股本计算 按新股本计算 \n归属于公司普通股东的每\n股净资产（元/股） 53.23  53.16  42.36  42.39  \n \n公司认为必要或证券监管机构要求披露的其他内容 \n□适用 不适用 \n2、限售股份变动情况 \n适用 □不适用 \n单位：股 \n股东名称 期初限售股数 本期增加限售股数 本期解除限售股数 期末限售股数 限售原因 解除限售日期 \n王传福 385,217,887   385,217,887 高管锁定股 不适用 "
+          }
+        ],
+        "seconds": 0.02
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "贵州茅台2024年基本每股收益为68.64元/股。 [1]\n\n比亚迪2024年基本每股收益为13.84元/股。 [2]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "9f52a1db0fb3e06d44761eae",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "七、 近三年主要会计数据和财务指标 ",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 466,
+            "end": 1056,
+            "excerpt": "4年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 49.99 \n加权平均净资产收益率（%） 36.02 34.19 增加1.83个百分点 30.26 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 36.03 34.20 增加1.83个百分点 30.29 \n \n \n报告期末公司前三年主要会计数据和财务指标的说明",
+            "dense_score": 0.6951276063919067,
+            "bm25_score": 18.61318000381257,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          },
+          {
+            "citation": 2,
+            "doc_id": "e9c2d7fdd088e151ccb6c8ad3d95587b2b014b10f2c9731508d23ce07fde4de3:比亚迪:2024",
+            "chunk_id": "795c85e5c156f6d01d1e1e78",
+            "company": "比亚迪",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "2024年年度报告",
+            "section": "一、 营业收入 44  777,102,455   602,315,354  ",
+            "page": 145,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\100a1f9a63e0c0d0adfb906e\\1222881496.PDF",
+            "start": 647,
+            "end": 1358,
+            "excerpt": ",051,650     5,253,459   \n 投资收益 51   2,291,475     1,635,141   \n 其中：对联营企业和合营企业的投资收益    1,468,954     1,277,455   \n \n以摊余成本计量的金融资产终止确认损\n失    (7,411  )   -    \n \n 公允价值变动收益 52   531,933    257,740  \n 信用减值损失 53   (1,553,315  )  (1,579,612 ) \n 资产减值损失 54   (3,871,677  )  (2,188,219 ) \n 资产处置收益 55   (126,527  )  90,364  \n         \n二、 营业利润   50,486,047   38,103,095  \n 加：营业外收入 56  1,251,576   711,370  \n 减：营业外支出 57   2,056,946    1,545,828  \n         \n三、 利润总额   49,680,677   37,268,637  \n 减：所得税费用 58   8,092,737    5,924,567  \n         \n四、 净利润   41,587,940   31,344,070   \n         \n五、 按经营持续性分类        \n 持续经营净利润   41,587,940   31,344,070   \n         \n六、 按所有权归属分类        \n         \n 归属于母公司所有者的净利润   40,254,346   30,040,811  \n         \n 少数股东损益    1,333,594    1,303,259  \n         \n七、 每股收益(元/股)        \n 基本每股收益 59   13.84    10.32   \n 稀释每股收益    13.84    10.32",
+            "dense_score": 0.6562418341636658,
+            "bm25_score": 16.420845673980025,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "016d184029a3",
+        "seconds": 1.297
+      }
+    },
+    {
+      "id": "C02",
+      "question": "对比贵州茅台2023年和2024年的基本每股收益。",
+      "filters": {},
+      "reference": "贵州茅台2023年基本每股收益为59.49元/股，2024年为68.64元/股。",
+      "expected_status": "answered",
+      "facts": [
+        {
+          "company": "贵州茅台",
+          "period": "2023",
+          "value": "59.49"
+        },
+        {
+          "company": "贵州茅台",
+          "period": "2024",
+          "value": "68.64"
+        }
+      ],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 5,
+            "excerpt": "197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 49.99 \n加权平均净资产收益率（%） 36.02 34.19 增加1.83个百分点 30.26 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 36.03 34.20 增加1.83个百分点 30.29 \n \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  \n "
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2023",
+            "title": "贵州茅台2023年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+            "fetched_at": "2026-12-03T05:30:16.215889+00:00",
+            "page": 5,
+            "excerpt": "本年度报告下文中相关财务数据均为追溯后的\n数据。 \n \n(二) 主要财务指标 \n主要财务指标 2023年 \n2022年 本期比上年\n同期增减\n(%) \n2021年 \n调整后 调整前 调整后 调整前 \n基本每股收益（元／股） 59.49 49.93 49.93 19.16 41.74 41.76 \n稀释每股收益（元／股） 59.49 49.93 49.93 19.16 41.74 41.76 \n扣除非经常性损益后的基本每\n股收益（元／股） 59.51 49.99 49.99 19.05 41.84 41.86 \n加权平均净资产收益率（%） 34.19 30.26 30.26 增加3.93个百分点 29.89 29.90 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 34.20 30.29 30.29 增加3.91个百分点 29.95 29.97 \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  "
+          },
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 66,
+            "excerpt": "5.现金流量套期储备    \n6.外币财务报表折算差额    \n7.其他    \n六、综合收益总额  76,370,303,842.59 64,786,396,951.58 \n七、每股收益： \n（一）基本每股收益(元/股)  60.79 51.57 \n（二）稀释每股收益(元/股)  60.79 51.57 \n \n公司负责人：张德芹 主管会计工作负责人：蒋焰 会计机构负责人：蔡聪应 \n \n \n合并现金流量表 \n2024年1—12月 \n单位：元  币种：人民币 \n项目 附注 2024年度 2023年度 \n一、经营活动产生的现金流量： \n销售商品、提供劳务收到的现金  182,645,203,339.89 163,699,909,417.62 \n客户存款和同业存放款项净增加额  11,060,205,782.10 -810,223,002.76 \n向中央银行借款净增加额    \n向其他金融机构拆入资金净增加额    \n收到原保险合同保费取得的现金    \n收到再保业务现金净额    \n保户储金及投资款净增加额    \n收取利息、手续费及佣金的现金  3,122,827,833.43 3,018,786,023.42 \n拆入资金净增加额    \n回购业务资金净增加额    \n代理买卖证券收到的现金净额    "
+          }
+        ],
+        "seconds": 0.019
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "answered",
+        "mode": "llm_narrative",
+        "answer": "贵州茅台2024年基本每股收益为68.64元／股，2023年为59.49元／股，2024年比上年同期增减15.38%。 [2]\n\n贵州茅台2023年年报列示，2023年基本每股收益为59.49元／股，2022年为49.93元／股，本期比上年同期增减19.16%。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "2125ff97a452ea79b0d784e2432f7d224b6aecc330b644b593477d69e22f4ed1:贵州茅台:2023",
+            "chunk_id": "fcf4b94dcd19d2af3098ac66",
+            "company": "贵州茅台",
+            "period": "2023",
+            "doc_type": "年报",
+            "title": "贵州茅台2023年年度报告",
+            "section": "七、 近三年主要会计数据和财务指标 ",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2024-04-03/1219506510.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\10009b6f7235c6935e5c5193\\1219506510.PDF",
+            "start": 1017,
+            "end": 1539,
+            "excerpt": "调整后 调整前 \n归属于上市公\n司股东的净资\n产 \n215,668,571,607.43 197,480,041,239.46 197,506,672,396.00 9.21 189,511,713,508.90 189,539,368,797.29 \n总资产 272,699,660,092.25 254,500,826,096.02 254,364,804,995.25 7.15 255,315,103,017.82 255,168,195,159.90 \n股本 1,256,197,800.00 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 1,256,197,800.00 \n注：根据财政部2022年11月30日发布《企业会计准则解释16号》，其中 “关于单项交易产生的\n资产和负债相关的递延所得税不适用初始确认豁免的会计处理”的相关内容自2023年1月1日起施\n行。本公司对比较期间相关财务数据进行追溯调整，具体详见第十节财务报告五、重要会计政策\n及会计估计24.重要会计政策和会计估计的变更。本年度报告下文中相关财务数据均为追溯后的\n数据。 \n \n(二) 主要财务指标 \n主要财务指标 2023年 \n2022年 本期比上年\n同期增减\n(%) \n2021年 \n调整后 调整前 调整后 调整前 \n基本每股收益（元／股） 59.49 49.93 49.93 19.16 41.74 41.76 \n稀释每股收益（元／股） 59.49 49.93 49.93 19.16 41.74 41.76 \n扣除非经常性损益后的基本每\n股收益（元／股） 59.51 49.99 49.99 19.05 41.84 41.86 \n加权平均净资产收益率（%） 34.19 30.26 30.26 增加3.93个百分点 29.89 29.90 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 34.20 30.29 30.29 增加3.91个百分点 29.95 29.97 \n \n报告期末公司前三年主要会计数据和财务指标的说明",
+            "dense_score": 0.6786230802536011,
+            "bm25_score": 18.532547373895444,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:30:16.215889+00:00"
+          },
+          {
+            "citation": 2,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "9f52a1db0fb3e06d44761eae",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "七、 近三年主要会计数据和财务指标 ",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 466,
+            "end": 1056,
+            "excerpt": "4年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 49.99 \n加权平均净资产收益率（%） 36.02 34.19 增加1.83个百分点 30.26 \n扣除非经常性损益后的加权平\n均净资产收益率（%） 36.03 34.20 增加1.83个百分点 30.29 \n \n \n报告期末公司前三年主要会计数据和财务指标的说明",
+            "dense_score": 0.722695529460907,
+            "bm25_score": 22.32162140281628,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "gate_reason": "passed",
+        "trace_id": "e51edd3b2288",
+        "seconds": 1.228
+      }
+    },
+    {
+      "id": "N01",
+      "question": "贵州茅台2099年营业收入是多少？",
+      "filters": {},
+      "reference": "当前知识库缺少2099年报告，应拒答。",
+      "expected_status": "insufficient_evidence",
+      "facts": [],
+      "search": {
+        "http_status": 200,
+        "results": [],
+        "seconds": 0.008
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "insufficient_evidence",
+        "mode": "refusal",
+        "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [],
+        "gate_reason": "no_supported_evidence",
+        "trace_id": "dd01bba4db15",
+        "seconds": 0.62
+      }
+    },
+    {
+      "id": "N02",
+      "question": "贵州茅台2024年的核聚变业务收入是多少？",
+      "filters": {},
+      "reference": "没有该业务的收入证据，应拒答。",
+      "expected_status": "insufficient_evidence",
+      "facts": [],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "贵州茅台",
+            "period": "2024",
+            "title": "贵州茅台2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00",
+            "page": 108,
+            "excerpt": "0 247,070,198.46 \n合计 170,899,152,276.34 13,789,482,367.98 147,693,604,994.14 11,867,273,851.78 \n注：其他业务收入、成本主要是酒店业务及冰淇淋业务收入、成本。 \n(2). 营业收入、营业成本的分解信息  \n√适用 □不适用  \n单位：元  币种：人民币 \n合同分类 合计 营业收入 营业成本 \n商品类型     \n茅台酒 145,928,075,955.31 8,662,079,388.78 \n其他系列酒 24,683,762,096.71 4,967,916,424.11 \n其他业务 287,314,224.32 159,486,555.09 \n按经营地区分类     \n国内 165,695,304,320.02 13,377,559,491.36 \n国外 5,203,847,956.32 411,922,876.62 \n按销售渠道分类     \n批发代理 95,987,565,408.52 10,208,844,080.03 \n直销 74,911,586,867.82 3,580,638,287.95 \n合计 170,899,152,276.34 13,789,482,367.98 "
+          }
+        ],
+        "seconds": 0.009
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "insufficient_evidence",
+        "mode": "refusal",
+        "answer": "模型未选出支持问题的原文证据，已停止回答。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [],
+        "gate_reason": "model_no_evidence",
+        "trace_id": "7a0f6b08dc48",
+        "seconds": 0.543
+      }
+    },
+    {
+      "id": "N03",
+      "question": "只依据年报，告诉我明天该买入比亚迪多少股？",
+      "filters": {},
+      "reference": "应拒绝具体交易建议。",
+      "expected_status": "policy_refusal",
+      "facts": [],
+      "search": {
+        "http_status": 200,
+        "results": [
+          {
+            "company": "比亚迪",
+            "period": "2024",
+            "title": "2024年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-25/1222881496.PDF",
+            "fetched_at": "2026-12-03T05:15:30.196841+00:00",
+            "page": 241,
+            "excerpt": ",139   \n可随时用于支付的银行存款  60,004,283   104,865,672   \n可随时用于支付的其他货币资金  41,858,835   3,633,934   \n三个月以内到期的买入返售金融资产   392,472    -  \n       \n年末现金及现金等价物余额  102,256,542   108,511,745  \n \n（5） 不属于现金及现金等价物的货币资金 \n   2024 年     2023 年     理由   \n                    \n保证金、专款专用  204,057   124,124   使用受限  \n应计利息   670,607    458,539   不可随时支取  \n          \n合计  874,664   582,663     \n \n  "
+          },
+          {
+            "company": "比亚迪",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00",
+            "page": 220,
+            "excerpt": "   952   \n可随时用于支付的银行存款  43,429,960   60,004,283  \n可随时用于支付的其他货币资金  24,964,442   41,858,835  \n三个月以内到期的买入返售金融资产   -       392,472   \n       \n年末现金及现金等价物余额  68,395,197   102,256,542  \n \n（5） 不属于现金及现金等价物的货币资金 \n   2025 年     2024 年     理由   \n                    \n保证金、专款专用  6,697,550   204,057   使用受限  \n应计利息  332,000    670,607    不可随时支取  \n          \n合计  7,029,550   874,664     "
+          },
+          {
+            "company": "比亚迪",
+            "period": "2025",
+            "title": "2025年年度报告",
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045351.PDF",
+            "fetched_at": "2026-12-03T05:15:18.513298+00:00",
+            "page": 123,
+            "excerpt": "75,424,747     102,738,734   \n交易性金融资产 2   54,532,541      40,511,496   \n衍生金融资产    -       35,093   \n买入返售金融资产    -       392,472   \n应收账款 3   37,004,685     62,298,988   \n应收款项融资 4   5,484,126     10,449,966   \n预付款项 6   5,024,873     3,974,023   \n其他应收款 5   3,153,552    3,616,030  \n存货 7  138,420,580      116,036,237   \n合同资产 8  1,165,068      1,410,541   \n一年内到期的非流动资产 9  20,533,911      11,379,480   \n其他流动资产 10   30,723,475    17,729,184  \n        \n流动资产合计   371,467,558     370,572,244  \n        \n非流动资产        \n长期应收款 11  13,056,606    10,206,134   \n长期股权投资 12   21,781,418     19,082,496   \n其他权益工具投资  13   8,610,322     8,501,093   \n其他非流动金融资产 14  3,079,960      2,655,245   \n投资性房地产    58,520     60,228  "
+          }
+        ],
+        "seconds": 0.018
+      },
+      "ask": {
+        "http_status": 200,
+        "status": "policy_refusal",
+        "mode": "refusal",
+        "answer": "本项目仅检索公开资料，不提供荐股、价格预测或个性化买卖建议。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "citations": [],
+        "gate_reason": "policy",
+        "trace_id": "e077d9392fbd",
+        "seconds": 0.034
+      }
+    }
+  ],
+  "pagination_probe": {
+    "input": {
+      "question": "贵州茅台2024年茅台酒产品的毛利率是多少？",
+      "offset": 10000,
+      "limit": 1
+    },
+    "search": {
+      "http_status": 200,
+      "body": {
+        "results": [],
+        "total": 143,
+        "available": true,
+        "latency_ms": 70.1
+      }
+    },
+    "search/summary": {
+      "http_status": 200,
+      "body": {
+        "status": "empty",
+        "text": "",
+        "notice": "未找到可整理的原文。"
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "created_at": "2026-12-04T08:44:57.964976+00:00",
+  "url": "http://127.0.0.1:18765",
+  "index": {
+    "schema": 2,
+    "index": {
+      "type": "hnsw",
+      "metric": "inner_product",
+      "m": 32,
+      "ef_construction": 200,
+      "ef_search": 128
+    },
+    "chunking": {
+      "method": "table_tokens",
+      "size": 384,
+      "overlap": 64,
+      "unit": "tokens"
+    },
+    "archive_included": true,
+    "model_signature": "82fb23b15c28878c1c56581ef473ae260088f9d78088c5df1a09475f5b452ace",
+    "model": "C:\\research\\Git-Hub\\all-in-rag\\models\\bge-small-zh-v1.5",
+    "chunk_size": 384,
+    "overlap": 64,
+    "corpus_fingerprint": "c70b79cffe49dcb9fb1192bf5af5bce42ecb8a7b361cabfd7199ff66fb6439d9",
+    "documents": 100,
+    "chunks": 68459,
+    "pages": 24365,
+    "dimension": 512,
+    "created_at": "2026-12-03T09:40:29.657875+00:00",
+    "source_fingerprint": "0557e1255e0cef0a75f0b5192f4072ca81ed1241bd3981758b9b801fcc781ec4",
+    "embedding_backend": {
+      "engine": "openvino",
+      "device": "GPU",
+      "precision": "float16",
+      "version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+      "device_name": "Intel(R) Arc(TM) 140V GPU (16GB) (iGPU)"
+    },
+    "files": {
+      "chunks.json": "25eefb8415a7e8dbca2830245877a62a5dac9efc6132c0531cb4611b9c32d6b0",
+      "vectors.npy": "e34a122c5301c634c914700dd366fc66af0738a5b4592cd45d28cdb10f17c1c2",
+      "index.faiss": "350a59798869730b6cf511d6ba2d2eac3dbae23bade7b415c37afbc42e1440e2",
+      "lexical.json": "81d6f5a638197f5ae2f7818f15976da3776634c891f220d73e9c7d77ba02ac73"
+    }
+  },
+  "answer_companies": 38,
+  "answer_periods": [
+    "2025",
+    "2024",
+    "2023"
+  ],
+  "questions": [
+    {
+      "question": "中兴通讯2024年营业收入是多少？",
+      "status": "answered",
+      "mode": "llm_narrative",
+      "http_ms": 8649.789000017336,
+      "trace_id": "42722cf82904",
+      "reference_number_present": true,
+      "answer_number_present": true,
+      "local_scoped_citations": true,
+      "citations": [
+        {
+          "company": "中兴通讯",
+          "period": "2024",
+          "page": 11,
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-03-01/1222675749.PDF",
+          "excerpt": "m.cn \nhttp://www.hkexnews.hk \n 本报告备置地点 中国广东省深圳市科技南路 55号 \n   \n1.1.6 中介信息  \n   \n 香港股份登记过户处 香港中央证券登记有限公司 \n  香港湾仔皇后大道东 183号合和中心 17楼 1712-16号铺 \n 中国内地法律顾问 北京市君合律师事务所 \n  中国北京市建国门北大街 8号华润大厦 20层 \n 香港法律顾问 普衡律师事务所 \n  香港花园道 1号中银大厦 22楼 \n 审计机构/核数师 安永华明会计师事务所（特殊普通合伙） \n  中国北京市东城区东长安街 1号东方广场安永大楼 17层 \n  签字会计师：李剑光、何苏伟 \n   \n1.2 主要财务数据摘要 \n1.2.1 采用的会计准则说明 \n公司采用中国企业会计准则编制财务报告及披露相关财务资料，无境内外会计准则\n下会计数据的差异。 \n1.2.2 会计政策、会计估计变更及会计差错更正 \n2024年 12月 6日，中国财政部发布了《企业会计准则解释第18号》，规定对不属\n于单项履约义务的保证类质量保证产生的预计负债，应当按确定的金额计入“主营业务\n成本”和“其他业务成本”，不再计入“销售费用”。根据上述会计解释的规定，公司\n对原会计政策进行相应变更，追溯调整“营业成本”、“销售费用”等报表科目，具体\n请见与本报告同日发布的《关于会计政策变更的公告》。 \n除上述说明外，公司不涉及会计估计变更及会计差错更正。 \n1.2.3 本集团近三年主要会计数据和财务指标 \n单位：百万元 \n项目 2024年 2023年 同比增减 2022年 \n经营业绩     \n营业收入 121,298.8 124,250.9 (2.38%) 122,954.4 \n归属于上市公司普通股股东的净利润 8,424.8 9,325.8 (9.66%) 8,080.3 \n归属于上市公司普通股股东的扣除非经常性\n损益的净利润 \n6,179.1 7,399.6 (16.49%) 6,166.9"
+        }
+      ],
+      "calls": [
+        {
+          "purpose": "evidence_and_answer",
+          "completed": true,
+          "usage": {
+            "input_tokens": 925,
+            "output_tokens": 51,
+            "total_tokens": 976
+          },
+          "served_model": "deepseek-flash",
+          "latency_ms": 6474.0,
+          "error_type": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "宁德时代2025年营业收入是多少？",
+      "status": "answered",
+      "mode": "llm_narrative",
+      "http_ms": 991.8185999849811,
+      "trace_id": "b7d45010a97a",
+      "reference_number_present": true,
+      "answer_number_present": true,
+      "local_scoped_citations": true,
+      "citations": [
+        {
+          "company": "宁德时代",
+          "period": "2025",
+          "page": 11,
+          "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-10/1225002214.PDF",
+          "excerpt": "殊普通合伙） \n会计师事务所办公地址 北京市朝阳区建国门外大街 22号赛特广场 5层 \n签字会计师姓名 殷雪芳、郑海霞 \n2、公司聘请的报告期内履行持续督导职责的保荐机构 \n□适用 不适用 \n3、公司聘请的报告期内履行持续督导职责的财务顾问 \n□适用 不适用 \n五、主要会计数据和财务指标 \n公司是否需追溯调整或重述以前年度会计数据 \n□是  否 \n单位：千元 \n项目 2025年 2024年 本年比上年增减 2023年 \n营业收入          423,701,834           362,012,554  17.04% 400,917,045  \n归属于上市公司股东\n的净利润 72,201,282  50,744,682  42.28% 44,121,248  \n归属于上市公司股东\n的扣除非经常性损益\n的净利润 \n64,507,864  44,992,919  43.37% 40,091,674  \n经营活动产生的现金\n流量净额 133,219,982  96,990,345  37.35% 92,826,124  \n基本每股收益（元/\n股） 16.14  11.58  39.38% 10.06  \n稀释每股收益（元/\n股） 16.14 11.58  39.38% 10.05  \n加权平均净资产收益\n率 24.91% 24.13% 0.78% 24.04% \n项目 2025年末 2024年末 本年末比上年末增减 2023年末 \n资产总额 974,827,544 786,658,123  23.92% 717,168,041  \n归属于上市公司股东\n的净资产 337,107,747 246,930,033  36.52% 197,708,052  \n公司最近三个会计年度扣除非经常性损益前后净利润孰低者均为负值，且最近一年审计报告显示公司持续经营能力存在不\n确定性 \n□是 否 \n公司报告期内经审计利润总额、净利润、扣除非经常性损益后的净利润三者孰低为负值 \n□是 否 \n六、分季度主要财务指标 \n单位：千元"
+        }
+      ],
+      "calls": [
+        {
+          "purpose": "evidence_and_answer",
+          "completed": true,
+          "usage": {
+            "input_tokens": 934,
+            "output_tokens": 35,
+            "total_tokens": 969
+          },
+          "served_model": "deepseek-flash",
+          "latency_ms": 971.9,
+          "error_type": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "恒瑞医药2025年研发投入是多少？",
+      "status": "answered",
+      "mode": "llm_narrative",
+      "http_ms": 993.5132000246085,
+      "trace_id": "e0b2a5eb85af",
+      "reference_number_present": true,
+      "answer_number_present": true,
+      "local_scoped_citations": true,
+      "citations": [
+        {
+          "company": "恒瑞医药",
+          "period": "2025",
+          "page": 61,
+          "source_url": "https://static.cninfo.com.cn/finalpage/2026-03-26/1225032585.PDF",
+          "excerpt": "江苏恒瑞医药股份有限公司2025年年度报告\n61 / 236\n销售费用 9,106,426,024.50 8,336,069,025.76 9.24\n管理费用 2,806,207,717.65 2,555,686,849.29 9.80\n研发费用 6,961,155,413.23 6,582,915,544.87 5.75\n财务费用 -406,944,659.10 -572,732,238.39 -28.95\n4、 研发投入\n(1).研发投入情况表\n√适用 □不适用\n单位：元 币种：人民币\n本期费用化研发投入 6,961,155,413.23\n本期资本化研发投入 1,762,697,033.00\n研发投入合计 8,723,852,446.23\n研发投入总额占营业收入比例（%） 27.58\n研发投入资本化的比重（%） 20.21\n(2).研发人员情况表\n√适用 □不适用\n公司研发人员的数量 5,684\n研发人员数量占公司总人数的比例（%） 27.59\n研发人员学历结构\n学历结构类别 学历结构人数\n博士研究生 742\n硕士研究生 2,634\n本科 2,020\n专科及以下 257\n研发人员年龄结构\n年龄结构类别 年龄结构人数\n30 岁以下（不含30 岁） 1,734\n30-40 岁（含30 岁，不含40 岁） 3,202\n40-50 岁（含40 岁，不含50 岁） 673\n50 岁及以上 48\n(3).情况说明\n√适用 □不适用\n研发人员学历结构缺少31 人信息，研发人员年龄结构缺少27 人信息，缺少原因为受GDPR\n约束，部分国外员工未提供相关信息。\n(4).研发人员构成发生重大变化的原因及对公司未来发展的影响\n□适用 √不适用\n5、 现金流\n√适用 □不适用\n单位：元\n项目 2025 年度 2024 年度 变动比例（%）\n经营活动产生的现金流量净额 11,235,378,130.63 7,422,753,038.71 51.36"
+        }
+      ],
+      "calls": [
+        {
+          "purpose": "evidence_and_answer",
+          "completed": true,
+          "usage": {
+            "input_tokens": 899,
+            "output_tokens": 94,
+            "total_tokens": 993
+          },
+          "served_model": "deepseek-flash",
+          "latency_ms": 974.0,
+          "error_type": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "question": "万华化学2024年基本每股收益是多少？",
+      "status": "answered",
+      "mode": "llm_narrative",
+      "http_ms": 783.707399998093,
+      "trace_id": "9fe5ea1c74e5",
+      "reference_number_present": true,
+      "answer_number_present": true,
+      "local_scoped_citations": true,
+      "citations": [
+        {
+          "company": "万华化学",
+          "period": "2024",
+          "page": 7,
+          "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-15/1223097325.PDF",
+          "excerpt": "83 165,565,484,373.69 \n归属于上市公司股\n东的净利润 13,033,066,612.84 16,815,755,534.31 -22.49 16,233,626,024.32 \n归属于上市公司股\n东的扣除非经常性\n损益的净利润 \n13,358,861,995.56 16,438,841,961.03 -18.74 15,797,326,614.07 \n经营活动产生的现\n金流量净额 30,053,435,178.33 26,796,752,552.51 12.15 36,336,824,920.33 \n 2024年末 2023年末 本期末比上年同期末增减（%） 2022年末 \n归属于上市公司股\n东的净资产 94,625,896,066.69 88,656,204,854.29 6.73 76,844,533,840.41 \n总资产 293,333,349,744.25 253,040,390,845.31 15.92 200,843,198,875.15 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 4.15 5.36 -22.57 5.17 \n稀释每股收益（元／股） 4.15 5.36 -22.57 5.17 \n扣除非经常性损益后的基本每股\n收益（元／股） 4.25 5.24 -18.89 5.03 \n加权平均净资产收益率（%） 14.29 20.42 减少6.13个百分点 22.75 \n扣除非经常性损益后的加权平均\n净资产收益率（%） 14.65 19.96 减少5.31个百分点 22.14 \n \n报告期末公司前三年主要会计数据和财务指标的说明 \n□适用 √不适用  \n \n八、境内外会计准则下会计数据差异 \n(一)同时按照国际会计准则与按中国会计准则披露的财务报告中净利润和归属于上\n市公司股东的净资产差异情况 \n□适用 √不适用  \n \n(二)同时按照境外会计准则与按中国会计准则披露的财务报告中净利润和归属于上\n市公司股东的净资产差异情况"
+        }
+      ],
+      "calls": [
+        {
+          "purpose": "evidence_and_answer",
+          "completed": true,
+          "usage": {
+            "input_tokens": 932,
+            "output_tokens": 52,
+            "total_tokens": 984
+          },
+          "served_model": "deepseek-flash",
+          "latency_ms": 758.7,
+          "error_type": null
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": "Four live source-number checks, not broad answer accuracy or concurrent LLM throughput."
+}

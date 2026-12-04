@@ -1,3 +1,5 @@
+> 本文保留阶段设计/验收的历史配置和数字，不代表当前全文规模或当前源码成绩。当前执行模式、依赖与人工评审状态见 [当前工程基线](current-baseline.md)；版本快照见 `reports/project-status.json`。
+
 # invest-rag 架构升级计划书
 
 > 版本：v1.0 ｜ 日期：2026-11-29 ｜ 适用项目：`C:\forwork\ai\invest-rag`

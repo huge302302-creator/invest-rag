@@ -21,14 +21,13 @@ dependencies = [
   "PyYAML>=6,<7",
   "httpx>=0.28,<1",
   "langchain-core>=1,<2",
-  "langchain-community>=0.4,<0.5",
-  "langchain-classic>=1,<2",
   "langchain-text-splitters>=1,<2",
   "langgraph>=1,<2",
   "fonttools>=4.60,<5",
 ]
 
 [project.optional-dependencies]
+acceleration = ["openvino>=2026.5,<2027"]
 dev = ["pytest>=8,<10", "pytest-cov>=6,<7", "ruff>=0.11,<1", "mypy>=1.14,<2", "fakeredis>=2.41,<3", "mcp>=2.3,<3"]
 platform = ["mcp>=2.3,<3", "redis>=8.2,<9"]
 

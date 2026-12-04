@@ -1,0 +1,35 @@
+{
+  "sample_count_per_mode": 6,
+  "warmup_excluded": true,
+  "concurrency": 1,
+  "answer_cache": false,
+  "baseline_median_ms": 1857.8,
+  "combined_median_ms": 955.1,
+  "median_reduction_percent": 48.6,
+  "baseline_mean_ms": 1775.7,
+  "combined_mean_ms": 1053.0,
+  "checks": {
+    "baseline_passed": 6,
+    "combined_passed": 6,
+    "baseline_llm_calls": 2,
+    "combined_llm_calls": 1
+  },
+  "cases": [
+    {
+      "case": "revenue",
+      "baseline_mean_ms": 1873.8,
+      "combined_mean_ms": 832.6
+    },
+    {
+      "case": "chairman",
+      "baseline_mean_ms": 1760.8,
+      "combined_mean_ms": 955.1
+    },
+    {
+      "case": "comparison",
+      "baseline_mean_ms": 1692.5,
+      "combined_mean_ms": 1371.3
+    }
+  ],
+  "limitations": "Same local environment, sequential before/after phases, two measured requests per question; provider/network variance remains. Checks cover expected values/names and citations, not a blind semantic evaluation."
+}

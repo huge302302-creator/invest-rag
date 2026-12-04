@@ -3,7 +3,7 @@ import json
 import os
 from dataclasses import replace
 
-from invest_rag.core.config import Settings
+from invest_rag.core.config import ROOT, Settings
 from invest_rag.core.pipeline import RAGService
 from invest_rag.indexing.embeddings import BGEEncoder
 from invest_rag.indexing.store import IndexStore
@@ -13,10 +13,21 @@ from invest_rag.retrieval.rerank import resolve_reranker
 
 def runtime_settings():
     return replace(Settings(),
+        archive_path=ROOT / "data/report_archive/archive.sqlite"
+        if os.getenv("RAG_VECTOR_INCLUDE_ARCHIVE", "false").lower() == "true" else None,
+        chunk_method=os.getenv("RAG_CHUNK_METHOD", "paragraph_chars"),
+        chunk_size=int(os.getenv("RAG_CHUNK_SIZE", "500")),
+        overlap=int(os.getenv("RAG_CHUNK_OVERLAP", "100")),
+        hnsw_m=int(os.getenv("RAG_HNSW_M", "32")),
+        hnsw_ef_construction=int(os.getenv("RAG_HNSW_EF_CONSTRUCTION", "200")),
+        hnsw_ef_search=int(os.getenv("RAG_HNSW_EF_SEARCH", "128")),
         retrieval_cache_enabled=os.getenv("RAG_RETRIEVAL_CACHE_ENABLED", "false").lower() == "true",
         web_enabled=os.getenv("RAG_ENABLE_WEB", "false").lower() == "true",
         agent_enabled=os.getenv("RAG_ENABLE_AGENT_LOOP", "false").lower() == "true",
         agent_mode=os.getenv("RAG_AGENT_MODE", "strict"),
+        agent_workers=int(os.getenv("RAG_AGENT_WORKERS", "2")),
+        agent_queue_capacity=int(os.getenv("RAG_AGENT_QUEUE_CAPACITY", "8")),
+        agent_queue_seconds=float(os.getenv("RAG_AGENT_QUEUE_SECONDS", "5")),
         agent_max_retrievals=int(os.getenv("RAG_AGENT_MAX_RETRIEVALS", "2")),
         agent_max_tokens=int(os.getenv("RAG_AGENT_MAX_TOKENS", "16384")),
         agent_max_seconds=float(os.getenv("RAG_AGENT_MAX_SECONDS", "120")),

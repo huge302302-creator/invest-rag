@@ -1,0 +1,808 @@
+[
+  {
+    "question": "科大讯飞的董事长是谁",
+    "answer": "请指定要核对的报告年度，例如“科大讯飞2025年年报中的董事长是谁”。历史年报不能据此确认现任人员。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+    "status": "insufficient_evidence",
+    "mode": "refusal",
+    "strategy": "REFUSE",
+    "gate_reason": "report_period_required",
+    "trace_id": "1940b0b34e52",
+    "citations": [],
+    "reason": "请指定要核对的报告年度，例如“科大讯飞2025年年报中的董事长是谁”。历史年报不能据此确认现任人员。",
+    "session_id": "7ef98a2ac08a",
+    "trace": {
+      "trace_id": "1940b0b34e52",
+      "retrieval_strategy": "hybrid",
+      "fusion": "rrf",
+      "diversify": true,
+      "gate": true,
+      "memory": {
+        "turn": 1,
+        "inherited": {
+          "company": [],
+          "period": []
+        },
+        "pronoun": false,
+        "carried_intent": "",
+        "resolved_question": "科大讯飞的董事长是谁",
+        "in_window": 0,
+        "compacted": 0,
+        "layers": [
+          "recent",
+          "summary",
+          "episodic"
+        ],
+        "session": {
+          "turns": 1,
+          "in_window": 1,
+          "compactions": 0,
+          "compacted_turns": 0,
+          "compacted_chars": 0,
+          "window_chars": 122,
+          "budget_chars": 1600,
+          "revision": 1,
+          "layers": {
+            "recent": 1,
+            "summary_chars": 0,
+            "episodic": 0
+          }
+        }
+      },
+      "route": {
+        "strategy": "FACTUAL",
+        "reason": "single_target",
+        "companies": [
+          "科大讯飞"
+        ],
+        "periods": [],
+        "glossary": []
+      },
+      "strategy": "REFUSE",
+      "gate_reason": "report_period_required",
+      "agent": {
+        "web_tries": 0,
+        "model_events": [],
+        "budget": {
+          "retrievals": 0,
+          "max_retrievals": 2,
+          "reserved_tokens": 0,
+          "max_tokens": 16384,
+          "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+          "actual_tokens": 0,
+          "elapsed_ms": 14547.0,
+          "max_seconds": 120.0,
+          "llm_calls": []
+        }
+      },
+      "steps": [
+        {
+          "step": "route",
+          "ms": 5.7,
+          "strategy": "FACTUAL",
+          "reason": "single_target"
+        },
+        {
+          "step": "refused",
+          "ms": 1.2,
+          "status": "insufficient_evidence"
+        }
+      ],
+      "latency_ms": 14554.1,
+      "agent_runtime": {
+        "wall_ms": 14547.0,
+        "worker_reused": false
+      },
+      "workflow_ms": 6.9,
+      "http_timing": {
+        "handler_ms": 14554.1,
+        "memory_load_ms": 0.0
+      }
+    }
+  },
+  {
+    "question": "2025年科大讯飞的董事长是谁",
+    "answer": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+    "status": "answered",
+    "mode": "llm_narrative",
+    "strategy": "FACTUAL",
+    "gate_reason": "passed",
+    "trace_id": "8d5de4b8b3e2",
+    "citations": [
+      {
+        "citation": 1,
+        "doc_id": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade:科大讯飞:2025",
+        "chunk_id": "95d7db1ae2c6b30b64989adc",
+        "company": "科大讯飞",
+        "period": "2025",
+        "doc_type": "年报",
+        "title": "2025年年度报告",
+        "section": "正文",
+        "page": 64,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+        "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\d9e07ad256adb5337b4ffc3e\\1225233581.PDF",
+        "start": 0,
+        "end": 390,
+        "excerpt": "科大讯飞股份有限公司 2025年年度报告全文\n64\n2、任职情况\n公司现任董事、高级管理人员专业背景、主要工作经历以及目前在公司的主要职责\n董事会成员\n刘庆峰先生，公司董事长，中国科学技术大学信号与信息处理专业博士，科大讯飞创始人，语音及语言信息处理国\n家工程研究中心主任，中国科学技术大学兼职教授、博导，十届、十一届、十二届、十三届、十四届全国人大代表，中\n国语音产业联盟理事长，中科院人工智能产学研创新联盟理事长。现同时担任讯飞医疗科技股份有限公司董事长、安徽\n言知科技有限公司执行董事、羚羊工业互联网股份有限公司董事长、北京红云融通技术有限公司董事、安徽元构生物科\n技有限公司董事。2018年入选“改革开放 40年百名杰出民营企业家”，2020年获“全国劳动模范”称号。\n陈洪涛先生，公司董事，硕士研究生学历，曾任中国移动通信集团有限公司技术部总经理、信网项目部总经理；中\n国移动通信集团浙江有限公司党委委员、董事、副总经理，甘肃有限公司董事、副总经理、党组成员等职务。现同时担\n任中国移动通信集团有限公司科技创新部总经理。\n吴晓如先生，公司总裁、董事，中国科学技术大学信息与通信工程博士，高级工程师。2010年获国务院政府特殊\n津贴，曾多次主持、参加国家 863重点项目和国家自然基金项目，取得了丰硕的科研成果。曾先后获得国家科技进步二\n等奖、信息产业重大技术发明奖等奖项。历任公司副总裁等职务，现同时担任武汉讯飞兴智科技有限公司执行董事、讯\n飞华中（武汉）有限公司执行董事。\n江涛先生，公司董事、董事会秘书、副总裁，中国科学技术大学软件工程硕士，新加坡管理大学商业管理博士。历\n任公司通信增值事业部总监等职务。现同时担任北京中科大讯飞信息科技有限公司执行董事，经理、天津讯飞信息科技\n有限公司执行董事，经理、科大讯飞（北京）有限公司执行董事，经理、北京讯飞启明科技有限公司执行董事、合肥飞\n尔智能科技有限公司董事、北京中外翻译咨询有限公司董事、北京讯飞极智科技有限公司执行董事、北京讯飞智影科技\n有限公司执行董事、北京讯飞京达来科技有限公司执行董事。\n聂小林先生，公司董事、副总裁，中国科学",
+        "dense_score": 0.7746321558952332,
+        "bm25_score": 17.141402888716655,
+        "coverage": 0.5,
+        "rerank_score": null,
+        "source_type": "report",
+        "fetched_at": "2026-12-03T05:24:06.445857+00:00"
+      }
+    ],
+    "reason": "引文通过逐字校验与充分性检查",
+    "session_id": "8073a5af736b",
+    "trace": {
+      "trace_id": "8d5de4b8b3e2",
+      "retrieval_strategy": "hybrid",
+      "fusion": "rrf",
+      "diversify": true,
+      "gate": true,
+      "memory": {
+        "turn": 1,
+        "inherited": {
+          "company": [],
+          "period": []
+        },
+        "pronoun": false,
+        "carried_intent": "",
+        "resolved_question": "2025年科大讯飞的董事长是谁",
+        "in_window": 0,
+        "compacted": 0,
+        "layers": [
+          "recent",
+          "summary",
+          "episodic"
+        ],
+        "session": {
+          "turns": 1,
+          "in_window": 1,
+          "compactions": 0,
+          "compacted_turns": 0,
+          "compacted_chars": 0,
+          "window_chars": 159,
+          "budget_chars": 1600,
+          "revision": 1,
+          "layers": {
+            "recent": 1,
+            "summary_chars": 0,
+            "episodic": 0
+          }
+        }
+      },
+      "route": {
+        "strategy": "FACTUAL",
+        "reason": "single_target",
+        "companies": [
+          "科大讯飞"
+        ],
+        "periods": [
+          "2025"
+        ],
+        "glossary": []
+      },
+      "strategy": "FACTUAL",
+      "filters": {
+        "company": [
+          "科大讯飞"
+        ],
+        "period": [
+          "2025"
+        ]
+      },
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "retrieval_cache": {
+        "enabled": true,
+        "status": "hit"
+      },
+      "retrieved": [
+        {
+          "id": "95d7db1ae2c6b30b64989adc",
+          "dense": 0.7746,
+          "bm25": 17.1414,
+          "coverage": 0.5,
+          "fused_rank": 1,
+          "rerank_score": null
+        },
+        {
+          "id": "3102259412ea93af32e572ce",
+          "dense": 0.6439,
+          "bm25": 11.4045,
+          "coverage": 0.5,
+          "fused_rank": 2,
+          "rerank_score": null
+        },
+        {
+          "id": "bb4398553c80cd29fbcdb8e8",
+          "dense": 0.633,
+          "bm25": 10.3831,
+          "coverage": 0.5,
+          "fused_rank": 3,
+          "rerank_score": null
+        }
+      ],
+      "passed_gate": 1,
+      "sufficiency": {
+        "sufficient": true,
+        "coverage": 0.5,
+        "missing": [
+          "谁"
+        ],
+        "anchor_missing": false,
+        "identity_missing": false
+      },
+      "gate_reason": "passed",
+      "agent": {
+        "web_tries": 0,
+        "model_events": [
+          {
+            "purpose": "evidence_selection",
+            "validation_failed": false,
+            "fallback": false
+          }
+        ],
+        "budget": {
+          "retrievals": 1,
+          "max_retrievals": 2,
+          "reserved_tokens": 10117,
+          "max_tokens": 16384,
+          "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+          "actual_tokens": 1474,
+          "elapsed_ms": 3765.0,
+          "max_seconds": 120.0,
+          "llm_calls": [
+            {
+              "purpose": "evidence_selection",
+              "reserved_tokens": 5075,
+              "output_limit": 1800,
+              "usage": {
+                "input_tokens": 642,
+                "output_tokens": 6,
+                "total_tokens": 648
+              },
+              "completed": true,
+              "latency_ms": 2021.4,
+              "served_model": "deepseek-flash",
+              "response_text": "{\"sources\":[1]}",
+              "selection_protocol": "candidate_source_ids"
+            },
+            {
+              "purpose": "answer_composition",
+              "reserved_tokens": 5042,
+              "output_limit": 1200,
+              "usage": {
+                "input_tokens": 764,
+                "output_tokens": 62,
+                "total_tokens": 826
+              },
+              "completed": true,
+              "latency_ms": 1392.9,
+              "served_model": "deepseek-flash",
+              "response_text": "{\"paragraphs\":[{\"text\":\"根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。\",\"sources\":[1]}]}"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "route",
+          "ms": 0.8,
+          "strategy": "FACTUAL",
+          "reason": "single_target"
+        },
+        {
+          "step": "input_guardrails",
+          "ms": 0.2
+        },
+        {
+          "step": "retrieval",
+          "ms": 28.4,
+          "candidates": 3,
+          "rerank": false
+        },
+        {
+          "step": "gate",
+          "ms": 0.6,
+          "passed": 1,
+          "of": 3,
+          "enabled": true
+        },
+        {
+          "step": "document_guardrails",
+          "ms": 1.2,
+          "quarantined": 0
+        },
+        {
+          "step": "coverage_check",
+          "ms": 0.4,
+          "companies": [
+            "科大讯飞"
+          ],
+          "periods": [
+            "2025"
+          ]
+        },
+        {
+          "step": "generation",
+          "ms": 2341.1,
+          "mode": "llm_extractive",
+          "sufficient": true
+        },
+        {
+          "step": "answer_composition",
+          "ms": 1394.4,
+          "status": "ready"
+        }
+      ],
+      "latency_ms": 3773.9,
+      "presentation": {
+        "status": "ready",
+        "text": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。 [1]",
+        "notice": "",
+        "latency_ms": 1394.4
+      },
+      "agent_runtime": {
+        "wall_ms": 3781.0,
+        "worker_reused": true
+      },
+      "workflow_ms": 3767.1,
+      "http_timing": {
+        "handler_ms": 3773.9,
+        "memory_load_ms": 0.0
+      }
+    }
+  },
+  {
+    "question": "2025年中国平安的董事长是谁",
+    "answer": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+    "status": "insufficient_evidence",
+    "mode": "refusal",
+    "strategy": "REFUSE",
+    "gate_reason": "no_supported_evidence",
+    "trace_id": "5d2ee384cbea",
+    "citations": [],
+    "reason": "当前语料与过滤条件下没有足够证据回答。请核对公司、报告期，或导入相关公开文档。",
+    "session_id": "07a8f77bca98",
+    "trace": {
+      "trace_id": "5d2ee384cbea",
+      "retrieval_strategy": "hybrid",
+      "fusion": "rrf",
+      "diversify": true,
+      "gate": true,
+      "memory": {
+        "turn": 1,
+        "inherited": {
+          "company": [],
+          "period": []
+        },
+        "pronoun": false,
+        "carried_intent": "",
+        "resolved_question": "2025年中国平安的董事长是谁",
+        "in_window": 0,
+        "compacted": 0,
+        "layers": [
+          "recent",
+          "summary",
+          "episodic"
+        ],
+        "session": {
+          "turns": 1,
+          "in_window": 1,
+          "compactions": 0,
+          "compacted_turns": 0,
+          "compacted_chars": 0,
+          "window_chars": 116,
+          "budget_chars": 1600,
+          "revision": 1,
+          "layers": {
+            "recent": 1,
+            "summary_chars": 0,
+            "episodic": 0
+          }
+        }
+      },
+      "route": {
+        "strategy": "FACTUAL",
+        "reason": "single_target",
+        "companies": [
+          "中国平安"
+        ],
+        "periods": [
+          "2025"
+        ],
+        "glossary": []
+      },
+      "strategy": "REFUSE",
+      "filters": {
+        "company": [
+          "中国平安"
+        ],
+        "period": [
+          "2025"
+        ]
+      },
+      "rerank": {
+        "enabled": false,
+        "reason": "no_candidates"
+      },
+      "retrieval_cache": {
+        "enabled": true,
+        "status": "miss"
+      },
+      "retrieved": [],
+      "passed_gate": 0,
+      "gate_reason": "no_supported_evidence",
+      "web": {
+        "provider": "cninfo_annual_report_title_search",
+        "requests": [],
+        "quarantined": [],
+        "errors": [],
+        "retrieved": [],
+        "llm_used": true
+      },
+      "agent": {
+        "web_tries": 1,
+        "model_events": [],
+        "budget": {
+          "retrievals": 2,
+          "max_retrievals": 2,
+          "reserved_tokens": 1000,
+          "max_tokens": 16384,
+          "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+          "actual_tokens": 197,
+          "elapsed_ms": 1875.0,
+          "max_seconds": 120.0,
+          "llm_calls": [
+            {
+              "purpose": "query_rewrite",
+              "reserved_tokens": 1000,
+              "output_limit": 128,
+              "usage": {
+                "input_tokens": 183,
+                "output_tokens": 14,
+                "total_tokens": 197
+              },
+              "completed": true,
+              "latency_ms": 555.7,
+              "served_model": "deepseek-flash",
+              "response_text": "{\"search_query\": \"中国平安 2025年年度报告\"}"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "route",
+          "ms": 0.7,
+          "strategy": "FACTUAL",
+          "reason": "single_target"
+        },
+        {
+          "step": "input_guardrails",
+          "ms": 0.2
+        },
+        {
+          "step": "retrieval",
+          "ms": 1.9,
+          "candidates": 0,
+          "rerank": false
+        },
+        {
+          "step": "gate",
+          "ms": 0.6,
+          "passed": 0,
+          "of": 0,
+          "enabled": true
+        },
+        {
+          "step": "document_guardrails",
+          "ms": 0.3,
+          "quarantined": 0
+        },
+        {
+          "step": "rewrite_query",
+          "ms": 556.8,
+          "query": "中国平安 2025年年度报告",
+          "web_tries": 1,
+          "fallback": false
+        },
+        {
+          "step": "web_search",
+          "ms": 1312.5,
+          "candidates": 0,
+          "web_tries": 1
+        },
+        {
+          "step": "gate",
+          "ms": 0.5,
+          "passed": 0,
+          "of": 0,
+          "enabled": true
+        },
+        {
+          "step": "document_guardrails",
+          "ms": 0.2,
+          "quarantined": 0
+        },
+        {
+          "step": "refused",
+          "ms": 0.2,
+          "status": "insufficient_evidence"
+        }
+      ],
+      "latency_ms": 1879.0,
+      "agent_runtime": {
+        "wall_ms": 1875.0,
+        "worker_reused": true
+      },
+      "workflow_ms": 1873.9,
+      "http_timing": {
+        "handler_ms": 1879.0,
+        "memory_load_ms": 0.0
+      }
+    }
+  },
+  {
+    "question": "科大讯飞的董事长是谁",
+    "answer": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+    "status": "answered",
+    "mode": "llm_narrative",
+    "strategy": "FACTUAL",
+    "gate_reason": "passed",
+    "trace_id": "cfd2b30e87c4",
+    "citations": [
+      {
+        "citation": 1,
+        "doc_id": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade:科大讯飞:2025",
+        "chunk_id": "95d7db1ae2c6b30b64989adc",
+        "company": "科大讯飞",
+        "period": "2025",
+        "doc_type": "年报",
+        "title": "2025年年度报告",
+        "section": "正文",
+        "page": 64,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+        "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\d9e07ad256adb5337b4ffc3e\\1225233581.PDF",
+        "start": 0,
+        "end": 390,
+        "excerpt": "科大讯飞股份有限公司 2025年年度报告全文\n64\n2、任职情况\n公司现任董事、高级管理人员专业背景、主要工作经历以及目前在公司的主要职责\n董事会成员\n刘庆峰先生，公司董事长，中国科学技术大学信号与信息处理专业博士，科大讯飞创始人，语音及语言信息处理国\n家工程研究中心主任，中国科学技术大学兼职教授、博导，十届、十一届、十二届、十三届、十四届全国人大代表，中\n国语音产业联盟理事长，中科院人工智能产学研创新联盟理事长。现同时担任讯飞医疗科技股份有限公司董事长、安徽\n言知科技有限公司执行董事、羚羊工业互联网股份有限公司董事长、北京红云融通技术有限公司董事、安徽元构生物科\n技有限公司董事。2018年入选“改革开放 40年百名杰出民营企业家”，2020年获“全国劳动模范”称号。\n陈洪涛先生，公司董事，硕士研究生学历，曾任中国移动通信集团有限公司技术部总经理、信网项目部总经理；中\n国移动通信集团浙江有限公司党委委员、董事、副总经理，甘肃有限公司董事、副总经理、党组成员等职务。现同时担\n任中国移动通信集团有限公司科技创新部总经理。\n吴晓如先生，公司总裁、董事，中国科学技术大学信息与通信工程博士，高级工程师。2010年获国务院政府特殊\n津贴，曾多次主持、参加国家 863重点项目和国家自然基金项目，取得了丰硕的科研成果。曾先后获得国家科技进步二\n等奖、信息产业重大技术发明奖等奖项。历任公司副总裁等职务，现同时担任武汉讯飞兴智科技有限公司执行董事、讯\n飞华中（武汉）有限公司执行董事。\n江涛先生，公司董事、董事会秘书、副总裁，中国科学技术大学软件工程硕士，新加坡管理大学商业管理博士。历\n任公司通信增值事业部总监等职务。现同时担任北京中科大讯飞信息科技有限公司执行董事，经理、天津讯飞信息科技\n有限公司执行董事，经理、科大讯飞（北京）有限公司执行董事，经理、北京讯飞启明科技有限公司执行董事、合肥飞\n尔智能科技有限公司董事、北京中外翻译咨询有限公司董事、北京讯飞极智科技有限公司执行董事、北京讯飞智影科技\n有限公司执行董事、北京讯飞京达来科技有限公司执行董事。\n聂小林先生，公司董事、副总裁，中国科学",
+        "dense_score": 0.7746321558952332,
+        "bm25_score": 17.141402888716655,
+        "coverage": 0.5,
+        "rerank_score": null,
+        "source_type": "report",
+        "fetched_at": "2026-12-03T05:24:06.445857+00:00"
+      }
+    ],
+    "reason": "引文通过逐字校验与充分性检查（已按上文补全主体：2025）",
+    "session_id": "e1561628dafd",
+    "trace": {
+      "trace_id": "cfd2b30e87c4",
+      "retrieval_strategy": "hybrid",
+      "fusion": "rrf",
+      "diversify": true,
+      "gate": true,
+      "memory": {
+        "turn": 8,
+        "inherited": {
+          "company": [],
+          "period": [
+            "2025"
+          ]
+        },
+        "pronoun": false,
+        "carried_intent": "",
+        "resolved_question": "2025年科大讯飞的董事长是谁",
+        "in_window": 4,
+        "compacted": 3,
+        "layers": [
+          "recent",
+          "summary",
+          "episodic"
+        ],
+        "session": {
+          "turns": 8,
+          "in_window": 4,
+          "compactions": 4,
+          "compacted_turns": 4,
+          "compacted_chars": 454,
+          "window_chars": 558,
+          "budget_chars": 1600,
+          "revision": 8,
+          "layers": {
+            "recent": 4,
+            "summary_chars": 584,
+            "episodic": 1
+          }
+        }
+      },
+      "route": {
+        "strategy": "FACTUAL",
+        "reason": "single_target",
+        "companies": [
+          "科大讯飞"
+        ],
+        "periods": [
+          "2025"
+        ],
+        "glossary": []
+      },
+      "strategy": "FACTUAL",
+      "filters": {
+        "company": [
+          "科大讯飞"
+        ],
+        "period": [
+          "2025"
+        ]
+      },
+      "rerank": {
+        "enabled": false,
+        "reason": "not_configured"
+      },
+      "retrieval_cache": {
+        "enabled": true,
+        "status": "hit"
+      },
+      "retrieved": [
+        {
+          "id": "95d7db1ae2c6b30b64989adc",
+          "dense": 0.7746,
+          "bm25": 17.1414,
+          "coverage": 0.5,
+          "fused_rank": 1,
+          "rerank_score": null
+        },
+        {
+          "id": "3102259412ea93af32e572ce",
+          "dense": 0.6439,
+          "bm25": 11.4045,
+          "coverage": 0.5,
+          "fused_rank": 2,
+          "rerank_score": null
+        },
+        {
+          "id": "bb4398553c80cd29fbcdb8e8",
+          "dense": 0.633,
+          "bm25": 10.3831,
+          "coverage": 0.5,
+          "fused_rank": 3,
+          "rerank_score": null
+        }
+      ],
+      "passed_gate": 1,
+      "sufficiency": {
+        "sufficient": true,
+        "coverage": 0.5,
+        "missing": [
+          "谁"
+        ],
+        "anchor_missing": false,
+        "identity_missing": false
+      },
+      "gate_reason": "passed",
+      "agent": {
+        "web_tries": 0,
+        "model_events": [
+          {
+            "purpose": "evidence_selection",
+            "validation_failed": false,
+            "fallback": false
+          }
+        ],
+        "budget": {
+          "retrievals": 1,
+          "max_retrievals": 2,
+          "reserved_tokens": 12644,
+          "max_tokens": 16384,
+          "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+          "actual_tokens": 2085,
+          "elapsed_ms": 2203.0,
+          "max_seconds": 120.0,
+          "llm_calls": [
+            {
+              "purpose": "evidence_selection",
+              "reserved_tokens": 7602,
+              "output_limit": 1800,
+              "usage": {
+                "input_tokens": 1253,
+                "output_tokens": 6,
+                "total_tokens": 1259
+              },
+              "completed": true,
+              "latency_ms": 1150.7,
+              "served_model": "deepseek-flash",
+              "response_text": "{\"sources\":[1]}",
+              "selection_protocol": "candidate_source_ids"
+            },
+            {
+              "purpose": "answer_composition",
+              "reserved_tokens": 5042,
+              "output_limit": 1200,
+              "usage": {
+                "input_tokens": 764,
+                "output_tokens": 62,
+                "total_tokens": 826
+              },
+              "completed": true,
+              "latency_ms": 1048.0,
+              "served_model": "deepseek-flash",
+              "response_text": "{\"paragraphs\":[{\"text\":\"根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。\",\"sources\":[1]}]}"
+            }
+          ]
+        }
+      },
+      "steps": [
+        {
+          "step": "route",
+          "ms": 0.9,
+          "strategy": "FACTUAL",
+          "reason": "single_target"
+        },
+        {
+          "step": "input_guardrails",
+          "ms": 0.2
+        },
+        {
+          "step": "retrieval",
+          "ms": 1.1,
+          "candidates": 3,
+          "rerank": false
+        },
+        {
+          "step": "gate",
+          "ms": 0.3,
+          "passed": 1,
+          "of": 3,
+          "enabled": true
+        },
+        {
+          "step": "document_guardrails",
+          "ms": 0.2,
+          "quarantined": 0
+        },
+        {
+          "step": "coverage_check",
+          "ms": 0.2,
+          "companies": [
+            "科大讯飞"
+          ],
+          "periods": [
+            "2025"
+          ]
+        },
+        {
+          "step": "generation",
+          "ms": 1151.5,
+          "mode": "llm_extractive",
+          "sufficient": true
+        },
+        {
+          "step": "answer_composition",
+          "ms": 1048.3,
+          "status": "ready"
+        }
+      ],
+      "latency_ms": 2214.5,
+      "presentation": {
+        "status": "ready",
+        "text": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人、中国科学技术大学信号与信息处理专业博士，并兼任讯飞医疗科技股份有限公司董事长等职务。 [1]",
+        "notice": "",
+        "latency_ms": 1048.3
+      },
+      "agent_runtime": {
+        "wall_ms": 2203.0,
+        "worker_reused": true
+      },
+      "workflow_ms": 2202.7,
+      "http_timing": {
+        "handler_ms": 2214.5,
+        "memory_load_ms": 4.0
+      }
+    }
+  }
+]

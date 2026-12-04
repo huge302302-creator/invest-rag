@@ -16,7 +16,7 @@ from invest_rag.guardrails.faithfulness import sufficiency, validate_selections
 class AgentState(WorkflowState, total=False):
     budget: RequestBudget
     web_tries: int
-    search_query: str
+    search_query: str | None
     model_events: list[dict]
 
 
@@ -67,7 +67,7 @@ class AgentWorkflow(RAGWorkflow):
                 state["trace"].set(gate_reason="budget_exceeded", budget_exceeded=str(exc))
                 return {"result": self.refused(state, "本次任务已达到预算上限，未继续检索或生成。", "budget_exceeded")}
             except Exception as exc:
-                state["trace"].set(gate_reason="tool_failure", tool_error=type(exc).__name__)
+                state["trace"].set(gate_reason="tool_failure", tool_error=type(exc).__name__, failure_step=method.__name__)
                 return {"result": self.refused(state, "本次工具调用失败，未生成缺少证据的回答。", "tool_failure")}
         return run
 
@@ -97,8 +97,13 @@ class AgentWorkflow(RAGWorkflow):
         # 第一次待定拒答在这里解除；主体过滤条件保持不变。
         state["result"] = None
         state["web_tries"] = 1
-        query = self.model.rewrite(state["question"], state["effective"], state["budget"])
-        state["trace"].step("rewrite_query", query=query, web_tries=1)
+        try:
+            query = self.model.rewrite(state["question"], state["effective"], state["budget"])
+            fallback = False
+        except ValueError:
+            # 丢弃无效模型输出；None 让来源工具逐个公司/年度构造原有的确定性检索词。
+            query, fallback = None, True
+        state["trace"].step("rewrite_query", query=query, web_tries=1, fallback=fallback)
         return {"result": None, "web_tries": 1, "search_query": query}
 
     def web_search(self, state):

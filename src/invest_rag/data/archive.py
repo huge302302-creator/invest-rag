@@ -8,9 +8,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from queue import Empty, LifoQueue
 
+from invest_rag.retrieval.financial import best_financial_row, intent
 from invest_rag.retrieval.lexical import STOP, tokens
 
 READ_CONNECTIONS = 4
+FINANCIAL_CANDIDATES = 96
 
 
 @dataclass
@@ -185,16 +187,36 @@ class ReportArchive:
             clauses.append("page=1")
         where = " AND ".join(clauses)
         total = db.execute("SELECT count(*) FROM pages WHERE " + where, parameters).fetchone()[0]
-        # FTS5 自带的 rank 排序直接截取分页，避免对全库命中页关联元数据和临时排序。
-        rows = db.execute("SELECT report_id,page,text FROM pages WHERE " + where +
-                          " AND rank MATCH 'bm25(0,0,0,1)' ORDER BY rank LIMIT ? OFFSET ?",
-                          [*parameters, limit, offset]).fetchall()
+        ranked_sql = ("SELECT report_id,page,text FROM pages WHERE " + where +
+                      " AND rank MATCH 'bm25(0,0,0,1)' ORDER BY rank LIMIT ? OFFSET ?")
+        requested = intent(question)
+        anchors = {}
+        if requested and (subjects or periods) and offset < FINANCIAL_CANDIDATES:
+            # 同一固定候选前缀用于所有分页；其后的结果保持 FTS 原序。
+            rows = db.execute(ranked_sql, [*parameters, max(FINANCIAL_CANDIDATES, offset + limit), 0]).fetchall()
+            prefix = rows[:FINANCIAL_CANDIDATES]
+            for row in prefix:
+                anchors[row["report_id"], row["page"]] = best_financial_row(row["text"], requested, question)
+            prefix.sort(key=lambda r: -anchors[r["report_id"], r["page"]][0])
+            if len(subjects) > 1 or len(periods) > 1:
+                first: dict[tuple[str, str], tuple[str, int]] = {}
+                for r in prefix:
+                    if anchors[r["report_id"], r["page"]][0]:
+                        meta = documents[r["report_id"]]
+                        key = (meta["company"] if len(subjects) > 1 else "", meta["period"] if len(periods) > 1 else "")
+                        first.setdefault(key, (r["report_id"], r["page"]))
+                leaders = set(first.values())
+                prefix.sort(key=lambda r: (r["report_id"], r["page"]) not in leaders)
+            rows = (prefix + rows[FINANCIAL_CANDIDATES:])[offset:offset + limit]
+        else:
+            rows = db.execute(ranked_sql, [*parameters, limit, offset]).fetchall()
         results = []
         for row in rows:
             content = row["text"]
             positions = [content.find(term) for term in terms if term in content]
             center = min(positions) if positions else 0
-            start = max(0, center - 100)
+            priority, row_position = anchors.get((row["report_id"], row["page"]), (0, 0))
+            start = max(0, (row_position if priority else center) - 100)
             metadata = documents[row["report_id"]]
             results.append({k: metadata[k] for k in ("company", "period", "title", "source_url", "fetched_at")})
             results[-1]["page"] = row["page"]

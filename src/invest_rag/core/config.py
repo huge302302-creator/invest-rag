@@ -13,8 +13,13 @@ class Settings:
     corpus_dir: Path = ROOT / "data/corpus"
     index_dir: Path = ROOT / "data/index"
     cache_dir: Path = ROOT / "data/embedding_cache"
+    archive_path: Path | None = None
+    chunk_method: str = "paragraph_chars"
     chunk_size: int = 500
     overlap: int = 100
+    hnsw_m: int = 32
+    hnsw_ef_construction: int = 200
+    hnsw_ef_search: int = 128
     top_k: int = 3
     recall_k: int = 20
     rrf_k: int = 60
@@ -31,6 +36,9 @@ class Settings:
     agent_max_tokens: int = 16384
     agent_max_seconds: float = 120
     agent_mode: str = "strict"
+    agent_workers: int = 2
+    agent_queue_capacity: int = 8
+    agent_queue_seconds: float = 5
     multi_max_tools: int = 8
     multi_warn_tools: int = 6
     multi_max_retrievals: int = 8
@@ -38,6 +46,11 @@ class Settings:
     multi_max_seconds: float = 240
 
     def __post_init__(self):
+        if not 1 <= self.agent_workers <= 8 or not 0 <= self.agent_queue_capacity <= 64 or not 0 < self.agent_queue_seconds <= 60:
+            raise ValueError("Agent进程数须为1至8，等待容量0至64，等待期限须在0至60秒之间")
+        if (not 2 <= self.hnsw_m <= 128 or not self.hnsw_m <= self.hnsw_ef_construction <= 4096
+                or not 1 <= self.hnsw_ef_search <= 4096):
+            raise ValueError("HNSW 参数须满足 2<=M<=128、M<=efConstruction<=4096、1<=efSearch<=4096")
         if not 1 <= self.agent_max_retrievals <= 16 or not 1 <= self.agent_max_tokens <= 200000:
             raise ValueError("Agent检索次数须为1至16，token预算须为1至200000")
         if not 0 < self.agent_max_seconds <= 600:
@@ -57,11 +70,8 @@ class Settings:
 
     @property
     def model(self) -> str:
-        configured = os.getenv("RAG_EMBEDDING_MODEL")
-        if configured:
-            return configured
-        local = Path("C:/research/Git-Hub/all-in-rag/models/bge-small-zh-v1.5")
-        return str(local) if (local / "model.safetensors").exists() else "BAAI/bge-small-zh-v1.5"
+        # 本机模型目录用 .env 的 RAG_EMBEDDING_MODEL 指定；不在源码写死机器绝对路径。
+        return os.getenv("RAG_EMBEDDING_MODEL", "").strip() or "BAAI/bge-small-zh-v1.5"
 
     @property
     def rerank_model(self) -> str:

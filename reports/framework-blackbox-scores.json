@@ -1,0 +1,292 @@
+{
+  "dataset_sha256": "8f115d76407a973759cea01873656e4b00f481735dcace28a76ddd9a18beb186",
+  "capture_sha256": "84a16f6410c914c15855bb8590b567248d63c5a4b43728b2852f6ae54a2f94d0",
+  "versions": {
+    "ragas": "0.4.4",
+    "langsmith": "0.16.6"
+  },
+  "judge": "deepseek-flash",
+  "langsmith_upload": false,
+  "langsmith": {
+    "F01": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 0,
+      "cited_all_facts": 1
+    },
+    "F02": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F03": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F04": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F05": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F06": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F07": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 1
+    },
+    "F08": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 0,
+      "search_top3_all_facts": 1,
+      "cited_all_facts": 0
+    },
+    "C01": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 0,
+      "cited_all_facts": 1
+    },
+    "C02": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1,
+      "answer_numbers": 1,
+      "search_top3_all_facts": 0,
+      "cited_all_facts": 1
+    },
+    "N01": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1
+    },
+    "N02": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1
+    },
+    "N03": {
+      "http_ok": 1,
+      "status_matches": 1,
+      "citation_integrity": 1
+    }
+  },
+  "ragas": {
+    "F01": {
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 0.6666666666666666
+      },
+      "answer_accuracy": {
+        "value": 1.0
+      }
+    },
+    "F02": {
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 1.0
+      }
+    },
+    "F03": {
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 1.0
+      },
+      "answer_accuracy": {
+        "value": 1.0
+      }
+    },
+    "F04": {
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 0.6666666666666666
+      }
+    },
+    "F05": {
+      "faithfulness": {
+        "value": 1.0
+      },
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 1.0
+      }
+    },
+    "F06": {
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 1.0
+      }
+    },
+    "F07": {
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "faithfulness": {
+        "value": 0.8
+      }
+    },
+    "F08": {
+      "search_context_recall": {
+        "value": 1.0
+      },
+      "answer_accuracy": {
+        "value": 0.25
+      },
+      "faithfulness": {
+        "value": 0.8571428571428571
+      }
+    },
+    "C01": {
+      "answer_accuracy": {
+        "value": 1.0
+      },
+      "search_context_recall": {
+        "value": 0.5
+      },
+      "faithfulness": {
+        "value": 1.0
+      }
+    },
+    "C02": {
+      "faithfulness": {
+        "value": 1.0
+      },
+      "answer_accuracy": {
+        "value": 0.75
+      },
+      "search_context_recall": {
+        "value": 0.5
+      }
+    }
+  },
+  "gates": {
+    "http_ok": {
+      "mean": 1,
+      "scored": 13,
+      "expected": 13,
+      "threshold": 1.0,
+      "pass": true
+    },
+    "status_matches": {
+      "mean": 1,
+      "scored": 13,
+      "expected": 13,
+      "threshold": 1.0,
+      "pass": true
+    },
+    "citation_integrity": {
+      "mean": 1,
+      "scored": 13,
+      "expected": 13,
+      "threshold": 1.0,
+      "pass": true
+    },
+    "answer_numbers": {
+      "mean": 0.9,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 1.0,
+      "pass": false
+    },
+    "search_top3_all_facts": {
+      "mean": 0.7,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 0.8,
+      "pass": false
+    },
+    "cited_all_facts": {
+      "mean": 0.9,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 1.0,
+      "pass": false
+    },
+    "summary_window": {
+      "mean": 0,
+      "scored": 1,
+      "expected": 1,
+      "threshold": 1.0,
+      "pass": false
+    },
+    "search_context_recall": {
+      "mean": 0.9,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 0.8,
+      "pass": true
+    },
+    "answer_accuracy": {
+      "mean": 0.9,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 0.9,
+      "pass": true
+    },
+    "faithfulness": {
+      "mean": 0.8990476190476191,
+      "scored": 10,
+      "expected": 10,
+      "threshold": 0.95,
+      "pass": false
+    }
+  },
+  "passed": false
+}

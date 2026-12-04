@@ -100,21 +100,22 @@ def test_conversation_block_enters_llm_payload(built, monkeypatch):
 
     session = Session()
     built.ask("甲公司2024年营业收入是多少", session=session)
-    captured = {}
+    captured = []
     payload = json.dumps({"evidence": [{"source": 1, "quote": "研发投入20亿元"}]}, ensure_ascii=False)
 
     def create(**kwargs):
-        captured.update(kwargs)
+        captured.append(kwargs)
         return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=payload))])
 
     monkeypatch.setenv("RAG_LLM_API_KEY", "k")
     monkeypatch.setenv("RAG_LLM_MODEL", "m")
     monkeypatch.setattr(openai, "OpenAI", lambda **kwargs: SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create))))
     result = built.ask("它的研发投入呢", session=session, enable_llm=True)
-    sent = json.loads(captured["messages"][1]["content"])
+    selection = next(call for call in captured if "conversation" in json.loads(call["messages"][1]["content"]))
+    sent = json.loads(selection["messages"][1]["content"])
     assert result.mode == "llm_extractive"
     assert "甲公司2024年营业收入是多少" in sent["conversation"] and sent["question"] == "甲公司2024年研发投入呢"
-    assert "对话历史" in captured["messages"][0]["content"]
+    assert "对话历史" in selection["messages"][0]["content"]
 
 
 def test_session_store_round_trip_limit_and_drop():

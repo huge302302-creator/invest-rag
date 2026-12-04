@@ -1,0 +1,36 @@
+{
+  "status": "agreement_computed",
+  "not_human_correctness": true,
+  "judge_model": "deepseek-flash",
+  "self_preference_risk": true,
+  "dimensions": {
+    "correctness": {
+      "n": 0,
+      "kappa": null,
+      "interpretation": "无法计算（样本不足或两方无变异）",
+      "na_dropped": 0,
+      "missing": 13
+    },
+    "grounding": {
+      "n": 0,
+      "kappa": null,
+      "interpretation": "无法计算（样本不足或两方无变异）",
+      "na_dropped": 0,
+      "missing": 13
+    },
+    "scope_units_period": {
+      "n": 0,
+      "kappa": null,
+      "interpretation": "无法计算（样本不足或两方无变异）",
+      "na_dropped": 0,
+      "missing": 13
+    },
+    "refusal": {
+      "n": 0,
+      "kappa": null,
+      "interpretation": "无法计算（样本不足或两方无变异）",
+      "na_dropped": 0,
+      "missing": 13
+    }
+  }
+}

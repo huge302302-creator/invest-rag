@@ -15,6 +15,7 @@ from invest_rag.guardrails.injection import input_injection_reason, scan_documen
 from invest_rag.guardrails.scope import policy_reason
 from invest_rag.observability.trace import Trace
 from invest_rag.retrieval.lexical import requested_row, table_labels
+from invest_rag.retrieval.personnel import identity_role
 from invest_rag.retrieval.router import Route, glossary_answer
 from invest_rag.retrieval.table_context import adjacent_table_title
 
@@ -96,6 +97,12 @@ class RAGWorkflow:
         if reason:
             trace.set(gate_reason="input_injection")
             return {"result": self.refused(state, reason, "injection_refusal")}
+        if identity_role(state["question"]):
+            effective = self.service.retriever.infer_filters(state["question"], state["filters"], require_all=True)
+            if not effective.get("period"):
+                trace.set(gate_reason="report_period_required")
+                return {"result": self.refused(state, "请指定要核对的报告年度，例如“科大讯飞2025年年报中的董事长是谁”。"
+                    "历史年报不能据此确认现任人员。", "insufficient_evidence")}
         trace.step("input_guardrails")
         return {}
 

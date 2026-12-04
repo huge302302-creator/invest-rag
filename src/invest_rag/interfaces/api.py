@@ -3,6 +3,7 @@ import logging
 import os
 import threading
 from contextlib import asynccontextmanager
+from dataclasses import replace
 from time import perf_counter
 from typing import Literal
 
@@ -11,8 +12,10 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from invest_rag.core.budget import RequestBudget
 from invest_rag.core.config import ROOT
 from invest_rag.data.archive import ReportArchive
+from invest_rag.generation.narrative import summarize
 from invest_rag.interfaces.cli import load_service
 from invest_rag.interfaces.schemas import AnswerResponse
 from invest_rag.memory.persistence import MemoryConflict, MemoryStoreError, make_session_store
@@ -25,7 +28,7 @@ async def lifespan(app):
     app.state.sessions = make_session_store()
     try:
         app.state.service = load_service()
-        app.state.lock = threading.Lock()
+        app.state.summary_slots = threading.BoundedSemaphore(2)
         app.state.archive = ReportArchive(ROOT / "data/report_archive/archive.sqlite")
         try:
             runner = app.state.service.agent_runner
@@ -131,7 +134,7 @@ def corpus(request: Request):
     }
     archive = request.app.state.archive.catalog()
     for document in archive["documents"]:
-        documents.setdefault(document["doc_id"], document)
+        documents[document["doc_id"]] = {**documents.get(document["doc_id"], {}), **document}
     all_documents = list(documents.values())
     return {
         "companies": sorted({d["company"] for d in all_documents}),
@@ -171,8 +174,7 @@ def ask(query: Query, request: Request):
     origin = request.headers.get("origin")
     if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
         raise HTTPException(status_code=403, detail="请从本地项目界面发起请求")
-    if not request.app.state.lock.acquire(blocking=False):
-        raise HTTPException(status_code=429, detail="正在处理另一条问题，请稍后再试")
+    # 检索/指标/缓存已改为线程安全或线程局部，问答入口不再串行化。
     try:
         filters = {
             k: v
@@ -199,11 +201,43 @@ def ask(query: Query, request: Request):
             "status": result.status, "handler_ms": handler_ms, "memory_load_ms": memory_load_ms,
             "agent_runtime": result.trace.get("agent_runtime"), "workflow_ms": result.trace["workflow_ms"],
             "gate_reason": result.trace.get("gate_reason"), "error_type": result.trace.get("tool_error"),
+            "failure_step": result.trace.get("failure_step"),
             "steps": [{"step": s["step"], "ms": s["ms"]} for s in result.trace.get("steps", [])],
             "llm_calls": [{k: call.get(k) for k in ["purpose", "latency_ms", "completed", "error_type"]}
                           for call in result.trace.get("agent", {}).get("budget", {}).get("llm_calls", [])]}))
-        return AnswerResponse.from_answer(result, session.id).model_dump()
+        payload = AnswerResponse.from_answer(result, session.id).model_dump()
+        if result.status == "capacity_exceeded":
+            return JSONResponse(status_code=429, content={**payload, "detail": "问答服务繁忙，请稍后重试。"},
+                                headers={"Retry-After": "1"})
+        return payload
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/api/search/summary")
+def search_summary(query: SearchQuery, request: Request):
+    origin = request.headers.get("origin")
+    if origin and origin != f"{request.url.scheme}://{request.headers.get('host')}":
+        raise HTTPException(status_code=403, detail="请从本地项目界面发起请求")
+    if not query.question.strip():
+        raise HTTPException(status_code=422, detail="请输入检索内容")
+    if os.getenv("RAG_ENABLE_LLM", "false").lower() != "true":
+        return {"status": "disabled", "text": "", "notice": "AI 整理尚未启用，仍可查看原文。"}
+    if not request.app.state.summary_slots.acquire(blocking=False):
+        return {"status": "busy", "text": "", "notice": "AI 整理繁忙，已保留搜索结果。"}
+    started = perf_counter()
+    try:
+        found = request.app.state.archive.search(query.question, query.company, query.period, min(query.limit, 5),
+                                                 query.offset)
+        if not found["results"]:
+            return {"status": "empty", "text": "", "notice": "未找到可整理的原文。"}
+        sources = [{**item, "citation": i} for i, item in enumerate(found["results"], query.offset + 1)]
+        settings = replace(request.app.state.service.settings.agent_profile(),
+                           agent_max_seconds=25, agent_max_tokens=18000)
+        result = summarize(query.question, sources, RequestBudget(settings))
+        logger.info("search_summary %s", json.dumps({"status": result["status"],
+            "latency_ms": round((perf_counter() - started) * 1000, 1), "sources": len(sources),
+            "error_type": result.get("error_type")}))
+        return result
     finally:
-        request.app.state.lock.release()
+        request.app.state.summary_slots.release()

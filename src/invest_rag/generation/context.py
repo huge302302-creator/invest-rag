@@ -3,7 +3,9 @@
 import re
 
 from invest_rag.guardrails.faithfulness import METRICS
+from invest_rag.retrieval.financial import best_financial_row, intent
 from invest_rag.retrieval.lexical import content_terms, normalize, requested_row, table_labels
+from invest_rag.retrieval.personnel import facts, identity_role
 
 
 def excerpt(question, hit, companies, limit=900):
@@ -12,6 +14,17 @@ def excerpt(question, hit, companies, limit=900):
     text = hit.chunk.parent_text or hit.chunk.text
     if len(text) <= limit:
         return text.strip()
+    role = identity_role(question)
+    positions = facts(text, role) if role else []
+    if positions:
+        start = max(0, min(positions[0].start() - 180, len(text) - limit))
+        return text[start:start + limit].strip()
+    requested = intent(question)
+    if requested:
+        priority, center = best_financial_row(text, requested, question)
+        if priority:
+            start = max(0, min(center - 180, len(text) - limit))
+            return text[start:start + limit].strip()
     terms = content_terms(question, companies)
     metrics = METRICS
     compact_query = re.sub(r"\s+", "", normalize(question))

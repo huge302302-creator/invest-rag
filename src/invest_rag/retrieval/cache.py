@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import threading
 from dataclasses import asdict
 from urllib.parse import urlsplit
 
@@ -53,13 +54,21 @@ class RedisRetrievalCache:
             raise ValueError("检索缓存TTL须为1至86400秒")
         import redis
 
+        self._tls = threading.local()
         self.client = client if client is not None else redis.Redis.from_url(
             url or "redis://127.0.0.1:6380/0", decode_responses=True,
             socket_connect_timeout=.5, socket_timeout=.5)
         self.ttl = ttl
-        self.status = "ready"
         self.memory_url = memory_url
         self.isolation_verified = memory_url is None
+
+    @property
+    def status(self):
+        return getattr(self._tls, "status", "ready")
+
+    @status.setter
+    def status(self, value):
+        self._tls.status = value
 
     def verify_isolation(self):
         import redis

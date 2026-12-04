@@ -1,0 +1,32 @@
+{
+  "backend": "openvino",
+  "version": "2026.5.0-23836-f36b4c17f38-releases/2026/5",
+  "device": "Intel(R) Arc(TM) 140V GPU (16GB) (iGPU)",
+  "sample_texts": 128,
+  "reference": "PyTorch float32 BGE; same CLS pooling and L2 normalization",
+  "runs": [
+    {
+      "batch": 16,
+      "seconds": 2.7,
+      "cosine_min": 0.9999990463256836
+    },
+    {
+      "batch": 32,
+      "seconds": 0.967,
+      "cosine_min": 0.9999990463256836
+    },
+    {
+      "batch": 64,
+      "seconds": 0.78,
+      "cosine_min": 0.9999990463256836
+    }
+  ],
+  "cross_report_precision_check": {
+    "pages": 128,
+    "reports": 97,
+    "minimum_cosine": 0.9999985694885254,
+    "mean_cosine": 0.9999991655349731,
+    "torch_seconds": 7.109613200009335,
+    "openvino_seconds": 1.2139680000109365
+  }
+}

@@ -1,5 +1,6 @@
 """固定规则的联网检索工具，全文先隔离再分块，S3不进行重试或LLM改写。"""
 
+import threading
 from itertools import product
 
 from invest_rag.core.models import Chunk
@@ -13,8 +14,16 @@ from invest_rag.retrieval.service import Retriever
 class WebSearchRetriever:
     def __init__(self, source, encoder, settings):
         self.source, self.encoder, self.settings = source, encoder, settings
-        self.last_trace = {}
+        self._tls = threading.local()
         self.indexes = {}
+
+    @property
+    def last_trace(self):
+        return getattr(self._tls, "trace", {})
+
+    @last_trace.setter
+    def last_trace(self, value):
+        self._tls.trace = value
 
     def retrieve(self, question, filters, search_query=None, *, strategy="hybrid", fusion="rrf", diversify=True):
         self.last_trace = {"provider": "cninfo_annual_report_title_search", "requests": [], "quarantined": [],
@@ -56,7 +65,8 @@ class WebSearchRetriever:
                         if not chunks:
                             continue
                         vectors = self.encoder.encode([embedding_text(c) for c in chunks])
-                        self.indexes[key] = Retriever(IndexStore(chunks, vectors, {}), self.encoder, self.settings)
+                        self.indexes[key] = Retriever(IndexStore(chunks, vectors,
+                            {"index": IndexStore.index_config(self.settings)}), self.encoder, self.settings)
                     candidates, _ = self.indexes[key].search(question, {"company": company, "period": period},
                                                             strategy, fusion, diversify)
                     hits.extend(candidates)

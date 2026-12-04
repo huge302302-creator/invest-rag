@@ -1,5 +1,6 @@
 const $ = id => document.getElementById(id);
 let corpus, sessionId = null, viewRevision = 0, mode = 'search', lastSearch = null;
+let overviewController = null;
 try { sessionId = localStorage.getItem('investrag:session'); } catch {}
 function rememberSession(value) {
   sessionId = value || null;
@@ -14,7 +15,10 @@ function sourceLink(c) {
   const a = textEl('a', c.page ? '查看原文 · 第 ' + c.page + ' 页' : '查看公开原文');
   a.href = safeLink(c.source_url, c.page); a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
 }
-function resetResults() { ['results', 'searchResults', 'library'].forEach(id => { $(id).hidden = true; }); $('principles').hidden = false; }
+function resetResults() { overviewController?.abort(); ['results', 'searchResults', 'library', 'searchOverview'].forEach(id => { $(id).hidden = true; }); $('principles').hidden = false; }
+function renderNarrative(target, text) {
+  target.replaceChildren(...text.split(/\n\s*\n/).filter(Boolean).map(paragraph => textEl('p', paragraph)));
+}
 function selectMode(value) {
   mode = value; ++viewRevision; resetResults(); status(''); refreshFilters();
   ['search', 'answer'].forEach(name => { $(name + 'Mode').classList.toggle('selected', name === mode); $(name + 'Mode').setAttribute('aria-pressed', String(name === mode)); });
@@ -81,14 +85,18 @@ async function initialize() {
 }
 function renderSource(c) {
   const row = textEl('div', '', 'source-item');
-  row.append(textEl('div', '[' + c.citation + '] ' + c.company + ' · ' + c.period, 'source-top'), textEl('h3', c.title), textEl('p', (c.excerpt || '').replace(/^#+\s/gm, '')), sourceLink(c));
+  const evidence = textEl('details', '', 'evidence');
+  evidence.append(textEl('summary', '展开原文摘录'), textEl('p', (c.excerpt || '').replace(/^#+\s/gm, '')));
+  row.append(textEl('div', '[' + c.citation + '] ' + c.company + ' · ' + c.period, 'source-top'), textEl('h3', c.title), evidence, sourceLink(c));
   return row;
 }
 function renderSearch(data, append) {
-  const items = data.results.map(c => {
+  const items = data.results.map((c, index) => {
     const row = textEl('article', '', 'search-card'), meta = textEl('div', '', 'search-meta');
-    meta.append(textEl('span', c.company, 'company-pill'), textEl('span', c.period + ' 年报'), textEl('span', 'PDF 第 ' + c.page + ' 页'));
-    row.append(meta, textEl('h3', c.title), textEl('p', c.excerpt), sourceLink(c));
+    meta.append(textEl('span', '[' + ((append ? lastSearch.offset - data.results.length : 0) + index + 1) + '] ' + c.company, 'company-pill'), textEl('span', c.period + ' 年报'), textEl('span', 'PDF 第 ' + c.page + ' 页'));
+    const evidence = textEl('details', '', 'evidence');
+    evidence.append(textEl('summary', '查看匹配的原文'), textEl('p', c.excerpt));
+    row.append(meta, textEl('h3', c.title), evidence, sourceLink(c));
     return row;
   });
   if (append) $('searchItems').append(...items); else $('searchItems').replaceChildren(...items);
@@ -108,6 +116,24 @@ async function requestSearch(payload, append, revision) {
   if (!data.available) throw Error('全文索引尚未建立，请先完成财报采集');
   lastSearch = {...payload, offset: payload.offset + data.results.length};
   renderSearch(data, append); status('');
+  if (!append && data.results.length) void requestOverview(payload, revision);
+}
+async function requestOverview(payload, revision) {
+  overviewController?.abort();
+  const controller = new AbortController(); overviewController = controller;
+  $('searchOverview').hidden = false; $('overviewTag').textContent = '正在整理';
+  renderNarrative($('overviewText'), '正在阅读匹配页面，整理与你的问题有关的要点…');
+  try {
+    const r = await fetch('/api/search/summary', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), signal: controller.signal});
+    const data = await r.json(); if (revision !== viewRevision) return;
+    if (!r.ok) throw Error('AI 整理暂不可用');
+    $('overviewTag').textContent = data.status === 'ready' ? '附原文引用' : '原文已保留';
+    renderNarrative($('overviewText'), data.text || data.notice || 'AI 整理暂不可用，可查看下方原文。');
+  } catch (err) {
+    if (controller.signal.aborted || revision !== viewRevision) return;
+    $('overviewTag').textContent = '原文已保留';
+    renderNarrative($('overviewText'), 'AI 整理暂未完成，可继续查看下方搜索结果。');
+  }
 }
 $('queryForm').addEventListener('submit', async e => {
   e.preventDefault(); const question = $('question').value.trim(); if (!question || $('submit').disabled) return;
@@ -122,11 +148,11 @@ $('queryForm').addEventListener('submit', async e => {
       const data = await r.json(); if (revision !== viewRevision) { void loadSessions(); return; }
       if (!r.ok) throw Error(typeof data.detail === 'string' ? data.detail : '请求参数无效');
       if (data.session_id) { rememberSession(data.session_id); void loadSessions(); }
-      $('results').hidden = false; $('principles').hidden = true; $('answer').textContent = data.answer; $('trace').textContent = JSON.stringify(data.trace, null, 2);
-      $('answerTag').textContent = data.status === 'answered' ? '原文证据已核验' : '证据不足 / 范围限制';
+      $('results').hidden = false; $('principles').hidden = true; renderNarrative($('answer'), data.answer); $('trace').textContent = JSON.stringify(data.trace, null, 2);
+      $('answerTag').textContent = data.status === 'answered' ? (data.mode === 'llm_narrative' ? 'AI 整理 · 附原文引用' : '原文证据已核验') : '证据不足 / 范围限制';
       $('traceSummary').textContent = data.trace.latency_ms + ' ms · ' + data.citations.length + ' 条来源';
       $('sourceCount').textContent = data.citations.length; $('sources').replaceChildren(...data.citations.map(renderSource));
-      status(data.reason);
+      status(data.trace.presentation?.notice || data.reason);
     }
   } catch (err) { if (revision === viewRevision) status('本次查询未完成，' + err.message, true); }
   finally { $('submit').disabled = false; $('submit').textContent = mode === 'search' ? '搜索财报' : '检索并回答'; }

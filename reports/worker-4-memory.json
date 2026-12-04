@@ -1,0 +1,31 @@
+{
+  "workers": 4,
+  "free_physical_mb": 5600.0,
+  "processes": [
+    {
+      "pid": 35064,
+      "rss_mb": 1488.0,
+      "private_mb": 2615.0
+    },
+    {
+      "pid": 7612,
+      "rss_mb": 1475.0,
+      "private_mb": 2600.0
+    },
+    {
+      "pid": 27396,
+      "rss_mb": 1475.0,
+      "private_mb": 2602.0
+    },
+    {
+      "pid": 11404,
+      "rss_mb": 1473.0,
+      "private_mb": 2600.0
+    },
+    {
+      "pid": 7560,
+      "rss_mb": 1475.0,
+      "private_mb": 2602.0
+    }
+  ]
+}

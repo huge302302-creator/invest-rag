@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-03T08:21:41.272202+00:00",
+  "k": 10,
+  "index": {
+    "type": "hnsw",
+    "metric": "inner_product",
+    "m": 32,
+    "ef_construction": 200,
+    "ef_search": 128
+  },
+  "actual_corpus": {
+    "kind": "actual BGE financial queries, vector-neighbor recall only",
+    "indexed_chunks": 98,
+    "queries": 48,
+    "recall_at_k": 1.0,
+    "minimum_recall_at_k": 1.0,
+    "scope_errors": []
+  },
+  "synthetic": {
+    "kind": "synthetic normalized random vectors; excludes embeddings, HTTP, BM25 and LLM",
+    "vectors": 10000,
+    "queries": 200,
+    "dimension": 128,
+    "recall_at_k": 0.9720000000000002,
+    "minimum_recall_at_k": 0.8,
+    "flat": {
+      "p50_ms": 0.7801,
+      "p95_ms": 1.3699
+    },
+    "hnsw": {
+      "p50_ms": 0.5028,
+      "p95_ms": 0.7916
+    },
+    "hnsw_build_seconds": 2.182,
+    "flat_index_bytes": 5120045,
+    "hnsw_index_bytes": 7837858
+  },
+  "limitations": "Neighbor recall against exact search, not answer accuracy or LLM throughput; local CPU."
+}

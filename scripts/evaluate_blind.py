@@ -72,6 +72,7 @@ def main():
     protocol = parser.add_mutually_exclusive_group(required=True)
     protocol.add_argument("--independent", action="store_true", help="独立人工出题，由操作者确认")
     protocol.add_argument("--external-manifest", type=Path, help="公开外部题集及独立评测索引来源清单")
+    parser.add_argument("--rebuild-index", action="store_true", help="用当前模型从已冻结的外部语料重建评测索引")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/blind_v1.json")
     args = parser.parse_args()
     cases, digest = read_dataset(args.dataset)
@@ -81,6 +82,18 @@ def main():
             parser.error("该输出已包含盲测记录，请使用新的 --output，保留首次结果")
     manifest = json.loads(args.external_manifest.read_text(encoding="utf-8")) if args.external_manifest else None
     settings = external_settings(manifest, cases, digest) if manifest else Settings()
+    if args.rebuild_index:
+        if not manifest or settings.index_dir.resolve() == Settings().index_dir.resolve():
+            parser.error("重建仅适用于外部题集的独立索引")
+        from invest_rag.indexing.embeddings import BGEEncoder
+        from invest_rag.indexing.store import IndexStore
+
+        encoder = BGEEncoder(settings.model, settings.cache_dir)
+        store = IndexStore.build(settings, encoder, persist=False)
+        if store.manifest["corpus_fingerprint"] != manifest["corpus_fingerprint"]:
+            parser.error("重建语料与冻结来源指纹不一致")
+        store.save(settings.index_dir)
+        del store, encoder
     service = load_service(settings)
     if manifest and service.store.manifest["corpus_fingerprint"] != manifest["corpus_fingerprint"]:
         parser.error("评测索引与冻结来源清单不一致")

@@ -1,0 +1,2344 @@
+{
+  "label": "baseline",
+  "rounds": 2,
+  "sample_count": 6,
+  "correct": 6,
+  "median_ms": 1857.8,
+  "mean_ms": 1775.7166666666667,
+  "requests": [
+    {
+      "case": "revenue",
+      "warmup": true,
+      "correct": true,
+      "http_ms": 1713.7,
+      "handler_ms": 1705.1,
+      "llm_calls": 2,
+      "response": {
+        "question": "贵州茅台2024年营业收入是多少？",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "0a3efa4596fa",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.6713975071907043,
+            "bm25_score": 10.106858540457377,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "4b35d5782aa2",
+        "trace": {
+          "trace_id": "0a3efa4596fa",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "贵州茅台2024年营业收入是多少？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 132,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "miss"
+          },
+          "retrieved": [
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6714,
+              "bm25": 10.1069,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "b55b50f22d1c7549b3d7768f",
+              "dense": 0.6523,
+              "bm25": 10.4228,
+              "coverage": 1.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 7902,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1546,
+              "elapsed_ms": 1687.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 3961,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 692,
+                    "output_tokens": 6,
+                    "total_tokens": 698
+                  },
+                  "completed": true,
+                  "latency_ms": 829.7,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3941,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 805,
+                    "output_tokens": 43,
+                    "total_tokens": 848
+                  },
+                  "completed": true,
+                  "latency_ms": 834.5,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 24.9,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 1,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.5,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 831.9,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 835.2,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1705.1,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]",
+            "notice": "",
+            "latency_ms": 835.2
+          },
+          "agent_runtime": {
+            "wall_ms": 1703.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1694.6,
+          "http_timing": {
+            "handler_ms": 1705.1,
+            "memory_load_ms": 0.1
+          }
+        }
+      }
+    },
+    {
+      "case": "chairman",
+      "warmup": true,
+      "correct": true,
+      "http_ms": 1633.2,
+      "handler_ms": 1629.4,
+      "llm_calls": 2,
+      "response": {
+        "question": "科大讯飞2025年的董事长是谁？",
+        "answer": "科大讯飞2025年年度报告显示，公司董事长为刘庆峰。报告在“董事会成员”任职情况中将其列为公司董事长，并介绍其为科大讯飞创始人。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "e9b52aa0e53d",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade:科大讯飞:2025",
+            "chunk_id": "95d7db1ae2c6b30b64989adc",
+            "company": "科大讯飞",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "2025年年度报告",
+            "section": "正文",
+            "page": 64,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\d9e07ad256adb5337b4ffc3e\\1225233581.PDF",
+            "start": 0,
+            "end": 390,
+            "excerpt": "科大讯飞股份有限公司 2025年年度报告全文\n64\n2、任职情况\n公司现任董事、高级管理人员专业背景、主要工作经历以及目前在公司的主要职责\n董事会成员\n刘庆峰先生，公司董事长，中国科学技术大学信号与信息处理专业博士，科大讯飞创始人，语音及语言信息处理国\n家工程研究中心主任，中国科学技术大学兼职教授、博导，十届、十一届、十二届、十三届、十四届全国人大代表，中\n国语音产业联盟理事长，中科院人工智能产学研创新联盟理事长。现同时担任讯飞医疗科技股份有限公司董事长、安徽\n言知科技有限公司执行董事、羚羊工业互联网股份有限公司董事长、北京红云融通技术有限公司董事、安徽元构生物科\n技有限公司董事。2018年入选“改革开放 40年百名杰出民营企业家”，2020年获“全国劳动模范”称号。\n陈洪涛先生，公司董事，硕士研究生学历，曾任中国移动通信集团有限公司技术部总经理、信网项目部总经理；中\n国移动通信集团浙江有限公司党委委员、董事、副总经理，甘肃有限公司董事、副总经理、党组成员等职务。现同时担\n任中国移动通信集团有限公司科技创新部总经理。\n吴晓如先生，公司总裁、董事，中国科学技术大学信息与通信工程博士，高级工程师。2010年获国务院政府特殊\n津贴，曾多次主持、参加国家 863重点项目和国家自然基金项目，取得了丰硕的科研成果。曾先后获得国家科技进步二\n等奖、信息产业重大技术发明奖等奖项。历任公司副总裁等职务，现同时担任武汉讯飞兴智科技有限公司执行董事、讯\n飞华中（武汉）有限公司执行董事。\n江涛先生，公司董事、董事会秘书、副总裁，中国科学技术大学软件工程硕士，新加坡管理大学商业管理博士。历\n任公司通信增值事业部总监等职务。现同时担任北京中科大讯飞信息科技有限公司执行董事，经理、天津讯飞信息科技\n有限公司执行董事，经理、科大讯飞（北京）有限公司执行董事，经理、北京讯飞启明科技有限公司执行董事、合肥飞\n尔智能科技有限公司董事、北京中外翻译咨询有限公司董事、北京讯飞极智科技有限公司执行董事、北京讯飞智影科技\n有限公司执行董事、北京讯飞京达来科技有限公司执行董事。\n聂小林先生，公司董事、副总裁，中国科学",
+            "dense_score": 0.754707932472229,
+            "bm25_score": 17.141402888716655,
+            "coverage": 0.5,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:24:06.445857+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "bdb8b6fdc527",
+        "trace": {
+          "trace_id": "e9b52aa0e53d",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "科大讯飞2025年的董事长是谁？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 146,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "科大讯飞"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "科大讯飞"
+            ],
+            "period": [
+              "2025"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "miss"
+          },
+          "retrieved": [
+            {
+              "id": "95d7db1ae2c6b30b64989adc",
+              "dense": 0.7547,
+              "bm25": 17.1414,
+              "coverage": 0.5,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3102259412ea93af32e572ce",
+              "dense": 0.6314,
+              "bm25": 11.4045,
+              "coverage": 0.5,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "bb4398553c80cd29fbcdb8e8",
+              "dense": 0.6207,
+              "bm25": 10.3831,
+              "coverage": 0.5,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 0.5,
+            "missing": [
+              "谁"
+            ],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 10123,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1468,
+              "elapsed_ms": 1625.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5078,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 643,
+                    "output_tokens": 6,
+                    "total_tokens": 649
+                  },
+                  "completed": true,
+                  "latency_ms": 599.4,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 5045,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 765,
+                    "output_tokens": 54,
+                    "total_tokens": 819
+                  },
+                  "completed": true,
+                  "latency_ms": 632.7,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"科大讯飞2025年年度报告显示，公司董事长为刘庆峰。报告在“董事会成员”任职情况中将其列为公司董事长，并介绍其为科大讯飞创始人。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 382.2,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "科大讯飞"
+              ],
+              "periods": [
+                "2025"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 600.6,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 633.2,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1629.4,
+          "presentation": {
+            "status": "ready",
+            "text": "科大讯飞2025年年度报告显示，公司董事长为刘庆峰。报告在“董事会成员”任职情况中将其列为公司董事长，并介绍其为科大讯飞创始人。 [1]",
+            "notice": "",
+            "latency_ms": 633.2
+          },
+          "agent_runtime": {
+            "wall_ms": 1625.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1618.4,
+          "http_timing": {
+            "handler_ms": 1629.4,
+            "memory_load_ms": 0.1
+          }
+        }
+      }
+    },
+    {
+      "case": "comparison",
+      "warmup": true,
+      "correct": true,
+      "http_ms": 1976.0,
+      "handler_ms": 1972.8,
+      "llm_calls": 2,
+      "response": {
+        "question": "对比贵州茅台2024年和2023年的营业收入",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "COMPARE",
+        "gate_reason": "passed",
+        "trace_id": "6fa41a1e158e",
+        "citations": [
+          {
+            "citation": 2,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.668608546257019,
+            "bm25_score": 13.78094023355084,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "c6dddddea29d",
+        "trace": {
+          "trace_id": "6fa41a1e158e",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "对比贵州茅台2024年和2023年的营业收入",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 166,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "COMPARE",
+            "reason": "compare:1c×2p",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023",
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "COMPARE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2023",
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "miss"
+          },
+          "retrieved": [
+            {
+              "id": "786832674c7adfce6cecc43e",
+              "dense": 0.6481,
+              "bm25": 9.4852,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6686,
+              "bm25": 13.7809,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 2,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 9368,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 2123,
+              "elapsed_ms": 1968.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5420,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 1244,
+                    "output_tokens": 6,
+                    "total_tokens": 1250
+                  },
+                  "completed": true,
+                  "latency_ms": 722.1,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[2]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3948,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 807,
+                    "output_tokens": 66,
+                    "total_tokens": 873
+                  },
+                  "completed": true,
+                  "latency_ms": 1175.7,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。\",\"sources\":[2]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.1,
+              "strategy": "COMPARE",
+              "reason": "compare:1c×2p"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 57.8,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 2,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023",
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 727.4,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1177.1,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1972.8,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]",
+            "notice": "",
+            "latency_ms": 1177.1
+          },
+          "agent_runtime": {
+            "wall_ms": 1968.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1965.0,
+          "http_timing": {
+            "handler_ms": 1972.8,
+            "memory_load_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "revenue",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1889.1,
+      "handler_ms": 1885.7,
+      "llm_calls": 2,
+      "response": {
+        "question": "贵州茅台2024年营业收入是多少？",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "21074f8e6069",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.6713975071907043,
+            "bm25_score": 10.106858540457377,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "28e5526f50a5",
+        "trace": {
+          "trace_id": "21074f8e6069",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "贵州茅台2024年营业收入是多少？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 132,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6714,
+              "bm25": 10.1069,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "b55b50f22d1c7549b3d7768f",
+              "dense": 0.6523,
+              "bm25": 10.4228,
+              "coverage": 1.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 7902,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1546,
+              "elapsed_ms": 1875.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 3961,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 692,
+                    "output_tokens": 6,
+                    "total_tokens": 698
+                  },
+                  "completed": true,
+                  "latency_ms": 686.2,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3941,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 805,
+                    "output_tokens": 43,
+                    "total_tokens": 848
+                  },
+                  "completed": true,
+                  "latency_ms": 1180.3,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.6,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.8,
+              "passed": 1,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.5,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 688.2,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1181.6,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1885.7,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]",
+            "notice": "",
+            "latency_ms": 1181.6
+          },
+          "agent_runtime": {
+            "wall_ms": 1875.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1874.3,
+          "http_timing": {
+            "handler_ms": 1885.7,
+            "memory_load_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "chairman",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1596.5,
+      "handler_ms": 1592.3,
+      "llm_calls": 2,
+      "response": {
+        "question": "科大讯飞2025年的董事长是谁？",
+        "answer": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，并同时担任讯飞医疗科技股份有限公司董事长等职务。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "925543c06c4d",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade:科大讯飞:2025",
+            "chunk_id": "95d7db1ae2c6b30b64989adc",
+            "company": "科大讯飞",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "2025年年度报告",
+            "section": "正文",
+            "page": 64,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\d9e07ad256adb5337b4ffc3e\\1225233581.PDF",
+            "start": 0,
+            "end": 390,
+            "excerpt": "科大讯飞股份有限公司 2025年年度报告全文\n64\n2、任职情况\n公司现任董事、高级管理人员专业背景、主要工作经历以及目前在公司的主要职责\n董事会成员\n刘庆峰先生，公司董事长，中国科学技术大学信号与信息处理专业博士，科大讯飞创始人，语音及语言信息处理国\n家工程研究中心主任，中国科学技术大学兼职教授、博导，十届、十一届、十二届、十三届、十四届全国人大代表，中\n国语音产业联盟理事长，中科院人工智能产学研创新联盟理事长。现同时担任讯飞医疗科技股份有限公司董事长、安徽\n言知科技有限公司执行董事、羚羊工业互联网股份有限公司董事长、北京红云融通技术有限公司董事、安徽元构生物科\n技有限公司董事。2018年入选“改革开放 40年百名杰出民营企业家”，2020年获“全国劳动模范”称号。\n陈洪涛先生，公司董事，硕士研究生学历，曾任中国移动通信集团有限公司技术部总经理、信网项目部总经理；中\n国移动通信集团浙江有限公司党委委员、董事、副总经理，甘肃有限公司董事、副总经理、党组成员等职务。现同时担\n任中国移动通信集团有限公司科技创新部总经理。\n吴晓如先生，公司总裁、董事，中国科学技术大学信息与通信工程博士，高级工程师。2010年获国务院政府特殊\n津贴，曾多次主持、参加国家 863重点项目和国家自然基金项目，取得了丰硕的科研成果。曾先后获得国家科技进步二\n等奖、信息产业重大技术发明奖等奖项。历任公司副总裁等职务，现同时担任武汉讯飞兴智科技有限公司执行董事、讯\n飞华中（武汉）有限公司执行董事。\n江涛先生，公司董事、董事会秘书、副总裁，中国科学技术大学软件工程硕士，新加坡管理大学商业管理博士。历\n任公司通信增值事业部总监等职务。现同时担任北京中科大讯飞信息科技有限公司执行董事，经理、天津讯飞信息科技\n有限公司执行董事，经理、科大讯飞（北京）有限公司执行董事，经理、北京讯飞启明科技有限公司执行董事、合肥飞\n尔智能科技有限公司董事、北京中外翻译咨询有限公司董事、北京讯飞极智科技有限公司执行董事、北京讯飞智影科技\n有限公司执行董事、北京讯飞京达来科技有限公司执行董事。\n聂小林先生，公司董事、副总裁，中国科学",
+            "dense_score": 0.754707932472229,
+            "bm25_score": 17.141402888716655,
+            "coverage": 0.5,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:24:06.445857+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "245045db7efa",
+        "trace": {
+          "trace_id": "925543c06c4d",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "科大讯飞2025年的董事长是谁？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 148,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "科大讯飞"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "科大讯飞"
+            ],
+            "period": [
+              "2025"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "95d7db1ae2c6b30b64989adc",
+              "dense": 0.7547,
+              "bm25": 17.1414,
+              "coverage": 0.5,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3102259412ea93af32e572ce",
+              "dense": 0.6314,
+              "bm25": 11.4045,
+              "coverage": 0.5,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "bb4398553c80cd29fbcdb8e8",
+              "dense": 0.6207,
+              "bm25": 10.3831,
+              "coverage": 0.5,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 0.5,
+            "missing": [
+              "谁"
+            ],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 10123,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1467,
+              "elapsed_ms": 1594.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5078,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 643,
+                    "output_tokens": 6,
+                    "total_tokens": 649
+                  },
+                  "completed": true,
+                  "latency_ms": 782.2,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 5045,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 765,
+                    "output_tokens": 53,
+                    "total_tokens": 818
+                  },
+                  "completed": true,
+                  "latency_ms": 794.8,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，并同时担任讯飞医疗科技股份有限公司董事长等职务。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 0.8,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.3,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "科大讯飞"
+              ],
+              "periods": [
+                "2025"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 783.4,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 795.3,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1592.3,
+          "presentation": {
+            "status": "ready",
+            "text": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，并同时担任讯飞医疗科技股份有限公司董事长等职务。 [1]",
+            "notice": "",
+            "latency_ms": 795.2
+          },
+          "agent_runtime": {
+            "wall_ms": 1594.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1582.1999999999998,
+          "http_timing": {
+            "handler_ms": 1592.3,
+            "memory_load_ms": 0.1
+          }
+        }
+      }
+    },
+    {
+      "case": "comparison",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1534.9,
+      "handler_ms": 1531.3,
+      "llm_calls": 2,
+      "response": {
+        "question": "对比贵州茅台2024年和2023年的营业收入",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "COMPARE",
+        "gate_reason": "passed",
+        "trace_id": "db727e6694ad",
+        "citations": [
+          {
+            "citation": 2,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.668608546257019,
+            "bm25_score": 13.78094023355084,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "1a4d3d22a8d3",
+        "trace": {
+          "trace_id": "db727e6694ad",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "对比贵州茅台2024年和2023年的营业收入",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 166,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "COMPARE",
+            "reason": "compare:1c×2p",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023",
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "COMPARE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2023",
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "786832674c7adfce6cecc43e",
+              "dense": 0.6481,
+              "bm25": 9.4852,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6686,
+              "bm25": 13.7809,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 2,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 9368,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 2123,
+              "elapsed_ms": 1516.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5420,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 1244,
+                    "output_tokens": 6,
+                    "total_tokens": 1250
+                  },
+                  "completed": true,
+                  "latency_ms": 466.8,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[2]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3948,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 807,
+                    "output_tokens": 66,
+                    "total_tokens": 873
+                  },
+                  "completed": true,
+                  "latency_ms": 1043.9,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。\",\"sources\":[2]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.1,
+              "strategy": "COMPARE",
+              "reason": "compare:1c×2p"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 2.5,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 2,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023",
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 470.7,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1044.9,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1531.3,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]",
+            "notice": "",
+            "latency_ms": 1044.8
+          },
+          "agent_runtime": {
+            "wall_ms": 1516.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1520.7,
+          "http_timing": {
+            "handler_ms": 1531.3,
+            "memory_load_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "revenue",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1865.2,
+      "handler_ms": 1861.8,
+      "llm_calls": 2,
+      "response": {
+        "question": "贵州茅台2024年营业收入是多少？",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "bde9fbc5bfaa",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.6713975071907043,
+            "bm25_score": 10.106858540457377,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "91325779e090",
+        "trace": {
+          "trace_id": "bde9fbc5bfaa",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "贵州茅台2024年营业收入是多少？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 132,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6714,
+              "bm25": 10.1069,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "b55b50f22d1c7549b3d7768f",
+              "dense": 0.6523,
+              "bm25": 10.4228,
+              "coverage": 1.0,
+              "fused_rank": 2,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 7902,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1546,
+              "elapsed_ms": 1843.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 3961,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 692,
+                    "output_tokens": 6,
+                    "total_tokens": 698
+                  },
+                  "completed": true,
+                  "latency_ms": 816.6,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3941,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 805,
+                    "output_tokens": 43,
+                    "total_tokens": 848
+                  },
+                  "completed": true,
+                  "latency_ms": 1027.1,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.0,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.2
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.5,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.3,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 818.4,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1028.3,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1861.8,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，币种为人民币，口径为合并报表。 [1]",
+            "notice": "",
+            "latency_ms": 1028.3
+          },
+          "agent_runtime": {
+            "wall_ms": 1843.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1850.6999999999998,
+          "http_timing": {
+            "handler_ms": 1861.8,
+            "memory_load_ms": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "chairman",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1933.4,
+      "handler_ms": 1929.4,
+      "llm_calls": 2,
+      "response": {
+        "question": "科大讯飞2025年的董事长是谁？",
+        "answer": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，现任公司董事长。 [1]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "FACTUAL",
+        "gate_reason": "passed",
+        "trace_id": "c0fb3a2db8b2",
+        "citations": [
+          {
+            "citation": 1,
+            "doc_id": "8504042c6e77ea787ad43a88e0b3a35b9a57992fd6cf3be51a59fde2fe498ade:科大讯飞:2025",
+            "chunk_id": "95d7db1ae2c6b30b64989adc",
+            "company": "科大讯飞",
+            "period": "2025",
+            "doc_type": "年报",
+            "title": "2025年年度报告",
+            "section": "正文",
+            "page": 64,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225233581.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\d9e07ad256adb5337b4ffc3e\\1225233581.PDF",
+            "start": 0,
+            "end": 390,
+            "excerpt": "科大讯飞股份有限公司 2025年年度报告全文\n64\n2、任职情况\n公司现任董事、高级管理人员专业背景、主要工作经历以及目前在公司的主要职责\n董事会成员\n刘庆峰先生，公司董事长，中国科学技术大学信号与信息处理专业博士，科大讯飞创始人，语音及语言信息处理国\n家工程研究中心主任，中国科学技术大学兼职教授、博导，十届、十一届、十二届、十三届、十四届全国人大代表，中\n国语音产业联盟理事长，中科院人工智能产学研创新联盟理事长。现同时担任讯飞医疗科技股份有限公司董事长、安徽\n言知科技有限公司执行董事、羚羊工业互联网股份有限公司董事长、北京红云融通技术有限公司董事、安徽元构生物科\n技有限公司董事。2018年入选“改革开放 40年百名杰出民营企业家”，2020年获“全国劳动模范”称号。\n陈洪涛先生，公司董事，硕士研究生学历，曾任中国移动通信集团有限公司技术部总经理、信网项目部总经理；中\n国移动通信集团浙江有限公司党委委员、董事、副总经理，甘肃有限公司董事、副总经理、党组成员等职务。现同时担\n任中国移动通信集团有限公司科技创新部总经理。\n吴晓如先生，公司总裁、董事，中国科学技术大学信息与通信工程博士，高级工程师。2010年获国务院政府特殊\n津贴，曾多次主持、参加国家 863重点项目和国家自然基金项目，取得了丰硕的科研成果。曾先后获得国家科技进步二\n等奖、信息产业重大技术发明奖等奖项。历任公司副总裁等职务，现同时担任武汉讯飞兴智科技有限公司执行董事、讯\n飞华中（武汉）有限公司执行董事。\n江涛先生，公司董事、董事会秘书、副总裁，中国科学技术大学软件工程硕士，新加坡管理大学商业管理博士。历\n任公司通信增值事业部总监等职务。现同时担任北京中科大讯飞信息科技有限公司执行董事，经理、天津讯飞信息科技\n有限公司执行董事，经理、科大讯飞（北京）有限公司执行董事，经理、北京讯飞启明科技有限公司执行董事、合肥飞\n尔智能科技有限公司董事、北京中外翻译咨询有限公司董事、北京讯飞极智科技有限公司执行董事、北京讯飞智影科技\n有限公司执行董事、北京讯飞京达来科技有限公司执行董事。\n聂小林先生，公司董事、副总裁，中国科学",
+            "dense_score": 0.754707932472229,
+            "bm25_score": 17.141402888716655,
+            "coverage": 0.5,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:24:06.445857+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "afcf0f57e931",
+        "trace": {
+          "trace_id": "c0fb3a2db8b2",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "科大讯飞2025年的董事长是谁？",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 132,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "FACTUAL",
+            "reason": "single_target",
+            "companies": [
+              "科大讯飞"
+            ],
+            "periods": [
+              "2025"
+            ],
+            "glossary": []
+          },
+          "strategy": "FACTUAL",
+          "filters": {
+            "company": [
+              "科大讯飞"
+            ],
+            "period": [
+              "2025"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "95d7db1ae2c6b30b64989adc",
+              "dense": 0.7547,
+              "bm25": 17.1414,
+              "coverage": 0.5,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3102259412ea93af32e572ce",
+              "dense": 0.6314,
+              "bm25": 11.4045,
+              "coverage": 0.5,
+              "fused_rank": 2,
+              "rerank_score": null
+            },
+            {
+              "id": "bb4398553c80cd29fbcdb8e8",
+              "dense": 0.6207,
+              "bm25": 10.3831,
+              "coverage": 0.5,
+              "fused_rank": 3,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 1,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 0.5,
+            "missing": [
+              "谁"
+            ],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 10123,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 1459,
+              "elapsed_ms": 1922.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5078,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 643,
+                    "output_tokens": 6,
+                    "total_tokens": 649
+                  },
+                  "completed": true,
+                  "latency_ms": 712.3,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[1]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 5045,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 765,
+                    "output_tokens": 45,
+                    "total_tokens": 810
+                  },
+                  "completed": true,
+                  "latency_ms": 1199.5,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，现任公司董事长。\",\"sources\":[1]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.4,
+              "strategy": "FACTUAL",
+              "reason": "single_target"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.4
+            },
+            {
+              "step": "retrieval",
+              "ms": 1.8,
+              "candidates": 3,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.7,
+              "passed": 1,
+              "of": 3,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.4,
+              "companies": [
+                "科大讯飞"
+              ],
+              "periods": [
+                "2025"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 713.6,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1200.0,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1929.4,
+          "presentation": {
+            "status": "ready",
+            "text": "根据科大讯飞2025年年度报告，公司董事长为刘庆峰先生。报告记载其为科大讯飞创始人，现任公司董事长。 [1]",
+            "notice": "",
+            "latency_ms": 1200.0
+          },
+          "agent_runtime": {
+            "wall_ms": 1922.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1918.7,
+          "http_timing": {
+            "handler_ms": 1929.4,
+            "memory_load_ms": 0.1
+          }
+        }
+      }
+    },
+    {
+      "case": "comparison",
+      "warmup": false,
+      "correct": true,
+      "http_ms": 1857.3,
+      "handler_ms": 1853.8,
+      "llm_calls": 2,
+      "response": {
+        "question": "对比贵州茅台2024年和2023年的营业收入",
+        "answer": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]\n\n本回答仅用于公开信息检索与学习，不构成投资建议。历史报告不代表当前情况。",
+        "status": "answered",
+        "mode": "llm_narrative",
+        "strategy": "COMPARE",
+        "gate_reason": "passed",
+        "trace_id": "6b49a3a87893",
+        "citations": [
+          {
+            "citation": 2,
+            "doc_id": "5299f4940e2ce4e91084b73dc457d558b9d335fa76fbfee6227e4254eb7f4a30:贵州茅台:2024",
+            "chunk_id": "3e2c4f293b1cb209c17ccd93",
+            "company": "贵州茅台",
+            "period": "2024",
+            "doc_type": "年报",
+            "title": "贵州茅台2024年年度报告",
+            "section": "正文",
+            "page": 5,
+            "source_url": "https://static.cninfo.com.cn/finalpage/2025-04-03/1222993920.PDF",
+            "source_file": "C:\\forwork\\ai\\invest-rag\\data\\report_archive\\downloads\\47d7a9976868b17b7fe44d04\\1222993920.PDF",
+            "start": 0,
+            "end": 577,
+            "excerpt": "司聘请的会计师事务所\n（境内） \n名称 天健会计师事务所(特殊普通合伙) \n办公地址 浙江省杭州市西湖区灵隐街道西溪路128号 \n签字会计师姓名 李青龙   梁正勇   曾志 \n \n七、 近三年主要会计数据和财务指标 \n(一) 主要会计数据 \n单位：元  币种：人民币 \n主要会计数据 2024年 2023年 \n本期比\n上年同\n期增减\n(%) \n2022年 \n营业收入 170,899,152,276.34 147,693,604,994.14 15.71 124,099,843,771.99 \n归属于上市公司股东的净\n利润 86,228,146,421.62 74,734,071,550.75 15.38 62,717,467,870.12 \n归属于上市公司股东的扣\n除非经常性损益的净利润 86,240,905,977.42 74,752,564,425.52 15.37 62,792,896,829.57 \n经营活动产生的现金流量\n净额 92,463,692,168.43 66,593,247,721.09 38.85 36,698,595,830.03 \n 2024年末 2023年末 \n本期末\n比上年\n同期末\n增减（\n%） \n2022年末 \n归属于上市公司股东的净\n资产 233,105,984,399.47 215,668,571,607.43 8.09 197,480,041,239.46 \n总资产 298,944,579,918.70 272,699,660,092.25 9.62 254,500,826,096.02 \n股本 1,256,197,800.00 1,256,197,800.00  1,256,197,800.00 \n \n(二) 主要财务指标 \n主要财务指标 2024年 2023年 本期比上年同期增减(%) 2022年 \n基本每股收益（元／股） 68.64 59.49 15.38 49.93 \n稀释每股收益（元／股） 68.64 59.49 15.38 49.93 \n扣除非经常性损益后的基本每\n股收益（元／股） 68.65 59.51 15.37 4",
+            "dense_score": 0.668608546257019,
+            "bm25_score": 13.78094023355084,
+            "coverage": 1.0,
+            "rerank_score": null,
+            "source_type": "report",
+            "fetched_at": "2026-12-03T05:15:12.087900+00:00"
+          }
+        ],
+        "reason": "引文通过逐字校验与充分性检查",
+        "session_id": "9bec88550e3a",
+        "trace": {
+          "trace_id": "6b49a3a87893",
+          "retrieval_strategy": "hybrid",
+          "fusion": "rrf",
+          "diversify": true,
+          "gate": true,
+          "memory": {
+            "turn": 1,
+            "inherited": {
+              "company": [],
+              "period": []
+            },
+            "pronoun": false,
+            "carried_intent": "",
+            "resolved_question": "对比贵州茅台2024年和2023年的营业收入",
+            "in_window": 0,
+            "compacted": 0,
+            "layers": [
+              "recent",
+              "summary",
+              "episodic"
+            ],
+            "session": {
+              "turns": 1,
+              "in_window": 1,
+              "compactions": 0,
+              "compacted_turns": 0,
+              "compacted_chars": 0,
+              "window_chars": 166,
+              "budget_chars": 1600,
+              "revision": 1,
+              "layers": {
+                "recent": 1,
+                "summary_chars": 0,
+                "episodic": 0
+              }
+            }
+          },
+          "route": {
+            "strategy": "COMPARE",
+            "reason": "compare:1c×2p",
+            "companies": [
+              "贵州茅台"
+            ],
+            "periods": [
+              "2023",
+              "2024"
+            ],
+            "glossary": []
+          },
+          "strategy": "COMPARE",
+          "filters": {
+            "company": [
+              "贵州茅台"
+            ],
+            "period": [
+              "2023",
+              "2024"
+            ]
+          },
+          "rerank": {
+            "enabled": false,
+            "reason": "not_configured"
+          },
+          "retrieval_cache": {
+            "enabled": true,
+            "status": "hit"
+          },
+          "retrieved": [
+            {
+              "id": "786832674c7adfce6cecc43e",
+              "dense": 0.6481,
+              "bm25": 9.4852,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            },
+            {
+              "id": "3e2c4f293b1cb209c17ccd93",
+              "dense": 0.6686,
+              "bm25": 13.7809,
+              "coverage": 1.0,
+              "fused_rank": 1,
+              "rerank_score": null
+            }
+          ],
+          "passed_gate": 2,
+          "sufficiency": {
+            "sufficient": true,
+            "coverage": 1.0,
+            "missing": [],
+            "anchor_missing": false,
+            "identity_missing": false
+          },
+          "gate_reason": "passed",
+          "agent": {
+            "web_tries": 0,
+            "model_events": [
+              {
+                "purpose": "evidence_selection",
+                "validation_failed": false,
+                "fallback": false
+              }
+            ],
+            "budget": {
+              "retrievals": 1,
+              "max_retrievals": 2,
+              "reserved_tokens": 9368,
+              "max_tokens": 16384,
+              "reservation_protocol": "UTF-8 request bytes + 64 framing units + max output tokens; no refunds",
+              "actual_tokens": 2123,
+              "elapsed_ms": 1843.0,
+              "max_seconds": 120.0,
+              "llm_calls": [
+                {
+                  "purpose": "evidence_selection",
+                  "reserved_tokens": 5420,
+                  "output_limit": 1800,
+                  "usage": {
+                    "input_tokens": 1244,
+                    "output_tokens": 6,
+                    "total_tokens": 1250
+                  },
+                  "completed": true,
+                  "latency_ms": 773.6,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"sources\":[2]}",
+                  "selection_protocol": "candidate_source_ids"
+                },
+                {
+                  "purpose": "answer_composition",
+                  "reserved_tokens": 3948,
+                  "output_limit": 1200,
+                  "usage": {
+                    "input_tokens": 807,
+                    "output_tokens": 66,
+                    "total_tokens": 873
+                  },
+                  "completed": true,
+                  "latency_ms": 1055.3,
+                  "served_model": "deepseek-flash",
+                  "response_text": "{\"paragraphs\":[{\"text\":\"贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。\",\"sources\":[2]}]}"
+                }
+              ]
+            }
+          },
+          "steps": [
+            {
+              "step": "route",
+              "ms": 1.6,
+              "strategy": "COMPARE",
+              "reason": "compare:1c×2p"
+            },
+            {
+              "step": "input_guardrails",
+              "ms": 0.3
+            },
+            {
+              "step": "retrieval",
+              "ms": 2.6,
+              "candidates": 2,
+              "rerank": false
+            },
+            {
+              "step": "gate",
+              "ms": 0.6,
+              "passed": 2,
+              "of": 2,
+              "enabled": true
+            },
+            {
+              "step": "document_guardrails",
+              "ms": 0.4,
+              "quarantined": 0
+            },
+            {
+              "step": "coverage_check",
+              "ms": 0.3,
+              "companies": [
+                "贵州茅台"
+              ],
+              "periods": [
+                "2023",
+                "2024"
+              ]
+            },
+            {
+              "step": "generation",
+              "ms": 777.7,
+              "mode": "llm_extractive",
+              "sufficient": true
+            },
+            {
+              "step": "answer_composition",
+              "ms": 1056.6,
+              "status": "ready"
+            }
+          ],
+          "latency_ms": 1853.8,
+          "presentation": {
+            "status": "ready",
+            "text": "贵州茅台2024年营业收入为170,899,152,276.34元，2023年为147,693,604,994.14元，2024年较上年同期增减15.71%。以上为合并口径、人民币元。 [2]",
+            "notice": "",
+            "latency_ms": 1056.5
+          },
+          "agent_runtime": {
+            "wall_ms": 1843.0,
+            "worker_reused": true
+          },
+          "workflow_ms": 1840.1,
+          "http_timing": {
+            "handler_ms": 1853.8,
+            "memory_load_ms": 0.0
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5742 @@
+{
+  "dataset_sha256": "dee1ddede7c380188b1813827fcf985b11020d9852a2a92fc486fa593e38f025",
+  "created_at": "2026-12-04T02:32:37.699639+00:00",
+  "url": "http://127.0.0.1:8765",
+  "index_fingerprint": "c70b79cffe49dcb9fb1192bf5af5bce42ecb8a7b361cabfd7199ff66fb6439d9",
+  "scope": "archive search, explicit filters",
+  "documents": 52,
+  "errors": 0,
+  "scope_errors": 0,
+  "n": 299,
+  "number_any_page_at_3": 0.7926421404682275,
+  "page_hit_at_3": 0.45484949832775917,
+  "source_span_hit_at_3": 0.4414715719063545,
+  "by_metric": {
+    "归母净利润": {
+      "n": 52,
+      "number_any_page_at_3": 0.9038461538461539,
+      "page_hit_at_3": 0.8076923076923077,
+      "source_span_hit_at_3": 0.8076923076923077
+    },
+    "总资产": {
+      "n": 51,
+      "number_any_page_at_3": 0.49019607843137253,
+      "page_hit_at_3": 0.49019607843137253,
+      "source_span_hit_at_3": 0.49019607843137253
+    },
+    "每股收益": {
+      "n": 43,
+      "number_any_page_at_3": 0.9302325581395349,
+      "page_hit_at_3": 0.3953488372093023,
+      "source_span_hit_at_3": 0.3953488372093023
+    },
+    "研发投入": {
+      "n": 50,
+      "number_any_page_at_3": 0.94,
+      "page_hit_at_3": 1,
+      "source_span_hit_at_3": 0.92
+    },
+    "经营现金流": {
+      "n": 51,
+      "number_any_page_at_3": 0.7058823529411765,
+      "page_hit_at_3": 0.0392156862745098,
+      "source_span_hit_at_3": 0.0392156862745098
+    },
+    "营业收入": {
+      "n": 52,
+      "number_any_page_at_3": 0.8076923076923077,
+      "page_hit_at_3": 0,
+      "source_span_hit_at_3": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "e4d166be243e704a",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "五粮液2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        13,
+        49,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8007cded8f4e6fac",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "五粮液2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        57,
+        141
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "718903cce8a04a5d",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "五粮液2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        61,
+        60,
+        17
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "93b2f0558c294392",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "五粮液2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        141,
+        59,
+        57
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2e33e729236b22a3",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "五粮液2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        33,
+        7,
+        125
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6ae0cb7c2c0b2609",
+      "company": "五粮液",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "五粮液2025年研发投入金额是多少？",
+      "gold_pages": [
+        17
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        17,
+        37,
+        16
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "61057ad433357b70",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "万华化学2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        76,
+        17,
+        220
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "42d3edf85fd45a66",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "万华化学2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        46,
+        7,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "45d8668b4e9c0997",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "万华化学2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        88,
+        87,
+        172
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f0122117c354a7ab",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "万华化学2024年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        222,
+        7,
+        86
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5c269075cfae9ccf",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "万华化学2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        95,
+        92,
+        93
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4ddd9f880fb75974",
+      "company": "万华化学",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "万华化学2024年研发投入金额是多少？",
+      "gold_pages": [
+        20
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        20,
+        16,
+        32
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5421c7c000f9443c",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "金山办公2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        37,
+        36,
+        292
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9ed1ab420febabb8",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "金山办公2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        70,
+        8,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4338bad4e71a85ef",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "金山办公2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        136,
+        134,
+        241
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1da241f9914f1b42",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "金山办公2024年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        295,
+        113,
+        133
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6888a088e1d42423",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "金山办公2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        52,
+        146,
+        148
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8898b7a8bd01e431",
+      "company": "金山办公",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "金山办公2024年研发投入金额是多少？",
+      "gold_pages": [
+        30
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        30,
+        70,
+        32
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d03da8146f94b9b0",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "五粮液2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        51,
+        14,
+        121
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cc16e2c17fd84b1b",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "五粮液2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        7,
+        150
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2b8235b4e55cf4df",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "五粮液2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        62,
+        61,
+        19
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c94df687c3f7dba9",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "五粮液2023年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        150,
+        44,
+        59
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2fabdcdc56d4d8a9",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "五粮液2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        36,
+        73
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ced0dde7c7852f4b",
+      "company": "五粮液",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "五粮液2023年研发投入金额是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        18,
+        17,
+        82
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "132cecd81675fac2",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "贵州茅台2023年营业收入是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        108,
+        9,
+        56
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "084b6dd6a527c00d",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "贵州茅台2023年归母净利润是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        6,
+        34,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2572d71e987fb394",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "贵州茅台2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        68,
+        67,
+        114
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d58843a7b01c813a",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "贵州茅台2023年基本每股收益是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        143,
+        66,
+        65
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "99839223d6772d88",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "贵州茅台2023年年末资产总额是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        75,
+        73,
+        72
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e8605dd5364dc4f5",
+      "company": "贵州茅台",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "贵州茅台2023年研发投入金额是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        11,
+        119,
+        72
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b0d80288511f3a1c",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "海康威视2023年营业收入是多少？",
+      "gold_pages": [
+        10
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        92,
+        93,
+        236
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d51101c124c8055c",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "海康威视2023年归母净利润是多少？",
+      "gold_pages": [
+        10
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        10,
+        11,
+        164
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7eafb7c7824217c6",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "海康威视2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        10
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        167,
+        97,
+        166
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c5392163166fb6e9",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "海康威视2023年基本每股收益是多少？",
+      "gold_pages": [
+        10
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        275,
+        10,
+        145
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c99d0272176d54e4",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "海康威视2023年年末资产总额是多少？",
+      "gold_pages": [
+        10
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        254,
+        233,
+        263
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c0ee58a009842159",
+      "company": "海康威视",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "海康威视2023年研发投入金额是多少？",
+      "gold_pages": [
+        96
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        96,
+        88,
+        90
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "69245ae0f9378855",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "TCL科技2023年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        220,
+        95,
+        221
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e17b85f94fa36e19",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "TCL科技2023年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        10,
+        246,
+        279
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cf155fb6c7f70677",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "TCL科技2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        112,
+        105,
+        226
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d94fac710a819461",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "TCL科技2023年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        279,
+        226,
+        82
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9e3ff96f01f7e13a",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "TCL科技2023年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        273,
+        211,
+        9
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f3e59d193aa00f8e",
+      "company": "TCL科技",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "TCL科技2023年研发投入金额是多少？",
+      "gold_pages": [
+        24
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        24,
+        22,
+        3
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cc8e425cbdffffb7",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "海天味业2025年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        30,
+        166,
+        38
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "69e1b55f8581cd72",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "海天味业2025年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        9,
+        2,
+        21
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "75bfebf7173d8b51",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "海天味业2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        96,
+        94,
+        171
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "acad391885a54358",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "海天味业2025年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        214,
+        93,
+        92
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1fe4c0de6d0e496e",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "海天味业2025年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        131,
+        206,
+        101
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c96c9091541bab11",
+      "company": "海天味业",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "海天味业2025年研发投入金额是多少？",
+      "gold_pages": [
+        34
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        34,
+        28,
+        35
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1dffa7a1f3366ccf",
+      "company": "格力电器",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "格力电器2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        21,
+        248,
+        37
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6b4b2886dfd35953",
+      "company": "格力电器",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "格力电器2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        249
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a70edcb5b774fcff",
+      "company": "格力电器",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "格力电器2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        123,
+        28,
+        117
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e2c95e24bc9edeed",
+      "company": "格力电器",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "格力电器2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        124,
+        157,
+        125
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "312bf31cbb0fedec",
+      "company": "格力电器",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "格力电器2023年研发投入金额是多少？",
+      "gold_pages": [
+        27
+      ],
+      "page_hit": true,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        27,
+        28,
+        66
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f4a56bf5ecdf9848",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "歌尔股份2023年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        63,
+        15,
+        16
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b14352bb4dc74b0e",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "歌尔股份2023年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        58
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "eaa37db4442e4d98",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "歌尔股份2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        100,
+        99,
+        20
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "18e1be67ed73ac2c",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "歌尔股份2023年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        239,
+        98,
+        79
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c66574ccc117e2fc",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "歌尔股份2023年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        215,
+        8,
+        63
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ac57043fdda59062",
+      "company": "歌尔股份",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "歌尔股份2023年研发投入金额是多少？",
+      "gold_pages": [
+        19
+      ],
+      "page_hit": true,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        19,
+        30,
+        201
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "27e616e4e9431adf",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "双汇发展2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        268,
+        17,
+        26
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "52da78b39024c903",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "双汇发展2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        109
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "04dcb34fd65160b4",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "双汇发展2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        113,
+        112,
+        218
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "975f2d53c8782afb",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "双汇发展2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        271,
+        91,
+        109
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2121675a1149e62e",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "双汇发展2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        246,
+        7,
+        28
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "773c3b3d06d1f773",
+      "company": "双汇发展",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "双汇发展2025年研发投入金额是多少？",
+      "gold_pages": [
+        34
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        34,
+        32,
+        188
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3c443f372c30870f",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "贵州茅台2025年营业收入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        10,
+        54,
+        107
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "34c9ac44a5a54ecc",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "贵州茅台2025年归母净利润是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        33,
+        6
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "22274436d6223037",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "贵州茅台2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        66,
+        65,
+        13
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b0685b792a65b9f0",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "贵州茅台2025年基本每股收益是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        143,
+        64,
+        6
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "39fa3831bbf0957b",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "贵州茅台2025年年末资产总额是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        71,
+        70,
+        73
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ef08814348403a7c",
+      "company": "贵州茅台",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "贵州茅台2025年研发投入金额是多少？",
+      "gold_pages": [
+        12
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        12,
+        118,
+        80
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e9ece92fff54831d",
+      "company": "泸州老窖",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "泸州老窖2024年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        158,
+        193,
+        18
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7a52e5174b3d95e4",
+      "company": "泸州老窖",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "泸州老窖2024年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        11
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7b29c97e4aea7607",
+      "company": "泸州老窖",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "泸州老窖2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        95,
+        24,
+        94
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "acd60fb42523ab3b",
+      "company": "泸州老窖",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "泸州老窖2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        177,
+        184,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8c2cf625b4ae45a2",
+      "company": "泸州老窖",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "泸州老窖2024年研发投入金额是多少？",
+      "gold_pages": [
+        23
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        23,
+        34,
+        122
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f679a605b014bf0b",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "恒瑞医药2023年营业收入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        141,
+        69,
+        244
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e86c901166a3f86f",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "恒瑞医药2023年归母净利润是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        113,
+        6
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "535553a73cdafddf",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "恒瑞医药2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        150,
+        151,
+        217
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "160ca8b9223f6735",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "恒瑞医药2023年基本每股收益是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        6,
+        245,
+        149
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cc5c29b1065024eb",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "恒瑞医药2023年年末资产总额是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        157,
+        152,
+        154
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "854f2ac976d5a18f",
+      "company": "恒瑞医药",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "恒瑞医药2023年研发投入金额是多少？",
+      "gold_pages": [
+        72
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        86,
+        72,
+        92
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "29268ced51931f64",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "贵州茅台2024年营业收入是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        9,
+        141,
+        56
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9af7149e6bc9bbfe",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "贵州茅台2024年归母净利润是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        6,
+        35,
+        5
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d3f8d32ab5d6bf2e",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "贵州茅台2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        68,
+        67,
+        12
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7255a6722155d295",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "贵州茅台2024年基本每股收益是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        142,
+        66,
+        5
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e56a1faaac2eb76a",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "贵州茅台2024年年末资产总额是多少？",
+      "gold_pages": [
+        5
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        5,
+        73,
+        70
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d270562cfa1364d0",
+      "company": "贵州茅台",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "贵州茅台2024年研发投入金额是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        11,
+        119,
+        82
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2a06ebc9b1b61bac",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "海天味业2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        24,
+        16,
+        163
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "39ccca837be9a8fa",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "海天味业2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        46,
+        8,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "bb83874ef28bbc79",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "海天味业2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        87,
+        21,
+        169
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "221c0c752f11ac4b",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "海天味业2024年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        207,
+        85
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cce07946d1099135",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "海天味业2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        92,
+        123,
+        93
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "13f0f51b892cb1ce",
+      "company": "海天味业",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "海天味业2024年研发投入金额是多少？",
+      "gold_pages": [
+        20
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        20,
+        14,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "978967f13e64f2be",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "福耀玻璃2024年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        197,
+        161,
+        11
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e1c8093a411798b1",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "福耀玻璃2024年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        55,
+        9,
+        11
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "96e4237b0ad30b77",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "福耀玻璃2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        23,
+        98,
+        97
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2663757c80369ae0",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "福耀玻璃2024年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        198,
+        96,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8dc79809c82e8f06",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "福耀玻璃2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        100,
+        99,
+        102
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b2bb30953bad9207",
+      "company": "福耀玻璃",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "福耀玻璃2024年研发投入金额是多少？",
+      "gold_pages": [
+        26
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        26,
+        174,
+        15
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2df0637cac21bb3d",
+      "company": "宁德时代",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "宁德时代2023年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        17,
+        196,
+        120
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ad48f6d2581e81d2",
+      "company": "宁德时代",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "宁德时代2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        60
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3a4f7fd840ce6e92",
+      "company": "宁德时代",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "宁德时代2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        125,
+        124,
+        23
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b01cafe33eb0aafd",
+      "company": "宁德时代",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "宁德时代2023年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        96,
+        231,
+        123
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b864fc5460ad8015",
+      "company": "宁德时代",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "宁德时代2023年研发投入金额是多少？",
+      "gold_pages": [
+        22
+      ],
+      "page_hit": true,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        22,
+        36,
+        15
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "eb6c77578f465889",
+      "company": "立讯精密",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "立讯精密2023年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        257,
+        204,
+        61
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4f6932793c965c06",
+      "company": "立讯精密",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "立讯精密2023年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        260
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "86daefb2dad8cc62",
+      "company": "立讯精密",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "立讯精密2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        126,
+        125,
+        29
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ef02057e6621f327",
+      "company": "立讯精密",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "立讯精密2023年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        112,
+        61,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d63b6afc591969e9",
+      "company": "立讯精密",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "立讯精密2023年研发投入金额是多少？",
+      "gold_pages": [
+        28
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        28,
+        16,
+        41
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fd8c22f9e3631b64",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "万华化学2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        16,
+        17,
+        27
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e1cd9d3916712b4e",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "万华化学2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        43,
+        7,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "630158a732d949e0",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "万华化学2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        80,
+        79,
+        171
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "830e5c0945b1b2c3",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "万华化学2023年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        223,
+        7,
+        79
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "50c96184f07d6bf1",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "万华化学2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        88,
+        122,
+        222
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d3b245cb04e795ea",
+      "company": "万华化学",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "万华化学2023年研发投入金额是多少？",
+      "gold_pages": [
+        19
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        19,
+        20,
+        49
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c0725cd6834b3d8e",
+      "company": "中国平安",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "中国平安2024年营业收入是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        165,
+        158,
+        56
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "af7570e81bb33124",
+      "company": "中国平安",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "中国平安2024年归母净利润是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        76,
+        341,
+        340
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "851db6e940901c0c",
+      "company": "中国平安",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "中国平安2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        78,
+        167,
+        162
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fbb4ed9c9bff17d8",
+      "company": "中国平安",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "中国平安2024年基本每股收益是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        281,
+        341,
+        30
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9be6672a0f560d4d",
+      "company": "中国平安",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "中国平安2024年年末资产总额是多少？",
+      "gold_pages": [
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        238,
+        166,
+        239
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "897f19aa81e6c615",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "科大讯飞2023年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        33,
+        34,
+        122
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "855ec522edb3f0f7",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "科大讯飞2023年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        10,
+        31
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c6e25822fb607da2",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "科大讯飞2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        135,
+        136,
+        45
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ef01f38c9b714f0e",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "科大讯飞2023年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        134,
+        306,
+        113
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8586958cfbb49be0",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "科大讯飞2023年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        114,
+        9,
+        277
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9a894dbd0cfb16c6",
+      "company": "科大讯飞",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "科大讯飞2023年研发投入金额是多少？",
+      "gold_pages": [
+        42
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        42,
+        31,
+        51
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "43de63a4aaa210c5",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "万华化学2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        76,
+        18,
+        226
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8571a0f3f4e241b5",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "万华化学2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        51,
+        7,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a2989b16fdb46fd3",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "万华化学2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        88,
+        87,
+        175
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "abecb93c434fcd6b",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "万华化学2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        64,
+        228,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e682be639ce6f98e",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "万华化学2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        95,
+        204,
+        93
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "344f889c9be82a4f",
+      "company": "万华化学",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "万华化学2025年研发投入金额是多少？",
+      "gold_pages": [
+        22
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        22,
+        37,
+        14
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ed12bb4272a82cb5",
+      "company": "泸州老窖",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "泸州老窖2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        181,
+        16,
+        147
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7941d4d304cf3d6a",
+      "company": "泸州老窖",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "泸州老窖2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e0c63c81d891648a",
+      "company": "泸州老窖",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "泸州老窖2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        83,
+        22,
+        82
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "862c938c4879d83f",
+      "company": "泸州老窖",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "泸州老窖2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        165,
+        172,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "61fcb42ad1141c2e",
+      "company": "泸州老窖",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "泸州老窖2025年研发投入金额是多少？",
+      "gold_pages": [
+        22
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        22,
+        30,
+        19
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "739e1e5697f10ae5",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "格力电器2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        24,
+        218,
+        173
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "760d16acb160d1a9",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "格力电器2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        219
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9da0e2bb64c18deb",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "格力电器2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        178,
+        95,
+        89
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b8f53f73d328d535",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "格力电器2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        219,
+        73,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a7291a5f8a8f3067",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "格力电器2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        96,
+        97,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9eb9c1d483f860f7",
+      "company": "格力电器",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "格力电器2025年研发投入金额是多少？",
+      "gold_pages": [
+        29
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        29,
+        174,
+        40
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b392b0a409dca695",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "恒瑞医药2024年营业收入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        214,
+        54,
+        53
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3dc86c8a4b3ebb9d",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "恒瑞医药2024年归母净利润是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        7,
+        105,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "aed660b43b4e9341",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "恒瑞医药2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        150,
+        149,
+        219
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "926b8c9dd321c4ae",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "恒瑞医药2024年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        249,
+        7,
+        147
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6777889aab786354",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "恒瑞医药2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        157,
+        155,
+        152
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "528988be6395769e",
+      "company": "恒瑞医药",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "恒瑞医药2024年研发投入金额是多少？",
+      "gold_pages": [
+        56
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        72,
+        56,
+        62
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "933214597b346f4e",
+      "company": "阳光电源",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "阳光电源2025年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        196,
+        103,
+        160
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6a9cb4abd8e142d3",
+      "company": "阳光电源",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "阳光电源2025年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        65,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "afb40603569dd66d",
+      "company": "阳光电源",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "阳光电源2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        114,
+        39,
+        113
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b627f30886e7bd37",
+      "company": "阳光电源",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "阳光电源2025年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        96,
+        59
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f63e60ac63f9cd2d",
+      "company": "阳光电源",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "阳光电源2025年研发投入金额是多少？",
+      "gold_pages": [
+        38
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        38,
+        27,
+        93
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f7dd387b94e4d835",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "科大讯飞2025年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        36,
+        105,
+        34
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5e88bc5b03f6b856",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "科大讯飞2025年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        33
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9b2aebdccc7eefa0",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "科大讯飞2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        119,
+        121,
+        120
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "bbea504e6626c661",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "科大讯飞2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        94,
+        118,
+        300
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a23fd71e6e5f9160",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "科大讯飞2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        95,
+        141,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a5d6a2dc784304cc",
+      "company": "科大讯飞",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "科大讯飞2025年研发投入金额是多少？",
+      "gold_pages": [
+        46
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        46,
+        69,
+        38
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1c08b0744615fb3b",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "阳光电源2024年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        33,
+        100,
+        31
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f78906c4360e658f",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "阳光电源2024年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": false,
+      "pages": [
+        9,
+        8,
+        211
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "eaa1e529ad5851da",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "阳光电源2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        112,
+        111,
+        201
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "116e6da61b5a4197",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "阳光电源2024年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        89,
+        232,
+        110
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e9dc41e9f29fc40b",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "阳光电源2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        62,
+        61
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3c376727fec6615f",
+      "company": "阳光电源",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "阳光电源2024年研发投入金额是多少？",
+      "gold_pages": [
+        36
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        36,
+        25,
+        47
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "98d69d38f2ca7a1a",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "福耀玻璃2023年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        23,
+        185,
+        153
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1659638988ba35b3",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "福耀玻璃2023年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        187,
+        53
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "772c0fdf926fdb69",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "福耀玻璃2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        92,
+        91,
+        27
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5d22e8ff0ea939a0",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "福耀玻璃2023年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        187,
+        8,
+        91
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "94da8d32a7233070",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "福耀玻璃2023年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        80,
+        96,
+        94
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1dd2f5466403937b",
+      "company": "福耀玻璃",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "福耀玻璃2023年研发投入金额是多少？",
+      "gold_pages": [
+        26
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        26,
+        164,
+        25
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "818373da780a05cd",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "歌尔股份2025年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        15,
+        168,
+        16
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "525f1cb10acc6ddc",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "歌尔股份2025年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        46
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "78be03ac1a3a4f61",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "歌尔股份2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        85,
+        86,
+        20
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2aaacafc25424404",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "歌尔股份2025年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        66,
+        218,
+        84
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fa087a480a151a58",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "歌尔股份2025年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        194,
+        160,
+        74
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fb17822184c8055d",
+      "company": "歌尔股份",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "歌尔股份2025年研发投入金额是多少？",
+      "gold_pages": [
+        19
+      ],
+      "page_hit": true,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        19,
+        180,
+        28
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cf04b0b661fb1fdd",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "海康威视2025年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        222,
+        89,
+        88
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5e855432a8a1f2b4",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "海康威视2025年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        10,
+        115
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "60403c02d3c20782",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "海康威视2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        93,
+        154,
+        153
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3bb75948df312fc2",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "海康威视2025年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        134,
+        262,
+        151
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "db43288a703e5e7a",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "海康威视2025年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        238,
+        157,
+        221
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "39c40ec0452426bb",
+      "company": "海康威视",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "海康威视2025年研发投入金额是多少？",
+      "gold_pages": [
+        92
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        92,
+        84,
+        58
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b3700fbbd41d3a97",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "宁德时代2024年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        19,
+        196,
+        220
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3d4fcf4ce5d42c62",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "宁德时代2024年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        59,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "82d3ec6cd8822c9d",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "宁德时代2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        124,
+        123,
+        25
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9f46e21923740e79",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "宁德时代2024年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        96,
+        228,
+        122
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "0ed6fd22bebe58a8",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "宁德时代2024年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        109,
+        65
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9930adcbdc8c06f9",
+      "company": "宁德时代",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "宁德时代2024年研发投入金额是多少？",
+      "gold_pages": [
+        25
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        25,
+        24,
+        39
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3482a4548668d55b",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "五粮液2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        14,
+        116,
+        37
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "45c8053b618d850a",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "五粮液2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        24,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "371a00492594c886",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "五粮液2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        66,
+        64,
+        65
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "691810118e0cd8c4",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "五粮液2024年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        62,
+        147,
+        47
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5c3e157e22d8ed26",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "五粮液2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        36,
+        130,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3a36a29261d3141f",
+      "company": "五粮液",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "五粮液2024年研发投入金额是多少？",
+      "gold_pages": [
+        17
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        17,
+        16,
+        86
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4a5e563d60528d6e",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "中国移动2023年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        25,
+        171,
+        23
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "0a57816d683a995e",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "中国移动2023年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        217,
+        197,
+        180
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "72f5a2e0773c4097",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "中国移动2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8,
+        27
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        27,
+        99,
+        187
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8e439be4fadf2276",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "中国移动2023年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        180,
+        217,
+        182
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ba5c2f92653e64a3",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "中国移动2023年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        142,
+        69,
+        70
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d28ce9737a4eafa5",
+      "company": "中国移动",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "中国移动2023年研发投入金额是多少？",
+      "gold_pages": [
+        80
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        80,
+        85,
+        86
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9735888686942c3b",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "阳光电源2023年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        29,
+        94,
+        31
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1f3beb1ebb54534c",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "阳光电源2023年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": false,
+      "pages": [
+        10,
+        43,
+        9
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8a2a724271d556b4",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "阳光电源2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        104,
+        103,
+        34
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d849074441d198e7",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "阳光电源2023年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        217,
+        102,
+        101
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "604f4755219bc945",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "阳光电源2023年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        84,
+        150
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3dfe97b6999ffc80",
+      "company": "阳光电源",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "阳光电源2023年研发投入金额是多少？",
+      "gold_pages": [
+        34
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        34,
+        40,
+        24
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3a080e767f0db32c",
+      "company": "金山办公",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "金山办公2025年营业收入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        36,
+        174,
+        260
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "83af50cfe899a347",
+      "company": "金山办公",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "金山办公2025年归母净利润是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        63,
+        6
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b641ffb9219d2617",
+      "company": "金山办公",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "金山办公2025年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        262,
+        112,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a2a3df398f07e66c",
+      "company": "金山办公",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "金山办公2025年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        119,
+        123,
+        116
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4db96c6a8beef61f",
+      "company": "金山办公",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "金山办公2025年研发投入金额是多少？",
+      "gold_pages": [
+        32
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        32,
+        73,
+        64
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fc79561f15df7e1c",
+      "company": "宁德时代",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "宁德时代2025年营业收入是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        195,
+        25,
+        108
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1abe6b5afd9175c3",
+      "company": "宁德时代",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "宁德时代2025年归母净利润是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        11,
+        12,
+        232
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "371364d9d99f097c",
+      "company": "宁德时代",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "宁德时代2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        121,
+        120,
+        30
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1f1a8fad43d3fa98",
+      "company": "宁德时代",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "宁德时代2025年年末资产总额是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        11,
+        106,
+        66
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6f2a2ea7b8350fa1",
+      "company": "宁德时代",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "宁德时代2025年研发投入金额是多少？",
+      "gold_pages": [
+        30
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        30,
+        89,
+        148
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1a29bbf0bf4637eb",
+      "company": "泸州老窖",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "泸州老窖2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        191,
+        157,
+        17
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f5034a9a59e1e221",
+      "company": "泸州老窖",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "泸州老窖2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2cad2377fe8a9411",
+      "company": "泸州老窖",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "泸州老窖2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        91,
+        22,
+        162
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1701effed7737994",
+      "company": "泸州老窖",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "泸州老窖2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        51,
+        79
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6147bd803f8b8a32",
+      "company": "泸州老窖",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "泸州老窖2023年研发投入金额是多少？",
+      "gold_pages": [
+        22
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        22,
+        33,
+        20
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c3174f2907379e6c",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "福耀玻璃2025年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        24,
+        151,
+        186
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cd8c008ad58a6d91",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "福耀玻璃2025年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        9,
+        53,
+        188
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f45c2479872ef5bb",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "福耀玻璃2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        24,
+        89,
+        88
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3b2ecc0f7b6ddec5",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "福耀玻璃2025年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        87,
+        86
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "dfb19fecdc049cfd",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "福耀玻璃2025年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        92,
+        93,
+        90
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f826127dca240802",
+      "company": "福耀玻璃",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "福耀玻璃2025年研发投入金额是多少？",
+      "gold_pages": [
+        26
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        26,
+        163,
+        15
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "09981efe63596cb4",
+      "company": "格力电器",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "格力电器2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        26,
+        25,
+        247
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6ea107225a096432",
+      "company": "格力电器",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "格力电器2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        248
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "93d1e4ce97957a72",
+      "company": "格力电器",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "格力电器2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        204,
+        120,
+        114
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c69ae38323dd327c",
+      "company": "格力电器",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "格力电器2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        121,
+        122,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "962def197725188c",
+      "company": "格力电器",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "格力电器2024年研发投入金额是多少？",
+      "gold_pages": [
+        34
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        34,
+        200,
+        31
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "09831ae3a6e07d13",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "双汇发展2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        271,
+        214,
+        213
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1f286b38ca5e3186",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "双汇发展2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        115
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "bf767b2da2f24b4e",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "双汇发展2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        30,
+        119,
+        118
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1d525c1d1ec5f15a",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "双汇发展2023年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        274,
+        97,
+        117
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8908cc44a737564c",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "双汇发展2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        24,
+        249
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d82e19c9dfe90388",
+      "company": "双汇发展",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "双汇发展2023年研发投入金额是多少？",
+      "gold_pages": [
+        29
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        29,
+        27,
+        40
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "81dfd65799fdc425",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "TCL科技2025年营业收入是多少？",
+      "gold_pages": [
+        9,
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        86,
+        207,
+        265
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "dd1a6b2f439cc9b9",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "TCL科技2025年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        84,
+        9,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f7c81e0ad8f596cf",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "TCL科技2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9,
+        18
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        24,
+        18,
+        25
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2f123400b2836faf",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "TCL科技2025年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        267,
+        213,
+        70
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e08a337424e8c366",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "TCL科技2025年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        262,
+        198,
+        9
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3cbe6b069d6f8dc3",
+      "company": "TCL科技",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "TCL科技2025年研发投入金额是多少？",
+      "gold_pages": [
+        23
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        23,
+        3,
+        22
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "c9dd616265112871",
+      "company": "TCL科技",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "TCL科技2024年营业收入是多少？",
+      "gold_pages": [
+        9,
+        10,
+        18
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        210,
+        212,
+        91
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d54194dfd84e3917",
+      "company": "TCL科技",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "TCL科技2024年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        89,
+        10
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d3fbef20fc958254",
+      "company": "TCL科技",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "TCL科技2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        107,
+        100,
+        25
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6b33a1471ec13070",
+      "company": "TCL科技",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "TCL科技2024年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        78,
+        262,
+        201
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "e4bbf336ee2d84f2",
+      "company": "TCL科技",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "TCL科技2024年研发投入金额是多少？",
+      "gold_pages": [
+        24
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        24,
+        15,
+        23
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "0f34c9afa2dff519",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "歌尔股份2024年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        15,
+        58,
+        183
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "0f89e98601ae4a3b",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "歌尔股份2024年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        52
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d565de8a494e0050",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "歌尔股份2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        93,
+        188,
+        20
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8b71b66d7e154c3d",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "歌尔股份2024年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        73,
+        232,
+        92
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5a5e7c44ec459958",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "歌尔股份2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        208,
+        58,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8098b42d24759ffd",
+      "company": "歌尔股份",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "歌尔股份2024年研发投入金额是多少？",
+      "gold_pages": [
+        19
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        19,
+        195,
+        31
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "19594b3c9b794e97",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "金山办公2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        38,
+        244,
+        302
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "490f07845639a005",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "金山办公2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        70,
+        7
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "3e3834c537a2df74",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "金山办公2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        126,
+        127,
+        128
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "f40eb6be76e4a111",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "金山办公2023年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        305,
+        125,
+        123
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "a7337aa280dceabf",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "金山办公2023年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        7,
+        270,
+        154
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "caff71dc104ef447",
+      "company": "金山办公",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "金山办公2023年研发投入金额是多少？",
+      "gold_pages": [
+        30
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        30,
+        33,
+        14
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "7b0c4e7d4b80cd6f",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "海天味业2023年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        24,
+        16,
+        203
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5a7b4a30d3c9f22d",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "海天味业2023年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        42,
+        8
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "062508eb6781fae8",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "海天味业2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        84,
+        166,
+        83
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "cc44ab418a0d9462",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "海天味业2023年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        65,
+        7,
+        205
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "bf50a629683f50d5",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "海天味业2023年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        120,
+        90,
+        89
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "2418278a166b3fb1",
+      "company": "海天味业",
+      "period": "2023",
+      "metric": "研发投入",
+      "question": "海天味业2023年研发投入金额是多少？",
+      "gold_pages": [
+        20
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        20,
+        21,
+        14
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "714a183b7d69e117",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "立讯精密2024年营业收入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        273,
+        207,
+        69
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "ada7e73b9930cdc7",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "立讯精密2024年归母净利润是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        8,
+        9,
+        128
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "64950b38f4ecd85e",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "立讯精密2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        131,
+        214,
+        38
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "72d4921cc1c30230",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "立讯精密2024年基本每股收益是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        275,
+        128,
+        130
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "fe66dc396f234065",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "立讯精密2024年年末资产总额是多少？",
+      "gold_pages": [
+        8
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        118,
+        8,
+        69
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "58b6f1e4ded1651e",
+      "company": "立讯精密",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "立讯精密2024年研发投入金额是多少？",
+      "gold_pages": [
+        37
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        37,
+        50,
+        38
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b3bae3f38d9c9c2a",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "海康威视2024年营业收入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        232,
+        91,
+        90
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "8c1ab3e5fee2ab99",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "海康威视2024年归母净利润是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        9,
+        10,
+        161
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6fa21fea461c0365",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "海康威视2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        164,
+        95,
+        163
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "27d10a4146f64974",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "海康威视2024年基本每股收益是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        271,
+        9,
+        143
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "995b69d59f78a495",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "海康威视2024年年末资产总额是多少？",
+      "gold_pages": [
+        9
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        250,
+        244,
+        259
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "47d4fbb55560561d",
+      "company": "海康威视",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "海康威视2024年研发投入金额是多少？",
+      "gold_pages": [
+        94
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        94,
+        86,
+        2
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b2c4bee1aff59d54",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "营业收入",
+      "question": "双汇发展2024年营业收入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        18,
+        272,
+        213
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "46bd08d0885b4d8b",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "归母净利润",
+      "question": "双汇发展2024年归母净利润是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        8,
+        22
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "afc29c945c7adb1a",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "经营现金流",
+      "question": "双汇发展2024年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        30,
+        31,
+        120
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "4b838c0e23ca48b3",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "每股收益",
+      "question": "双汇发展2024年基本每股收益是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        98,
+        276,
+        116
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "5647700aa0d8ac17",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "总资产",
+      "question": "双汇发展2024年年末资产总额是多少？",
+      "gold_pages": [
+        7
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        7,
+        57,
+        25
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "22cbd0025efe33bd",
+      "company": "双汇发展",
+      "period": "2024",
+      "metric": "研发投入",
+      "question": "双汇发展2024年研发投入金额是多少？",
+      "gold_pages": [
+        30
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        30,
+        28,
+        39
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "9b4d4c6bae3d31ca",
+      "company": "中国平安",
+      "period": "2023",
+      "metric": "营业收入",
+      "question": "中国平安2023年营业收入是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        155,
+        33,
+        148
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "b453be88da84f436",
+      "company": "中国平安",
+      "period": "2023",
+      "metric": "归母净利润",
+      "question": "中国平安2023年归母净利润是多少？",
+      "gold_pages": [
+        11,
+        16
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        61,
+        139,
+        328
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "feed60a85def6647",
+      "company": "中国平安",
+      "period": "2023",
+      "metric": "经营现金流",
+      "question": "中国平安2023年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        63,
+        157,
+        152
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "dce7aabfcb3f6dc8",
+      "company": "中国平安",
+      "period": "2023",
+      "metric": "每股收益",
+      "question": "中国平安2023年基本每股收益是多少？",
+      "gold_pages": [
+        11
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        269,
+        328,
+        149
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "d7051bf1eebf8b71",
+      "company": "中国平安",
+      "period": "2023",
+      "metric": "总资产",
+      "question": "中国平安2023年年末资产总额是多少？",
+      "gold_pages": [
+        11,
+        16
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        226,
+        156,
+        227
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "81957bf3527ddfb8",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "营业收入",
+      "question": "恒瑞医药2025年营业收入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        58,
+        203,
+        234
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "0ec8707ae8a56a63",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "归母净利润",
+      "question": "恒瑞医药2025年归母净利润是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": true,
+      "pages": [
+        7,
+        107,
+        236
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "6d4764e6777e5f4e",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "经营现金流",
+      "question": "恒瑞医药2025年经营活动的现金净流入是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        138,
+        137,
+        209
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "16ae4d9ba524a17d",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "每股收益",
+      "question": "恒瑞医药2025年基本每股收益是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        236,
+        6,
+        136
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "bfc768238fcd9554",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "总资产",
+      "question": "恒瑞医药2025年年末资产总额是多少？",
+      "gold_pages": [
+        6
+      ],
+      "page_hit": false,
+      "excerpt_hit": false,
+      "number_any_page": false,
+      "pages": [
+        142,
+        97,
+        140
+      ],
+      "scope_ok": true
+    },
+    {
+      "id": "1d2942f0062568c2",
+      "company": "恒瑞医药",
+      "period": "2025",
+      "metric": "研发投入",
+      "question": "恒瑞医药2025年研发投入金额是多少？",
+      "gold_pages": [
+        61
+      ],
+      "page_hit": true,
+      "excerpt_hit": true,
+      "number_any_page": true,
+      "pages": [
+        82,
+        81,
+        61
+      ],
+      "scope_ok": true
+    }
+  ]
+}

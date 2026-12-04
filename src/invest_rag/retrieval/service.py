@@ -2,7 +2,11 @@
 
 import hashlib
 import re
+import threading
+from collections import OrderedDict
 from pathlib import Path
+
+from rank_bm25 import BM25Okapi
 
 from invest_rag.core.models import Hit
 from invest_rag.guardrails.faithfulness import anchor_of
@@ -10,7 +14,8 @@ from invest_rag.indexing.vectorstore import ScopedFAISS
 from invest_rag.retrieval.cache import digest, make_retrieval_cache
 from invest_rag.retrieval.dense import dense_search, passage_text
 from invest_rag.retrieval.diversity import select_diverse
-from invest_rag.retrieval.fusion import bm25_order, fuse, lexical_scores
+from invest_rag.retrieval.financial import FinancialRows
+from invest_rag.retrieval.fusion import bm25_order, fuse
 from invest_rag.retrieval.lexical import (
     coverage,
     mentioned_companies,
@@ -19,37 +24,74 @@ from invest_rag.retrieval.lexical import (
     table_labels,
     tokens,
 )
+from invest_rag.retrieval.personnel import PersonnelRows
 from invest_rag.retrieval.rerank import NullReranker
 
 
 class Retriever:
+    ALGORITHM_VERSION = "retrieval-v7-annual-table-scope"
+
     def __init__(self, store, encoder, settings, reranker=None, cache=None):
         self.store, self.encoder, self.settings = store, encoder, settings
+        # 每次请求的诊断状态放线程局部，避免并发请求互相覆盖 trace；共享缓存另用锁保护。
+        self._tls = threading.local()
+        self._bm25_lock = threading.Lock()
+        self._identity_lock = threading.Lock()
         self.vectorstore = ScopedFAISS(store, encoder)
         self.reranker = reranker if reranker is not None else NullReranker()
-        self.last_rerank = {"enabled": False, "reason": "not_called"}
-        self.last_candidates = []
         self.companies = sorted({c.company for c in store.chunks})
-        self.lexical = [tokens(f"{c.company} {c.period} {c.title} {c.text}") for c in store.chunks]
+        self.lexical = store.lexical if store.lexical is not None else [
+            tokens(f"{c.company} {c.period} {c.title} {c.text}") for c in store.chunks]
+        self._bm25: OrderedDict[tuple, BM25Okapi] = OrderedDict()
         self.table_labels = [table_labels(c.text) for c in store.chunks]
+        self.financial = FinancialRows(store.chunks)
+        self.personnel = PersonnelRows(store.chunks)
         self.cache = cache if cache is not None else make_retrieval_cache(settings)
-        self.last_cache = {"enabled": self.cache is not None, "status": "not_called"}
         self.cache_identity = None
         self.chunks_by_id = {c.id: c for c in store.chunks}
 
+    @property
+    def last_rerank(self):
+        return getattr(self._tls, "rerank", {"enabled": False, "reason": "not_called"})
+
+    @last_rerank.setter
+    def last_rerank(self, value):
+        self._tls.rerank = value
+
+    @property
+    def last_candidates(self):
+        return getattr(self._tls, "candidates", [])
+
+    @last_candidates.setter
+    def last_candidates(self, value):
+        self._tls.candidates = value
+
+    @property
+    def last_cache(self):
+        return getattr(self._tls, "cache", {"enabled": self.cache is not None, "status": "not_called"})
+
+    @last_cache.setter
+    def last_cache(self, value):
+        self._tls.cache = value
+
     def retrieval_identity(self):
         if self.cache_identity is None:
-            model = Path(self.reranker.name)
-            weights = {}
-            if self.reranker.enabled and model.is_dir():
-                for file in sorted(model.rglob("*")):
-                    if file.is_file() and file.suffix in {".json", ".safetensors", ".bin"}:
-                        weights[str(file.relative_to(model))] = hashlib.sha256(file.read_bytes()).hexdigest()
-            self.cache_identity = digest({"algorithm": "retrieval-v2", "chunks": [c.to_dict() for c in self.store.chunks],
-                "vectors": hashlib.sha256(self.store.vectors.tobytes()).hexdigest(), "manifest": self.store.manifest,
-                "encoder": self.encoder.signature, "reranker": {"name": self.reranker.name,
-                "enabled": self.reranker.enabled, "reason": getattr(self.reranker, "reason", ""),
-                "max_passage_chars": getattr(self.reranker, "max_passage_chars", None), "weights": weights}})
+            with self._identity_lock:
+                if self.cache_identity is None:
+                    model = Path(self.reranker.name)
+                    weights = {}
+                    if self.reranker.enabled and model.is_dir():
+                        for file in sorted(model.rglob("*")):
+                            if file.is_file() and file.suffix in {".json", ".safetensors", ".bin"}:
+                                weights[str(file.relative_to(model))] = hashlib.sha256(file.read_bytes()).hexdigest()
+                    source_identity = {"files": self.store.manifest["files"]} if self.store.manifest.get("files") else {
+                        "chunks": [c.to_dict() for c in self.store.chunks],
+                        "vectors": hashlib.sha256(self.store.vectors.tobytes()).hexdigest()}
+                    self.cache_identity = digest({"algorithm": self.ALGORITHM_VERSION, "source": source_identity,
+                        "manifest": self.store.manifest,
+                        "encoder": self.encoder.signature, "reranker": {"name": self.reranker.name,
+                        "enabled": self.reranker.enabled, "reason": getattr(self.reranker, "reason", ""),
+                        "max_passage_chars": getattr(self.reranker, "max_passage_chars", None), "weights": weights}})
         return self.cache_identity
 
     def close(self):
@@ -114,10 +156,7 @@ class Retriever:
             if cached is not None:
                 hits, self.last_candidates, self.last_rerank = cached
                 return hits, filters
-        eligible = []
-        for i, chunk in enumerate(self.store.chunks):
-            if all(getattr(chunk, k) in (v if isinstance(v, list) else [v]) for k, v in filters.items()):
-                eligible.append(i)
+        eligible = self.vectorstore.eligible_indices(filters)
         if not eligible:
             return [], filters
         scope = [
@@ -127,12 +166,25 @@ class Retriever:
             if value and value not in query
         ]
         count = min(len(eligible), self.settings.recall_k)
-        # 先过滤，再在子集中分别做 FAISS 和 BM25，避免 post-filter 丢失候选。
-        matrix, _, dense, d_order = dense_search(self.store, self.encoder, eligible, query, scope, count, self.vectorstore)
-        bm25 = lexical_scores([self.lexical[i] for i in eligible], tokens(query))
+        # HNSW 使用原生 IDSelector 限定范围，BM25 在同一范围内召回。
+        matrix, qvector, dense, d_order = dense_search(self.store, self.encoder, eligible, query, scope,
+                                                     count, self.vectorstore)
+        scope_key = tuple(eligible)
+        with self._bm25_lock:
+            bm25_model = self._bm25.get(scope_key)
+            if bm25_model is None:
+                bm25_model = BM25Okapi([self.lexical[i] for i in eligible])
+                self._bm25[scope_key] = bm25_model
+                if len(self._bm25) > 16:
+                    self._bm25.popitem(last=False)
+            self._bm25.move_to_end(scope_key)
+        bm25 = bm25_model.get_scores(tokens(query))
         b_order = bm25_order(bm25, count)
         candidates = set(d_order) | set(b_order)
         row_matches = {}
+        preferred = self.financial.preferred(query, eligible) if strategy == "hybrid" else {}
+        if strategy == "hybrid":
+            preferred.update(self.personnel.preferred(query, eligible))
         if strategy == "hybrid":
             label = requested_row(query, self.companies)
             anchor = anchor_of(query)
@@ -140,9 +192,17 @@ class Retriever:
                 if label in self.table_labels[row]:
                     chunk = self.store.chunks[row]
                     row_matches[i] = 1 + int(bool(anchor) and anchor in (chunk.parent_text or chunk.text))
+        row_matches.update(preferred)
+        # 仅对 ANN/BM25/表格行召回的候选计算精确余弦分，供门控与 MMR 使用。
+        for i in candidates | row_matches.keys():
+            matrix[i] = self.store.vectors[eligible[i]]
+            dense[i] = float(matrix[i] @ qvector[0])
         scores, dr, br = fuse(candidates, dense, bm25, d_order, b_order, strategy, fusion, self.settings.rrf_k)
         for i in row_matches:
             scores.setdefault(i, 0.0)
+        if preferred:
+            # 有完整年度汇总/明确报表口径时，仅向生成环节提供同等优先的完整指标行。
+            scores = {i: scores[i] for i in preferred}
         ranked = sorted(scores, key=lambda i: (-row_matches.get(i, 0), -scores[i], self.store.chunks[eligible[i]].id))
         limit = top_k or self.settings.top_k
         relevance = dict(scores)

@@ -15,4 +15,13 @@
 .\.venv\Scripts\python.exe scripts/evaluate_blind.py --dataset data/benchmarks/cfqa/questions.jsonl --author "CFQA ygan public year-held-out test" --external-manifest data/benchmarks/cfqa/manifest.json
 ```
 
-已有完成记录会受到覆盖保护，后续复跑使用新的--output路径保留首轮。主服务使用data/corpus，当前评测使用data/benchmarks/cfqa/corpus，两个索引的指纹分别写入各自报告。阈值与检索参数一致，使用本地摘录模式及关闭精排的S1配置。
+已有完成记录会受到覆盖保护，后续复跑使用新的--output路径保留首轮。全文主服务使用 data/report_archive 与 data/index；CFQA 使用 data/benchmarks/cfqa 下的独立语料和索引，各自记录语料指纹。CFQA 复测使用本地摘录与关闭精排的配置。
+
+保留冻结题集并迁移旧版评测索引时，从项目根目录执行下列命令。第一条只在外部语料指纹与冻结清单一致时切换评测索引版本。第二条在装有 Ragas 0.4.4 的评测环境中，使用项目配置的模型对全部 15 道可答题与上游参考答案逐题打分；对缺报告的 15 道题单独统计拒答。
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_blind.py --dataset data/benchmarks/cfqa/questions.jsonl --author ygan/CFQA --external-manifest data/benchmarks/cfqa/manifest.json --rebuild-index --output tmp/cfqa-replay.json
+.\tmp\framework-eval\Scripts\python.exe scripts/score_cfqa.py --input tmp/cfqa-replay.json --output tmp/cfqa-semantic.json
+```
+
+复测得到 15/15 道可答题命中上游参考页，15/15 道缺报告题拒答。语义评分均值为 0.967，逐项人工判分仍待完成。[本地摘录输出](../../../reports/review-current-cfqa.json) · [逐题语义评分](../../../reports/review-current-cfqa-semantic.json)

@@ -4,9 +4,13 @@
 只做词面核对，不判断语义正确——这是下界检查，不是充分证明。
 """
 
+import re
+
 from invest_rag.retrieval.lexical import content_terms, normalize
+from invest_rag.retrieval.personnel import ROLES, facts, identity_role
 
 METRICS = [
+    *ROLES,
     "经营活动产生的现金流量净额",
     "加权平均净资产收益率",
     "基本每股收益",
@@ -54,15 +58,19 @@ def anchor_of(question: str) -> str:
 
 def sufficiency(question, quotes, companies=(), min_support=0.5):
     terms = content_terms(question, companies)
-    joined = "\n".join(normalize(q) for q in quotes)
-    missing = sorted(t for t in terms if t not in joined)
+    # PDF 常在会计科目中间换行；只在每段真实引文内消除排版空白，不能跨引用拼接指标。
+    compact_quotes = [re.sub(r"\s+", "", normalize(q)) for q in quotes]
+    missing = sorted(t for t in terms if not any(re.sub(r"\s+", "", t) in q for q in compact_quotes))
     anchor = anchor_of(question)
-    anchor_missing = bool(anchor) and anchor not in joined
+    anchor_missing = bool(anchor) and not any(anchor in q for q in compact_quotes)
+    role = identity_role(question)
+    identity_missing = bool(role) and not any(facts(q, role) for q in quotes)
     coverage = 1 - len(missing) / len(terms) if terms else 1.0
-    sufficient = not anchor_missing and coverage >= min_support
+    sufficient = not anchor_missing and not identity_missing and coverage >= min_support
     return {
         "sufficient": sufficient,
         "coverage": round(coverage, 3),
         "missing": missing[:8],
         "anchor_missing": anchor_missing,
+        "identity_missing": identity_missing,
     }

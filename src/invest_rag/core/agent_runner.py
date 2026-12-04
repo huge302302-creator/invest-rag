@@ -3,8 +3,10 @@
 import json
 import multiprocessing
 import os
+import threading
 import time
 from dataclasses import replace
+from functools import wraps
 from typing import Any, cast
 
 from invest_rag.core.budget import RequestBudget
@@ -13,8 +15,17 @@ from invest_rag.core.models import Answer
 from invest_rag.observability.trace import Trace
 
 
+def exclusive(method):
+    @wraps(method)
+    def run(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return run
+
+
 def agent_worker(connection, settings):
-    from invest_rag.core.agent import AgentState, AgentWorkflow
+    from invest_rag.core.agent import AgentState
+    from invest_rag.core.execution import make_agent_workflow
     from invest_rag.interfaces.cli import load_service
 
     service = None
@@ -22,14 +33,8 @@ def agent_worker(connection, settings):
     try:
         service = load_service(replace(settings, agent_enabled=False, web_enabled=True))
         service.settings = settings
-        if settings.agent_mode in {"multi", "crag"}:
-            from invest_rag.core.corrective import CorrectiveWorkflow
-            from invest_rag.core.multi_agent import MultiToolWorkflow
-
-            service.tool_notify = lambda event: connection.send({"tool_event": event})
-            workflow = CorrectiveWorkflow(service) if settings.agent_mode == "crag" else MultiToolWorkflow(service)
-        else:
-            workflow = AgentWorkflow(service)
+        service.tool_notify = lambda event: connection.send({"tool_event": event})
+        workflow = make_agent_workflow(service)
         connection.send({"worker_ready": True})
         while True:
             request = connection.recv()
@@ -46,6 +51,17 @@ def agent_worker(connection, settings):
                             "route": service.router.route(request["question"], request["filters"]),
                             "budget": RequestBudget(settings, started=request["started"])})
             result = workflow.graph.invoke(initial, config={"recursion_limit": 64})["result"]
+            from invest_rag.generation.narrative import organize_answer
+
+            if "presentation" not in result.trace:
+                composition_started = time.perf_counter()
+                result = organize_answer(result, initial["budget"])
+                if "presentation" in result.trace:
+                    composition_ms = round((time.perf_counter() - composition_started) * 1000, 1)
+                    result.trace["steps"].append({"step": "answer_composition", "ms": composition_ms,
+                                                 "status": result.trace["presentation"]["status"]})
+                    result.trace["latency_ms"] += composition_ms
+                    result.trace["agent"]["budget"] = initial["budget"].to_dict()
             connection.send(result)
     except (EOFError, BrokenPipeError):
         pass
@@ -70,7 +86,9 @@ class IsolatedAgentRunner:
         self.process = None
         self.connection = None
         self.ready = False
+        self._lock = threading.RLock()
 
+    @exclusive
     def close(self):
         self.ready = False
         if self.process is not None:
@@ -88,6 +106,7 @@ class IsolatedAgentRunner:
             self.connection.close()
             self.connection = None
 
+    @exclusive
     def start(self):
         if self.process is not None and self.process.is_alive():
             return True
@@ -99,6 +118,7 @@ class IsolatedAgentRunner:
         child.close()
         return False
 
+    @exclusive
     def warmup(self):
         """只加载工作进程和本地模型，不调用付费模型、不创建用户会话。"""
         started = time.monotonic()
@@ -116,9 +136,10 @@ class IsolatedAgentRunner:
                 raise
         return {"wall_ms": round((time.monotonic() - started) * 1000, 1), "ready": True}
 
-    def ask(self, question, filters, strategy, fusion, diversify, enable_llm, memory, conversation):
+    @exclusive
+    def ask(self, question, filters, strategy, fusion, diversify, enable_llm, memory, conversation, *, started=None):
         settings = self.settings
-        started = time.monotonic()
+        started = time.monotonic() if started is None else started
         trace = Trace()
         observed_tools: list[dict] = []
         route = self.service.router.route(question, filters)
@@ -192,6 +213,9 @@ class IsolatedAgentRunner:
             if not isinstance(result, Answer):
                 self.close()
                 return refusal("tool_failure", "工作进程未返回有效证据结果。", "worker_failure")
+            if result.trace.get("trace_id") != trace.id or result.question != question:
+                self.close()
+                return refusal("tool_failure", "工作进程响应与请求不匹配，已丢弃并重建。", "response_mismatch")
             if time.monotonic() - started >= settings.agent_max_seconds:
                 self.close()
                 return refusal("budget_exceeded", "本次任务已达到时间预算上限，结果已停止返回。", "wall_time")

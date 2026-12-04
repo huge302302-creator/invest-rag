@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f5fa"><meta name="color-scheme" content="light dark">
-<title>菲比啾比 · 财报研究</title><link rel="stylesheet" href="/static/style.css">
+<title>菲比啾比 · 财报研究</title><link rel="stylesheet" href="/static/style.css?v=20261203-narrative">
 </head>
 <body>
 <aside class="sidebar">
@@ -37,13 +37,14 @@
   <section class="stats" aria-label="当前资料库"><div><span class="stat-icon violet">▤</span><strong id="statDocs">—</strong><span>份公开文档</span></div><div><span class="stat-icon blue">▦</span><strong id="statCompanies">—</strong><span>家公司</span></div><div><span class="stat-icon pink">◷</span><strong id="statPeriods">—</strong><span>个报告期</span></div><div><span class="stat-icon teal">≋</span><strong id="statPages">—</strong><span>页全文索引</span></div></section>
   <section id="searchResults" hidden>
     <div class="result-header"><div><h2>搜索结果</h2><p id="searchSummary"></p></div><span class="tag">公开报告原文</span></div>
+    <article class="answer-card search-overview" id="searchOverview" hidden><div class="card-heading"><span>AI 搜索概览</span><span class="tag" id="overviewTag">正在整理</span></div><div class="narrative" id="overviewText" aria-live="polite"></div><p class="overview-note">根据前几条匹配页面整理，完整内容请核对下方原文。</p></article>
     <div id="searchItems"></div>
     <button id="moreResults" class="secondary-button" type="button" hidden>加载更多</button>
   </section>
-  <section id="results" hidden><div class="result-header"><div><h2>研究结果</h2><p id="traceSummary"></p></div></div><div class="result-grid"><article class="answer-card"><div class="card-heading"><span>回答与证据</span><span class="tag" id="answerTag"></span></div><pre id="answer"></pre><details><summary>查看检索过程</summary><pre id="trace"></pre></details></article><aside class="sources-card"><div class="card-heading">引用来源 <span id="sourceCount"></span></div><div id="sources"></div></aside></div></section>
+  <section id="results" hidden><div class="result-header"><div><h2>研究结果</h2><p id="traceSummary"></p></div></div><div class="result-grid"><article class="answer-card"><div class="card-heading"><span>研究回答</span><span class="tag" id="answerTag"></span></div><div class="narrative" id="answer"></div><details><summary>查看检索过程</summary><pre id="trace"></pre></details></article><aside class="sources-card"><div class="card-heading">原文依据 <span id="sourceCount"></span></div><div id="sources"></div></aside></div></section>
   <section id="library" hidden><div class="result-header"><div><h2>财报资料库</h2><p id="librarySummary"></p></div><label class="sr-only" for="librarySearch">筛选文档</label><input id="librarySearch" type="search" placeholder="查找公司或报告"></div><div id="libraryItems"></div></section>
   <section class="principles" id="principles"><div class="principle-icon">⌕</div><div><h2>你的下一条发现，从原文开始。</h2><p>搜索结果提供报告页码和公开来源。切换到证据问答，可继续追问、比较和核对数据。</p></div></section>
   <footer><span>仅供信息检索与学习，不构成投资建议。</span><span>菲比啾比</span></footer>
 </main>
-<script src="/static/app.js"></script>
+<script src="/static/app.js?v=20261203-narrative"></script>
 </body></html>

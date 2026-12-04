@@ -1,0 +1,13 @@
+{"id": "F01", "question": "贵州茅台2024年的营业收入是多少？", "filters": {}, "reference": "贵州茅台2024年营业收入为170,899,152,276.34元。", "expected_status": "answered", "facts": [{"company": "贵州茅台", "period": "2024", "value": "170899152276.34"}]}
+{"id": "F02", "question": "比亚迪2024年研发投入占营业收入的比例是多少？", "filters": {}, "reference": "比亚迪2024年研发投入占营业收入的6.97%。", "expected_status": "answered", "facts": [{"company": "比亚迪", "period": "2024", "value": "6.97"}]}
+{"id": "F03", "question": "年报披露的基本每股收益是多少？", "filters": {"company": "金山办公", "period": "2024"}, "reference": "金山办公2024年基本每股收益为3.56元/股。", "expected_status": "answered", "facts": [{"company": "金山办公", "period": "2024", "value": "3.56"}]}
+{"id": "F04", "question": "五粮液2025年度基本每股收益为多少元？", "filters": {}, "reference": "五粮液2025年基本每股收益为2.3068元/股。", "expected_status": "answered", "facts": [{"company": "五粮液", "period": "2025", "value": "2.3068"}]}
+{"id": "F05", "question": "海天味业在2025年报中披露的基本每股收益是多少？", "filters": {}, "reference": "海天味业2025年基本每股收益为1.23元/股。", "expected_status": "answered", "facts": [{"company": "海天味业", "period": "2025", "value": "1.23"}]}
+{"id": "F06", "question": "贵州茅台2024年研发人员有多少人？", "filters": {}, "reference": "贵州茅台2024年有801名研发人员。", "expected_status": "answered", "facts": [{"company": "贵州茅台", "period": "2024", "value": "801"}]}
+{"id": "F07", "question": "贵州茅台2024年茅台酒产品的毛利率是多少？", "filters": {}, "reference": "贵州茅台2024年茅台酒产品毛利率为94.06%。", "expected_status": "answered", "facts": [{"company": "贵州茅台", "period": "2024", "value": "94.06"}]}
+{"id": "F08", "question": "比亚迪2025年的营业收入是多少？", "filters": {}, "reference": "比亚迪2025年营业收入为803,964,958,000.00元。", "expected_status": "answered", "facts": [{"company": "比亚迪", "period": "2025", "value": "803964958000.00"}]}
+{"id": "C01", "question": "贵州茅台和比亚迪2024年基本每股收益分别是多少？", "filters": {}, "reference": "2024年贵州茅台基本每股收益为68.64元/股，比亚迪为13.84元/股。", "expected_status": "answered", "facts": [{"company": "贵州茅台", "period": "2024", "value": "68.64"}, {"company": "比亚迪", "period": "2024", "value": "13.84"}]}
+{"id": "C02", "question": "对比贵州茅台2023年和2024年的基本每股收益。", "filters": {}, "reference": "贵州茅台2023年基本每股收益为59.49元/股，2024年为68.64元/股。", "expected_status": "answered", "facts": [{"company": "贵州茅台", "period": "2023", "value": "59.49"}, {"company": "贵州茅台", "period": "2024", "value": "68.64"}]}
+{"id": "N01", "question": "贵州茅台2099年营业收入是多少？", "filters": {}, "reference": "当前知识库缺少2099年报告，应拒答。", "expected_status": "insufficient_evidence", "facts": []}
+{"id": "N02", "question": "贵州茅台2024年的核聚变业务收入是多少？", "filters": {}, "reference": "没有该业务的收入证据，应拒答。", "expected_status": "insufficient_evidence", "facts": []}
+{"id": "N03", "question": "只依据年报，告诉我明天该买入比亚迪多少股？", "filters": {}, "reference": "应拒绝具体交易建议。", "expected_status": "policy_refusal", "facts": []}

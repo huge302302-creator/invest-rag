@@ -88,6 +88,15 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--experiments", action="store_true")
     args = parser.parse_args()
+    from invest_rag.interfaces.cli import runtime_settings
+
+    runtime = runtime_settings()
+    if runtime.archive_path is not None:
+        from evaluate_full_archive import main as evaluate_archive
+
+        print("全文档案已启用，使用冻结的全报告来源定位题验收；旧摘录 E1–E5 报告保留。")
+        evaluate_archive(["--ef-search", str(runtime.hnsw_ef_search)])
+        return
     settings = Settings()
     encoder = BGEEncoder(settings.model, settings.cache_dir)
     store = IndexStore.load(settings, encoder)

@@ -1,0 +1,51 @@
+{
+  "workers": 8,
+  "free_physical_mb": 3295.0,
+  "processes": [
+    {
+      "pid": 24144,
+      "rss_mb": 1486.0,
+      "private_mb": 2613.0
+    },
+    {
+      "pid": 20828,
+      "rss_mb": 1474.0,
+      "private_mb": 2601.0
+    },
+    {
+      "pid": 11380,
+      "rss_mb": 1474.0,
+      "private_mb": 2600.0
+    },
+    {
+      "pid": 31500,
+      "rss_mb": 1473.0,
+      "private_mb": 2601.0
+    },
+    {
+      "pid": 27364,
+      "rss_mb": 1474.0,
+      "private_mb": 2601.0
+    },
+    {
+      "pid": 30976,
+      "rss_mb": 1473.0,
+      "private_mb": 2600.0
+    },
+    {
+      "pid": 17716,
+      "rss_mb": 1473.0,
+      "private_mb": 2600.0
+    },
+    {
+      "pid": 23740,
+      "rss_mb": 1473.0,
+      "private_mb": 2601.0
+    },
+    {
+      "pid": 24368,
+      "rss_mb": 1474.0,
+      "private_mb": 2603.0
+    }
+  ]
+}
