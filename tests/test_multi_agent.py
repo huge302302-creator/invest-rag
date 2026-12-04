@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 
 import httpx
 import pytest
+from agent_worker_stubs import hanging_tool_worker
 from test_pipeline import LocalEncoder, write_doc
 
 from invest_rag.core.agent_runner import IsolatedAgentRunner
@@ -325,21 +326,15 @@ def test_quote_request_agent_matches_robots_policy_agent():
         source.close()
 
 
-def hanging_tool_worker(connection, settings):
-    connection.recv()
-    connection.send({"tool_event": {"phase": "start", "id": "t1", "tool": "calculator",
-                                  "arguments": {"test_started_monotonic": time.monotonic()}}})
-    time.sleep(10)
-
-
 def test_parent_enforces_individual_tool_timeout(service, monkeypatch):
     monkeypatch.setenv("RAG_LLM_API_KEY", "test-only")
     monkeypatch.setenv("RAG_LLM_MODEL", "test-only")
-    # Windows spawn导入耗时不属于工具执行；总墙钟预算由其他用例单独验证。
+    # 此用例从 worker 就绪后测工具期限；冷启动的总预算有独立回归。
     service.settings = replace(service.settings, agent_mode="multi", multi_max_seconds=15)
     runner = IsolatedAgentRunner(service, worker_target=hanging_tool_worker)
-    started = time.monotonic()
     try:
+        runner.warmup()
+        started = time.monotonic()
         result = runner.ask("甲公司2024年营业收入", {"company": "甲公司", "period": "2024"}, "hybrid", "rrf", True, True, None, "")
         assert result.status == "budget_exceeded" and time.monotonic() - started < 16
         assert result.trace["agent"]["error"] == "tool_timeout:calculator" and runner.process is None
