@@ -1,10 +1,33 @@
-> 本文保留阶段设计/验收的历史配置和数字，不代表当前全文规模或当前源码成绩。当前执行模式、依赖与人工评审状态见 [当前工程基线](current-baseline.md)；版本快照见 `reports/project-status.json`。
+# InvestRAG 评测与复现
 
-# 实测评测报告
+## 复测完整知识库
+
+在已生成全文档案和索引的仓库根目录执行。启动服务后，先查看 `/api/health` 的索引规模和 LLM 状态。发布时的知识库包含 100 份年报；随 Codespaces 附带的 3 份报告摘录用于体验问答，无法复现全文题集。[建库设置](../reports/chunking-study.md) · [发布前结果与局限](current-baseline.md)
+
+以下 Bash 命令对正在运行的服务发出新请求，输出到独立目录。299 道检索题核对前 3 条可见结果；另有 13 道问答同时采集搜索结果、拒答状态与引用。
+
+```bash
+run_dir="tmp/eval-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$run_dir"
+uv run --no-sync python scripts/evaluate_archive_search_http.py --url http://127.0.0.1:8765 --output "$run_dir/search.json"
+uv run --no-sync python scripts/capture_framework_blackbox.py --url http://127.0.0.1:8765 --output "$run_dir/http.json"
+```
+
+评分器在同一份本地 SQLite 档案中逐字核对引文，用 LangSmith 本地规则评估全部 13 题，再对 10 道可答题运行 Ragas。把裁判的 `RAG_LLM_BASE_URL`、`RAG_LLM_MODEL` 和 `RAG_LLM_API_KEY` 配在本机环境或仓库根目录的 `.env`；Ragas 会调用所选模型。下列命令把框架装入独立环境，并沿用上一步的输出目录。
+
+```bash
+uv venv --python 3.12 tmp/framework-eval
+uv pip install --python tmp/framework-eval/bin/python 'ragas==0.4.4' 'langsmith==0.16.6' python-dotenv openai
+PYTHONPATH=src tmp/framework-eval/bin/python scripts/score_framework_blackbox.py --input "$run_dir/http.json" --output "$run_dir/scores.json"
+```
+
+逐题结果保存在 `langsmith` 与 `ragas`，各项门槛、实际评分数及是否通过保存在 `gates`。搜索、引用与状态通过率分别计量。Ragas 的 Accuracy、Faithfulness 和 Context Recall 门槛分别为 0.90、0.95 和 0.80；缺分会使该项失败。独立公开 CFQA 评测使用自己的题集与索引。[CFQA 复现步骤](../data/benchmarks/cfqa/README.md)
+
+## 历史摘录实验
 
 运行时间：2026-12-02 16:05:42（Asia/Shanghai）。原始时间戳、模型签名及语料指纹保存在 `reports/evaluation.json`。
 
-## 实验条件
+### 实验条件
 
 - 三份公开年报，30 个页级摘录；默认 500 字符分块、100 字符重叠，共 98 个子块。
 - 真实 BGE-small-zh-v1.5、CPU、512 维、L2 归一化；FAISS 精确内积检索。
